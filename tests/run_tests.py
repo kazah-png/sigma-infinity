@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Test harness for the Sigma Infinity Agda development.
+
+Three layers are exercised:
+
+1.  Type checking of every module (through `Everything.agda`) and of the
+    ground-test module `Sigma/Tests/Runnable.agda`, whose `refl` proofs are
+    executed by the type checker itself.
+2.  Evaluation: a list of closed expressions is normalised by the Agda
+    type checker (via the interaction protocol, since no GHC backend is
+    assumed) and compared against an expected shape.
+3.  Reporting.
+
+No result is invented: every check is a subprocess run whose output is
+parsed, and the exit status of the script reflects the outcome.
+"""
+import argparse
+import os
+import subprocess
+import sys
+
+try:                                            # keep unicode output readable
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:                               # pragma: no cover
+    pass
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def default_agda():
+    env = os.environ.get("AGDA")
+    if env:
+        return env
+    for cand in ("agda/agda.exe", "agda/agda"):
+        path = os.path.join(ROOT, ".toolchain", *cand.split("/"))
+        if os.path.exists(path):
+            return path
+    return "agda"
+NORMAL_FORM = '*Normal Form*'
+
+# (module, expression, [substrings that must occur in the normal form])
+EVALUATIONS = [
+    ("Sigma/Examples/UnaryIncrement.agda", "R.run 4 (scan , inp 2)",
+     ["halt", "mrk ∷ mrk ∷ mrk ∷ []"]),
+    ("Sigma/Examples/UnaryIncrement.agda", "R.run 5 (scan , inp 2)",
+     ["nothing"]),
+    ("Sigma/Examples/Spinner.agda", "R.run 1000 (spin , mkTape [] bnk [])",
+     ["just", "spin"]),
+    ("Sigma/Ordinals/OmegaSquared.agda", "1ᵒ +ᵒ ωᵒ", ["1"]),
+    ("Sigma/Ordinals/OmegaSquared.agda", "ωᵒ +ᵒ 1ᵒ", ["1"]),
+    ("Sigma/Ordinals/Finite.agda", "2 +ᵒ 3", ["5"]),
+    ("Sigma/Computability/Accelerating.agda", "duration discrete 7", ["fin 7"]),
+]
+
+
+def run_agda_check(agda, flags, module):
+    cmd = [agda] + flags + [module]
+    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True)
+    out = (proc.stdout + proc.stderr).decode("utf-8", "replace")
+    ok = proc.returncode == 0 and "error:" not in out
+    return ok, out
+
+
+def evaluate(agda, libs, module, expression):
+    """Normalise `expression` in `module` using Agda's interaction protocol."""
+    cmd = [agda, "--interaction", "--library-file=" + libs, "-l", "sigma-infinity"]
+    proc = subprocess.Popen(cmd, cwd=os.path.join(ROOT, "agda"),
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT)
+    script = "\n".join([
+        'IOTCM "%s" NonInteractive Indirect (Cmd_load "%s" [])' % (module, module),
+        'IOTCM "%s" NonInteractive Indirect (Cmd_compute_toplevel DefaultCompute "%s")'
+        % (module, expression),
+    ]) + "\n"
+    raw = proc.communicate(script.encode("utf-8"))[0].decode("utf-8", "replace")
+    marker = NORMAL_FORM + '" "'
+    i = raw.find(marker)
+    if i < 0:
+        return None, raw
+    start = i + len(marker)
+    end = raw.find('" nil', start)
+    return raw[start:end], raw
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--agda", default=default_agda())
+    ap.add_argument("--libs", default=os.environ.get(
+        "SIGMA_LIBRARIES", os.path.join(ROOT, ".build", "libraries")))
+    ap.add_argument("--no-typecheck", action="store_true",
+                    help="skip step 1 (useful when iterating)")
+    args = ap.parse_args()
+
+    flags = ["--library-file=" + args.libs, "-l", "sigma-infinity",
+             "--warning=noUnsupportedIndexedMatch"]
+    failures = []
+
+    if not args.no_typecheck:
+        for module in ["agda/Everything.agda", "agda/Sigma/Tests/Runnable.agda"]:
+            print("== typecheck:", module)
+            ok, out = run_agda_check(args.agda, flags, module)
+            print("   " + ("OK" if ok else "FAILED"))
+            if not ok:
+                failures.append(module)
+                print(out[-4000:])
+
+    print("== evaluation")
+    for module, expression, expected in EVALUATIONS:
+        nf, raw = evaluate(args.agda, args.libs, module, expression)
+        if nf is None:
+            print("   FAILED (no normal form): %s :: %s" % (module, expression))
+            failures.append(expression)
+            print(raw[-1500:])
+            continue
+        missing = [e for e in expected if e not in nf]
+        status = "OK  " if not missing else "FAIL"
+        print("   %s %-46s => %s" % (status, expression, nf[:160]))
+        if missing:
+            print("        missing:", missing)
+            failures.append(expression)
+
+    print()
+    if failures:
+        print("FAILED %d check(s): %s" % (len(failures), failures))
+        return 1
+    print("All checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

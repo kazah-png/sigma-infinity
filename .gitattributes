@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.sh   text eol=lf
+*.agda text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.cff  text eol=lf

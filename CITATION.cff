@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Σ∞ — The Transfinite Computation Laboratory"
+message: "If you use this formalisation, please cite it as below."
+type: software
+authors:
+  - name: "Sigma Infinity contributors"
+abstract: >-
+  A formally verified experimental laboratory for unconventional models of
+  computation, ordinal mathematics, computability theory, and abstract machine
+  semantics, written in Agda.
+license: MIT
+repository-code: "https://example.invalid/sigma-infinity"
+keywords:
+  - agda
+  - formal-verification
+  - computability-theory
+  - ordinals
+  - turing-machines
+  - infinite-time-turing-machines
+version: 0.1.0
+date-released: "2026-12-09"

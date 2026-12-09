@@ -1,0 +1,35 @@
+name: agda
+
+# Mirrors scripts/check.sh and scripts/test.sh on a clean Linux runner.
+# NOTE: this workflow has not been executed in the development environment
+# (no CI runner available); it is provided so that the checks are
+# reproducible, not as evidence that they pass on GitHub.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Agda 2.9.0 and agda-stdlib 2.4.1
+        run: |
+          mkdir -p .toolchain/agda
+          curl -sSL -o agda.tar.xz \
+            https://github.com/agda/agda/releases/download/v2.9.0/Agda-v2.9.0-linux.tar.xz
+          tar xJf agda.tar.xz -C .toolchain/agda --strip-components=1
+          curl -sSL -o stdlib.tar.gz \
+            https://codeload.github.com/agda/agda-stdlib/tar.gz/refs/tags/v2.4.1
+          mkdir -p .toolchain/stdlib
+          tar xzf stdlib.tar.gz -C .toolchain/stdlib --strip-components=1
+          .toolchain/agda/agda --version
+
+      - name: Type check
+        run: ./scripts/check.sh
+
+      - name: Tests
+        run: ./scripts/test.sh

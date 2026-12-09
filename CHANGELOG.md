@@ -1,0 +1,46 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/), and the
+project adheres to semantic versioning.
+
+## [0.1.0] — 2026-12-09
+
+First milestone: a complete, type-checked mathematical foundation.
+
+### Added
+
+- Foundations: curated `Prelude`, decidable connective plumbing, relation
+  vocabulary, `wf-irreflexive` and `wf-no-descent`.
+- Ordinals: `OrdinalPresentation`; finite ordinals and ω (`NatOrd`);
+  ordinals below ω² with a proved strict total order, well-foundedness,
+  associative ordinal addition with both identities, a proof that addition
+  is *not* commutative (1 + ω = ω ≠ ω + 1), and a cofinal fundamental
+  sequence at limit ordinals.
+- Computability: alphabets, two-way infinite tapes with content laws,
+  partial functions with an associativity proof, oracle machines,
+  infinite-time machines (trace relation), accelerating machines
+  (schedules), and BSS-style register machines.
+- Semantics: generic transition systems, terminal-state uniqueness for
+  deterministic systems, a `Maybe`-stepped iterator with run/un-run bridge
+  lemmas (`run-sound`, `run-add`, `run-suc`, `halt-mono`), simulations and
+  bisimulations.
+- Machines: classical Turing machines with a total step function.
+- Examples: `UnaryIncrement` with a correctness theorem for every input
+  length and a halting proof; `Spinner` with a proof of non-termination.
+- Verification: invariants (`invariant-along`), machine determinism
+  (`terminal-unique`).
+- Complexity: tape footprint bounds (`space-moveR`, `space-moveL`,
+  `space-bound`) and a simulation-overhead interface.
+- Tooling: `scripts/bootstrap.sh`, `scripts/check.sh`, `scripts/test.sh`,
+  `tests/run_tests.py` (type checks + evaluation through Agda's interaction
+  protocol), Makefile, CI workflow.
+- Documentation: architecture, mathematical foundations, computational
+  models, semantics, limitations and proof-assumption registry, roadmap,
+  this changelog.
+
+### Notes
+
+- No postulates.  No `trustMe`, no `--allow-unsolved-metas`.
+- Verified with Agda 2.9.0 and agda-stdlib 2.4.1 on Windows (MSYS2) and
+  designed to build unchanged on Linux/macOS via `scripts/bootstrap.sh`.

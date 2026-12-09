@@ -1,0 +1,145 @@
+# Research roadmap
+
+Status legend: **[done]** implemented and type checked · **[partial]** some
+proved content · **[planned]** not started.
+
+| Id | Milestone | Status |
+| --- | --- | --- |
+| M0 | Mathematical foundation | [done] |
+| M1 | Finite ordinal arithmetic | [done] |
+| M2 | Classical computability | [done] |
+| M3 | Oracle machines | [partial] |
+| M4 | Transfinite ordinal frameworks | [partial] |
+| M5 | Infinite-time Turing machines | [partial] |
+| M6 | Accelerating Turing machines | [partial] |
+| M7 | Blum–Shub–Smale models | [partial] |
+| M8 | Comparative computability theory | [planned] |
+| M9 | Simulation and bisimulation | [partial] |
+| M10 | Advanced formal verification | [planned] |
+| M11 | Complexity and resource analysis | [partial] |
+| M12 | Research-grade reproducibility | [partial] |
+
+## M0 — Mathematical foundation [done]
+
+*Delivered:* `Prelude`, `Logic.Connectives`, `Logic.Relations` with
+`wf-irreflexive` and `wf-no-descent`.
+*Prerequisites:* Agda 2.9 + stdlib 2.4.
+*Obligations:* none outstanding.
+
+## M1 — Finite ordinal arithmetic [done]
+
+*Delivered:* `OrdinalPresentation`; ω as `NatOrd`; `Fin` re-exports;
+finite addition with associativity, both identities and commutativity
+(flagged as finite-only); `no-finite-descent`.
+*Obligations:* none.
+
+## M2 — Classical computability [done]
+
+*Delivered:* alphabets, tapes with content laws, classical TMs, the
+executable iterator, `UnaryIncrement` with a correctness theorem for all
+input lengths, `Spinner` with a non-termination proof.
+*Obligations:* none for the model; adding a second worked machine (e.g. a
+binary successor machine) is optional follow-up work.
+
+## M3 — Oracle machines [partial]
+
+*Delivered:* model, determinism, oracle locality.
+*Prerequisites for completion:* none beyond the current tape layer.
+*Obligations:* (i) a relative halting problem, (ii) a formalised
+relativised diagonal argument, (iii) a theorem relating oracle runs to
+classical runs when the query state is unreachable.
+
+## M4 — Transfinite ordinal frameworks [partial]
+
+*Delivered:* ω² fragment with total order, well-foundedness, associative
+addition, non-commutativity, cofinal fundamental sequence; stage syntax.
+*Prerequisites for completion:* a quotient-free representation of finitely
+supported functions (for the CNF exponent measure).
+*Obligations:* (i) Cantor normal form up to any fixed exponent tower,
+(ii) ordinal multiplication, (iii) general cofinality, (iv) ε₀.
+
+## M5 — Infinite-time Turing machines [partial]
+
+*Delivered:* trace relation, finite-prefix theorems, uniqueness at finite
+stages, no successor after halting.
+*Prerequisites:* an order on symbols and on control states for `liminf`.
+*Obligations:* (i) formalise the liminf limit rule, (ii) prove existence
+and uniqueness of limit configurations, (iii) prove the standard
+stabilisation results, (iv) only then discuss power.
+
+## M6 — Accelerating machines [partial]
+
+*Delivered:* schedules, `limit-not-attained`, inhabited instance, halting
+equivalence with classical machines.
+*Obligations:* (i) a geometric schedule over `ℚ` with a proved geometric
+series bound, (ii) a model with an explicit limit action (if one is to be
+studied at all), (iii) a statement of which physical assumptions such a
+model would need.
+
+## M7 — Blum–Shub–Smale models [partial]
+
+*Delivered:* instruction semantics over an abstract structure, determinism.
+*Obligations:* (i) an instantiation at a concrete ordered field,
+(ii) a decision problem and a machine solving it, (iii) only then any
+complexity-theoretic statement.
+
+## M8 — Comparative computability theory [planned]
+
+*Prerequisites:* M3, M5, M7 giving semantics for the models compared.
+*Obligations:* for each comparison, a proved simulation or a proved
+separation; the `ModelProfile` table is the place to record the outcome and
+`provedHere` must stay `false` until the proof exists.
+
+## M9 — Simulation and bisimulation [partial]
+
+*Delivered:* simulations, `simulates*`, bisimulations, `Bisim-sym`.
+*Obligations:* (i) composition of simulations, (ii) a concrete simulation
+between two machine models, (iii) observational equivalence for tapes.
+
+## M10 — Advanced formal verification [planned]
+
+*Obligations:* machine-checked proofs of simulation-based correctness for a
+non-trivial machine pair; invariant generation for the examples; a proof
+that the increment machine computes the successor function on an encoded
+numeral representation.
+
+## M11 — Complexity and resource analysis [partial]
+
+*Delivered:* footprint bounds (`space-moveR`, `space-moveL`, `space-bound`),
+`Overhead` interface.
+*Obligations:* (i) time accounting through the iterator, (ii) a proved
+overhead bound for a concrete simulation, (iii) a machine-independent
+resource measure.
+
+## M12 — Research-grade reproducibility [partial]
+
+*Delivered:* pinned toolchain bootstrap, `scripts/check.sh`,
+`scripts/test.sh`, evaluation harness, CI workflow file, documentation.
+*Obligations:* (i) execute the CI workflow on a real runner and record the
+result, (ii) publish a tagged release, (iii) add a Nix or Docker pin for
+the toolchain.
+
+## Open research questions
+
+These are questions the current formalisation raises but does not answer.
+None of them is claimed anywhere in the code.
+
+1. **Which fragment of the ω² order theory survives without decidability?**
+   `Nat.<-cmp` is used for trichotomy and for the cofinality proof.  Is
+   there a constructive formulation of the fundamental-sequence theorem
+   that avoids deciding `b < a`?
+2. **Can the ITTM limit rule be given without an order on symbols?**
+   The cell rule is order-free (stabilisation), but state and head need a
+   `liminf`.  A formulation using "cofinitely often" plus a *decidable*
+   finite control might avoid postulating an arbitrary order.
+3. **What is the exact strength of the accelerating model?**
+   Under the semantics formalised here, acceleration provably adds nothing.
+   Characterising the least strengthening of the schedule that *would*
+   add power is an open modelling question.
+4. **Is there a quotient-free presentation of Cantor normal form up to ε₀?**
+   The planned route (see `docs/mathematical-foundations.md`) avoids
+   quotients by using finitely supported functions; whether the proofs stay
+   manageable at ε₀ is unknown.
+5. **Which simulation overheads are provable with the current tape
+   measure?**  `space-bound` gives a linear footprint bound per step, but
+   no theorem yet relates two machines' footprints.

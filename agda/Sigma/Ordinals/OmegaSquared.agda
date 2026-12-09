@@ -1,0 +1,151 @@
+------------------------------------------------------------------------
+-- Sigma.Ordinals.OmegaSquared
+--
+-- Ordinals below omega^2, as the pair representation
+--
+--        (a , n)   denotes   omega * a + n
+--
+-- This is the first fragment of the ordinal universe in which ordinal
+-- arithmetic genuinely departs from natural-number arithmetic, and it is
+-- small enough that *everything* below is proved:
+--
+--   * `_<ω²_` is a strict, transitive, trichotomous order      (proved)
+--   * `_<ω²_` is well founded                                 (proved)
+--     hence it admits no infinite descending sequence          (proved)
+--   * ordinal addition is associative with both identities      (proved)
+--   * ordinal addition does NOT commute:  1 + ω = ω ≠ ω + 1    (proved)
+--   * `(a , k)` is cofinal below the limit ordinal `(suc a , 0)`(proved)
+--
+-- What is NOT claimed
+-- ===================
+-- This fragment stops at omega^2.  There is no Cantor normal form beyond
+-- it, no epsilon_0, no ordinal multiplication or exponentiation, and no
+-- claim that the carrier is closed under suprema of arbitrary sequences
+-- (the cofinality result above is the only supremum fact proved).
+-- The path to general Cantor normal form is sketched in
+-- `docs/mathematical-foundations.md`.
+------------------------------------------------------------------------
+module Sigma.Ordinals.OmegaSquared where
+
+open import Sigma.Prelude
+open import Sigma.Logic.Relations
+open import Induction.WellFounded using (WellFounded; Acc; acc; acc-inverse)
+open import Data.Nat.Properties as Nat
+open import Data.Nat.Induction using (<-wellFounded)
+open import Relation.Binary using (Tri; tri<; tri≈; tri>)
+
+-- Ordinals below omega^2.
+Ord<ω² : Set
+Ord<ω² = ℕ × ℕ
+
+infix 4 _<ω²_
+_<ω²_ : Rel Ord<ω²
+(a , m) <ω² (b , n) = a < b ⊎ (a ≡ b × m < n)
+
+------------------------------------------------------------------------
+-- Order structure
+
+<ω²-irrefl : ∀ (o : Ord<ω²) → ¬ (o <ω² o)
+<ω²-irrefl (a , m) (inj₁ a<a)      = Nat.<-irrefl refl a<a
+<ω²-irrefl (a , m) (inj₂ (_ , m<m)) = Nat.<-irrefl refl m<m
+
+<ω²-trans : ∀ {x y z : Ord<ω²} → x <ω² y → y <ω² z → x <ω² z
+<ω²-trans (inj₁ x<y) (inj₁ y<z) = inj₁ (Nat.<-trans x<y y<z)
+<ω²-trans (inj₁ x<y) (inj₂ (refl , _)) = inj₁ x<y
+<ω²-trans (inj₂ (refl , m<n)) (inj₁ y<z) = inj₁ y<z
+<ω²-trans (inj₂ (refl , m<n)) (inj₂ (refl , n<k)) = inj₂ (refl , Nat.<-trans m<n n<k)
+
+-- Trichotomy: for any two ordinals below omega^2, exactly one of
+-- "less", "equal", "greater" holds (in the `⊎` sense).
+<ω²-trichotomous : ∀ (x y : Ord<ω²) → x <ω² y ⊎ x ≡ y ⊎ y <ω² x
+<ω²-trichotomous (a , m) (b , n) with Nat.<-cmp a b
+... | tri< a<b _ _ = inj₁ (inj₁ a<b)
+... | tri> _ _ b<a = inj₂ (inj₂ (inj₁ b<a))
+... | tri≈ _ a≡b _ with Nat.<-cmp m n
+...   | tri< m<n _ _ = inj₁ (inj₂ (a≡b , m<n))
+...   | tri≈ _ m≡n _ = inj₂ (inj₁ (cong₂ _,_ a≡b m≡n))
+...   | tri> _ _ n<m = inj₂ (inj₂ (inj₂ (sym a≡b , n<m)))
+
+------------------------------------------------------------------------
+-- Well-foundedness
+--
+-- Accessible pairs are built by a lexicographic induction: first on the
+-- accessibility of the coefficient `a`, then on the accessibility of the
+-- constant `n`.  Each recursive call decreases one of the two witnesses.
+
+private
+  mutual
+
+    go : ∀ {a n} → Acc _<_ a → Acc _<_ n → Acc _<ω²_ (a , n)
+    go accA accN = acc (go′ accA accN)
+
+    -- The recursive calls below decrease one of the two accessibility
+    -- witnesses, which is the lexicographic shape Agda's size-change
+    -- termination checker accepts (and which the standard library uses for
+    -- its own lexicographic well-foundedness proof).
+    go′ : ∀ {a n} → Acc _<_ a → Acc _<_ n → ∀ {p} → p <ω² (a , n) → Acc _<ω²_ p
+    go′ (acc rsA) accN {b , m} (inj₁ b<a)          = go (rsA b<a) (<-wellFounded m)
+    go′ accA (acc rsN) {b , m} (inj₂ (refl , m<n)) = go accA (rsN m<n)
+
+<ω²-wf : WellFounded _<ω²_
+<ω²-wf (a , n) = go (<-wellFounded a) (<-wellFounded n)
+
+-- Consequence: no infinite strictly descending sequence below omega^2.
+<ω²-no-descent : (f : ℕ → Ord<ω²) → (∀ n → f (suc n) <ω² f n) → ⊥
+<ω²-no-descent = wf-no-descent <ω²-wf
+
+------------------------------------------------------------------------
+-- Ordinal addition
+--
+--   (a , m) + (b , n)  =  (a , m + n)          if b = 0
+--                      =  (a + b , n)          if b > 0
+--
+-- The first clause is the finite case; the second is *absorption*: adding
+-- a non-zero multiple of omega discards the finite tail of the left
+-- summand, because `n + omega*b = omega*b`.
+
+infixl 6 _+ᵒ_
+_+ᵒ_ : Ord<ω² → Ord<ω² → Ord<ω²
+(a , m) +ᵒ (zero  , n) = (a , m + n)
+(a , m) +ᵒ (suc b , n) = (a + suc b , n)
+
++ᵒ-identityˡ : ∀ (o : Ord<ω²) → (0 , 0) +ᵒ o ≡ o
++ᵒ-identityˡ (zero , n)  = cong (λ k → zero , k) (Nat.+-identityˡ n)
++ᵒ-identityˡ (suc b , n) = refl
+
++ᵒ-identityʳ : ∀ (o : Ord<ω²) → o +ᵒ (0 , 0) ≡ o
++ᵒ-identityʳ (a , m) = cong (λ k → a , k) (Nat.+-identityʳ m)
+
+-- Ordinal addition is associative.  (It is *not* commutative.)
++ᵒ-assoc : ∀ (x y z : Ord<ω²) → (x +ᵒ y) +ᵒ z ≡ x +ᵒ (y +ᵒ z)
++ᵒ-assoc (a , m) (zero , n) (zero , k) =
+  cong (λ t → a , t) (Nat.+-assoc m n k)
++ᵒ-assoc (a , m) (zero , n) (suc c , k) = refl
++ᵒ-assoc (a , m) (suc b , n) (zero , k) = refl
++ᵒ-assoc (a , m) (suc b , n) (suc c , k) =
+  cong (λ t → t , k) (Nat.+-assoc a (suc b) (suc c))
+
+------------------------------------------------------------------------
+-- The canonical counterexample to commutativity
+
+1ᵒ ωᵒ ωᵒ+1 : Ord<ω²
+1ᵒ    = (0 , 1)
+ωᵒ    = (1 , 0)
+ωᵒ+1  = (1 , 1)
+
+-- 1 + ω = ω
+1+ω : 1ᵒ +ᵒ ωᵒ ≡ ωᵒ
+1+ω = refl
+
+-- ω + 1 = ω + 1
+ω+1 : ωᵒ +ᵒ 1ᵒ ≡ ωᵒ+1
+ω+1 = refl
+
+-- and ω + 1 is *not* ω.
+ω+1≢ω : ¬ (ωᵒ+1 ≡ ωᵒ)
+ω+1≢ω eq = ¬zero≡suc (cong proj₂ (sym eq))
+  where
+  ¬zero≡suc : ¬ (zero ≡ suc zero)
+  ¬zero≡suc ()
+
+-- Therefore ordinal addition is not commut

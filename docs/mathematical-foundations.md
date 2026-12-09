@@ -1,0 +1,141 @@
+# Mathematical foundations
+
+## Setting
+
+The development is written in Agda 2.9.0 against agda-stdlib 2.4.1, in
+plain Martin-Löf type theory with `--safe`-compatible features only.
+There are **no postulates**, no `trustMe`, no `--allow-unsolved-metas`, and
+no use of the law of excluded middle.  Where a classical fact would be
+needed, the statement is either (a) restricted to decidable data, or
+(b) taken as an explicit hypothesis in a record.
+
+The choice is deliberate: a laboratory for hypercomputation that silently
+assumed classical logic would be unable to distinguish "the machine
+converges" from "it is not the case that the machine diverges".
+
+## Layer 1 — Logic and relations (`Sigma.Logic`)
+
+| Module | Content |
+| --- | --- |
+| `Prelude` | curated re-exports: `ℕ`, `Bool`, `Maybe`, `List`, `Σ`, `⊎`, `≡`, `Dec`; project abbreviations `DecEq`, `Rel`, `Pred`. |
+| `Connectives` | `¬?`, `∧?`, `∨?`, `→?`, `decToSum`, `dec-stable`, `Stable`, `excluded-middle-¬¬`. |
+| `Relations` | relation vocabulary; `wf-irreflexive` (well-founded ⇒ irreflexive); **`wf-no-descent`** (no infinite descending sequence). |
+
+`wf-no-descent` is the engine of every unconditional non-termination
+argument: if a configuration sequence strictly descends in a well-founded
+order, it is finite, so a machine that keeps stepping forever cannot have a
+final configuration.  The proof is by recursion on the accessibility
+predicate, and it is the reason `Spinner` can prove non-halting rather than
+merely observe it at bounded depth.
+
+## Layer 2 — Ordinals (`Sigma.Ordinals`)
+
+### Presentations, not sets
+
+An `OrdinalPresentation` is a carrier with:
+
+* a strict order `_<ᵒ_`, transitive and well founded;
+* a least element with `zero-min : ∀ o → ¬ (o <ᵒ zero)`;
+* a partial immediate successor: `succ : Carrier → Maybe Carrier`, with
+  `succ-above` (it lies above its argument) and `succ-least` (nothing lies
+  strictly between).
+
+Three distinctions are maintained throughout:
+
+1. a *presentation* is an order type, not a von Neumann ordinal — no
+   hereditary sets, no extensionality;
+2. a *notation system* is syntax with a translation; this repository does
+   not (yet) contain one beyond the pair representation below;
+3. **finite ordinals are not presentations**: the largest element of
+   `Fin (suc n)` has no successor inside the carrier, which is precisely
+   why `succ` is `Maybe`-valued.
+
+### Finite ordinals and ω
+
+`Sigma.Ordinals.Finite` provides
+
+* `NatOrd : OrdinalPresentation` — carrier `ℕ`, order `<`, well-foundedness
+  from `Data.Nat.Induction.<-wellFounded`.  Its order type is ω, the set of
+  finite ordinals; it is successor-closed, which is exactly the property
+  finite ordinals lack.
+* `FiniteOrdinal = Fin`, with `finite-wf`, `finite-total-order` and
+  `fin-bounded` (every index of `Fin (suc n)` is `≤ n`).
+* ordinal addition on the finite fragment, proved to coincide with
+  natural-number addition — hence `+ᵒ-assoc`, `+ᵒ-identityˡ/ʳ`, and
+  **`+ᵒ-comm`**, explicitly flagged as a finite-fragment-only phenomenon.
+* `no-finite-descent`, the instantiation of `wf-no-descent` at ω.
+
+### Ordinals below ω²
+
+`Sigma.Ordinals.OmegaSquared` implements the first genuinely transfinite
+fragment.  The carrier is `ℕ × ℕ`, where `(a , n)` denotes `ω·a + n`, and
+the order is lexicographic with the coefficient first.
+
+Proved:
+
+| Theorem | Statement |
+| --- | --- |
+| `<ω²-irrefl` | irreflexivity |
+| `<ω²-trans` | transitivity |
+| `<ω²-trichotomous` | `x < y ⊎ x ≡ y ⊎ y < x`, by `Nat.<-cmp` |
+| `<ω²-wf` | well-foundedness, by lexicographic induction on two `Acc` witnesses |
+| `<ω²-no-descent` | no infinite descending sequence |
+| `+ᵒ-assoc` | ordinal addition is associative |
+| `+ᵒ-identityˡ`, `+ᵒ-identityʳ` | both units |
+| `1+ω`, `ω+1`, `ω+1≢ω`, `+ᵒ-¬comm` | **addition is not commutative**: `1 + ω = ω ≠ ω + 1` |
+| `fs-below`, `fs-cofinal` | `k ↦ (a , k)` is a fundamental sequence at the limit `(suc a , 0)`, strictly below it and cofinal in it |
+
+The addition is defined by absorption:
+
+```
+(a , m) + (b , n) = (a , m + n)      if b = 0
+                  = (a + b , n)      if b > 0
+```
+
+which is exactly `n + ω·b = ω·b` for `b > 0`.  The non-commutativity
+witness is therefore not a syntactic accident: `1 + ω` and `ω + 1` are
+different ordinals and the proof of difference goes through `proj₂`.
+
+### What is *not* here
+
+* No Cantor normal form beyond exponent 1 (i.e. nothing above ω²).
+* No ε₀, no Veblen hierarchy, no ordinal collapsing.
+* No ordinal multiplication or exponentiation.
+* No general suprema: only the one cofinality result above.
+* Transfinite recursion is not available as a general principle here; the
+  transfinite part of the semantics (`Sigma.Ordinals.Stages`) is phrased as
+  an inductive *relation* over stage syntax rather than as a recursive
+  definition.
+
+### Documented path to Cantor normal form
+
+1. Terms `ω^a · c + b` with `a`, `b` in normal form and exponents weakly
+   decreasing; an `IsCNF` invariant carried as an index.
+2. Well-foundedness by the standard "exponent measure": the multiset of
+   exponents decreases under the order, formalised via accessibility on
+   finitely-supported functions rather than lists, to avoid a quotient.
+3. Comparison by the standard algorithm, with a proof that it agrees with
+   the order induced by the fundamental sequences.
+4. Addition and multiplication by the standard recursive definitions, with
+   associativity proved by well-founded induction on the exponent sum.
+5. Only then does ε₀ become reachable, by iterating the notation to its
+   least fixed point — a step that will need either a coalgebraic
+   presentation or an indexed family `CNF n` with an explicit height.
+
+## Layer 3 — Computability (`Sigma.Computability`)
+
+* `Alphabet` — carrier, decidable equality, blank.
+* `Tape` — focus + reversed left list + right list; total `rightAt` and
+  `leftAt` with blank fallback; read/write laws; movement laws; and the
+  content laws `moveR-moveL-rightAt` / `moveR-moveL-leftAt`: advancing and
+  retreating restores the tape *content* (the record itself is not
+  restored, because walking into unvisited territory materialises a blank).
+* `Partial` — `A → Maybe B`, Kleisli composition, pointwise associativity
+  and both identities.
+* `Oracle` — total Boolean oracles; query state; determinism; locality
+  (`step-locality`): a step depends on the oracle only through the answer
+  at the number the machine asks about.
+* `InfiniteTime`, `Accelerating`, `BSM` — see `docs/computational-models.md`
+  and `docs/semantics.md`.
+* `Comparison` — a data table of model profiles with `provedHere : Bool`
+  recording which relations are actually established in this repository.

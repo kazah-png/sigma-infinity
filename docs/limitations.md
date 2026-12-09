@@ -1,0 +1,51 @@
+# Limitations and proof-assumption registry
+
+This file is the authoritative list of what the repository does **not**
+establish.  It is meant to be read before citing anything from the code.
+
+## No postulates
+
+`grep -rn postulate agda/` finds only prose.  There are no axioms, no
+`trustMe`, no `{-# NON_TERMINATING #-}` and no unsolved metas.  Agda's
+termination and positivity checkers are on.
+
+Where an assumption is mathematically necessary it is a **field of a
+record**, so that every theorem depending on it is visibly conditional.
+
+## Proof-assumption registry
+
+| # | Assumption | Where | What breaks without it |
+| --- | --- | --- | --- |
+| A1 | `halt? : Q → Bool` with `halt?-halt : halt? q-halt ≡ true` | `TM`, `Machine` (oracle), `Machine` (ITTM) | `step-halt` and hence every halting proof (`inc-halts`) |
+| A2 | `lim-rule : (ℕ → Config) → Config` | `InfiniteTime.Machine` | nothing is proved about limit stages; the standard liminf rule is *not* formalised (existence and uniqueness of the limit configuration are open) |
+| A3 | `Schedule` fields: strict increase (`mono`) and bound (`bounded`) | `Accelerating.Schedule` | `limit-not-attained`; no geometric schedule is proved to satisfy them (only the `discrete` instance is proved) |
+| A4 | `Field` record with `plus`, `times`, `minus`, `0#`, `1#`, `le` | `BSM.Field` | the BSS step function exists but *no algebraic law* is assumed or proved |
+| A5 | `readout : Tape Symbol → ℕ` | `Oracle.Machine` | the oracle model's question encoding is machine-specific by design |
+| A6 | `DecEq Q` | all machine records | not used by the classical `step` (which branches on `halt?`), so no computation rule is assumed for the decision procedure |
+
+## Not formalised
+
+* **Ordinal notation beyond ω².** No Cantor normal form, no ε₀, no
+  multiplication or exponentiation.  `Sigma.Ordinals.OmegaSquared` stops at
+  `ω·a + n`.
+* **General suprema.** Only the one cofinality result `fs-cofinal` at
+  limits of the form `(suc a , 0)`.
+* **Transfinite recursion as a principle.** The transfinite part of the
+  semantics is an inductive *relation* over the stage syntax, not a
+  recursive function on ordinals.
+* **The standard ITTM limit rule.** See A2 and `docs/semantics.md`; the
+  rule is stated in prose, deliberately not postulated.
+* **Relative computability.** The oracle model exists; no theorem relates
+  its power to the classical model.  In particular there is no formalised
+  halting problem, no universal machine, and no diagonal argument.
+* **Complexity classes.** `Sigma.Complexity.Resources` proves footprint
+  bounds for the tape representation (`space-bound`) and provides an
+  `Overhead` interface; no class separation, lower bound or overhead
+  theorem is proved.
+* **Extraction to an executable.** The verification machine has no GHC, so
+  there is no `agda --compile` pipeline.  Evaluation of closed terms goes
+  through the type checker (see `tests/run_tests.py`); this is stated in
+  the README and is not presented as a compiled binary.
+* **CI execution.** `.github/workflows/ci.yml` is configured to mirror
+  `scripts/check.sh` on Linux, but it has **not been run** in this
+  environment (no CI runner was available).  It is not claimed as passing.

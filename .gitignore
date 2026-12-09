@@ -1,0 +1,18 @@
+# Agda interfaces
+*.agdai
+
+# Local toolchain (installed by scripts/bootstrap.sh)
+.toolchain/
+
+# Generated Agda library file
+.build/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

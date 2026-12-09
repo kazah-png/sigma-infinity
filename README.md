@@ -1,0 +1,173 @@
+# Σ∞ — The Transfinite Computation Laboratory
+
+A formally verified experimental laboratory for unconventional models of
+computation, ordinal mathematics, computability theory, and abstract machine
+semantics — written in Agda, with no postulates.
+
+```
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 25 library modules + 1 test module · ~2,300 lines
+    everything type checks · no axioms · no unsafe features
+```
+
+## What this is
+
+A research foundation, not a demonstration: every claim in the code is a
+proof term, every model has an executable step function, and every
+limitation is written down in [`docs/limitations.md`](docs/limitations.md)
+before it is discovered by a reader.
+
+It contains:
+
+* **Ordinals** — a presentation record; ω; the ω² fragment with a proved
+  strict total order, well-foundedness, associative addition, and a proof
+  that `1 + ω = ω ≠ ω + 1`.
+* **Machines** — classical Turing machines with a total transition
+  function; oracle machines; accelerating machines; infinite-time machines;
+  BSS-style register machines.
+* **Semantics** — small-step transition systems, terminal-state uniqueness,
+  a bounded iterator with run/un-run bridge lemmas, simulations and
+  bisimulations, and an inductive trace relation for transfinite stages.
+* **Verification** — correctness of a unary increment machine for every
+  input length; a proof of non-termination for a spinner; invariants;
+  determinism; tape footprint bounds.
+
+## Quick start
+
+```bash
+scripts/bootstrap.sh     # fetch Agda 2.9.0 + stdlib 2.4.1 into .toolchain/
+scripts/check.sh         # type check the whole formalisation
+scripts/test.sh          # ... plus evaluation tests
+```
+
+`make check` does the same where GNU make is available; the scripts are the
+canonical entry points because they need only bash and curl.
+
+### Install notes
+
+The Agda distribution used is the official 2.9.0 release binary — no GHC,
+cabal or stack is required to *type check*.  Because there is no Haskell
+backend on the verification machine, there is no `--compile` pipeline here:
+closed terms are evaluated by the type checker itself, both in
+`agda/Sigma/Tests/Runnable.agda` (through `refl`) and through the
+interaction protocol in `tests/run_tests.py`.
+
+## Repository map
+
+```
+agda/
+  Everything.agda            -- type checking this file checks the library
+  Sigma/
+    Prelude.agda
+    Logic/                   Connectives.agda  Relations.agda
+    Ordinals/                Presentation.agda  Finite.agda
+                             OmegaSquared.agda  Stages.agda
+    Computability/           Alphabet.agda  Tape.agda  Partial.agda
+                             Oracle.agda  InfiniteTime.agda
+                             Accelerating.agda  BSM.agda  Comparison.agda
+    Machines/                Classical.agda
+    Semantics/               Core.agda  Deterministic.agda  Simulation.agda
+    Verification/            Invariants.agda  Determinism.agda
+    Complexity/              Resources.agda
+    Examples/                Alphabets.agda  UnaryIncrement.agda  Spinner.agda
+    Tests/                   Runnable.agda          -- ground tests (refl)
+scripts/                     env.sh  bootstrap.sh  check.sh  test.sh
+tests/                       run_tests.py
+docs/                        architecture · mathematical-foundations
+                             computational-models · semantics · limitations
+                             roadmap
+```
+
+## The mathematics that is actually proved
+
+| Result | Module |
+| --- | --- |
+| `wf-no-descent` — well-founded orders have no infinite descending sequence | `Logic.Relations` |
+| ω is a presentation; `Fin n` is well founded and totally ordered | `Ordinals.Finite` |
+| `<ω²` is a strict total order, trichotomous, well founded | `Ordinals.OmegaSquared` |
+| ordinal addition below ω² is associative with both units | `Ordinals.OmegaSquared` |
+| `1 + ω = ω` and `ω + 1 ≠ ω`, hence `+ᵒ-¬comm` | `Ordinals.OmegaSquared` |
+| `k ↦ (a , k)` is cofinal below `(suc a , 0)` | `Ordinals.OmegaSquared` |
+| tape movement preserves content (`moveR-moveL-*`) | `Computability.Tape` |
+| Kleisli composition of partial functions is associative | `Computability.Partial` |
+| a deterministic system has at most one terminal state | `Semantics.Core` |
+| `run` is sound for `⟶*`; `run-add`; `run-suc`; halting is monotone | `Semantics.Deterministic` |
+| the increment machine is correct for **all** input lengths and halts | `Examples.UnaryIncrement` |
+| the spinner halts **nowhere** (`spin-¬halts`) | `Examples.Spinner` |
+| oracle consultation is local to the queried number | `Computability.Oracle` |
+| the finite prefix of an ITTM trace is the bounded run, and is unique | `Computability.InfiniteTime` |
+| an accelerating schedule never attains its limit | `Computability.Accelerating` |
+| acceleration preserves halting | `Computability.Accelerating` |
+| one tape move grows the footprint by at most one cell; `space-bound` | `Complexity.Resources` |
+| invariants hold along every derivation | `Verification.Invariants` |
+| a machine configuration has at most one terminal successor | `Verification.Determinism` |
+
+## Running the examples
+
+`scripts/test.sh` type checks everything and then normalises closed terms
+through Agda's interaction protocol.  Actual output of the harness:
+
+```
+== typecheck: agda/Everything.agda
+   OK
+== typecheck: agda/Sigma/Tests/Runnable.agda
+   OK
+== evaluation
+   OK   R.run 4 (scan , inp 2)            => just (halt , write bnk end (mkTape (mrk ∷ mrk ∷ mrk ∷ []) end []))
+   OK   R.run 5 (scan , inp 2)            => nothing
+   OK   R.run 1000 (spin , mkTape [] bnk []) => just (spin , …)
+   OK   1ᵒ +ᵒ ωᵒ                          => 1 , 0
+   OK   ωᵒ +ᵒ 1ᵒ                          => 1 , 1
+   OK   2 +ᵒ 3                            => 5
+   OK   duration discrete 7               => fin 7
+
+All checks passed.
+```
+
+The increment machine starts on two tally marks followed by an end marker
+and, after four steps, is in its halting state having visited three cells;
+after five steps it has stopped (`nothing`).  The spinner, by contrast,
+returns the *same* configuration after 1000 steps — a bounded observation.
+The unbounded statement is the theorem `spin-¬halts`.
+
+`agda/Sigma/Tests/Runnable.agda` contains eight further ground facts proved
+by `refl`, so type checking that module *is* running them:
+halting at step 5, halting state after step 4, head on the end marker,
+three visited cells, the spinner unchanged after 64 steps, `1 + ω = ω`,
+`ω + 1 = ω + 1`, and `duration discrete 3 = fin 3`.
+
+## Status of every claim
+
+| Status | Applies to |
+| --- | --- |
+| **Proven** | every theorem in the table above; all are proof terms checked by Agda |
+| **Type checked** | 25 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Tested** | 8 ground tests (`refl`) + 7 evaluated expressions (harness) |
+| **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
+| **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |
+| **Planned** | Cantor normal form, ε₀, relative computability, CI execution — `docs/roadmap.md` |
+
+## Limitations
+
+Read [`docs/limitations.md`](docs/limitations.md) before citing anything.
+The short version:
+
+* no Cantor normal form beyond ω², no ε₀, no ordinal multiplication;
+* the ITTM limit rule (liminf) is a **parameter**, not formalised;
+* acceleration, as formalised, provably adds no computational power;
+* no relative-power result, no halting problem, no complexity classes;
+* no compiled executable (no GHC backend); evaluation is by the type checker;
+* the CI workflow is configured but has **not been executed** here.
+
+## Documentation
+
+* [`docs/architecture.md`](docs/architecture.md) — layering, design decisions, build.
+* [`docs/mathematical-foundations.md`](docs/mathematical-foundations.md) — what is proved about ordinals, and the path to CNF.
+* [`docs/computational-models.md`](docs/computational-models.md) — the five models side by side.
+* [`docs/semantics.md`](docs/semantics.md) — iterator, traces, limit rule, what "execution" means.
+* [`docs/limitations.md`](docs/limitations.md) — proof-assumption registry and non-claims.
+* [`docs/roadmap.md`](docs/roadmap.md) — milestones M0–M12 with obligations.
+
+## Contributing, citation, licence
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CITATION.cff`](CITATION.cff).
+MIT licensed — see [`LICENSE`](LICENSE).
