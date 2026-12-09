@@ -2,6 +2,8 @@
 
 <https://github.com/kazah-png/sigma-infinity>
 
+[![agda](https://github.com/kazah-png/sigma-infinity/actions/workflows/ci.yml/badge.svg)](https://github.com/kazah-png/sigma-infinity/actions/workflows/ci.yml)
+
 A formally verified experimental laboratory for unconventional models of
 computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
@@ -163,7 +165,7 @@ The short version:
 * acceleration, as formalised, provably adds no computational power;
 * no relative-power result, no halting problem, no complexity classes;
 * no compiled executable (no GHC backend); evaluation is by the type checker;
-* the CI workflow is configured but has **not been executed** here.
+* the CI workflow runs `scripts/check.sh` + `scripts/test.sh` on Linux and is green (see the badge).
 
 ## Documentation
 

@@ -125,9 +125,10 @@ resource measure.
 
 *Delivered:* pinned toolchain bootstrap, `scripts/check.sh`,
 `scripts/test.sh`, evaluation harness, CI workflow file, documentation.
-*Obligations:* (i) execute the CI workflow on a real runner and record the
-result, (ii) publish a tagged release, (iii) add a Nix or Docker pin for
-the toolchain.
+*Delivered:* the CI workflow has been executed on GitHub's Linux runner
+(run 48226455661, green: install → type check → tests).
+*Obligations:* (i) publish a tagged release, (ii) add a Nix or Docker pin
+for the toolchain, (iii) a Windows CI job (the development platform).
 
 ## Open research questions
 

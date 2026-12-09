@@ -48,6 +48,8 @@ record**, so that every theorem depending on it is visibly conditional.
   there is no `agda --compile` pipeline.  Evaluation of closed terms goes
   through the type checker (see `tests/run_tests.py`); this is stated in
   the README and is not presented as a compiled binary.
-* **CI execution.** `.github/workflows/ci.yml` is configured to mirror
-  `scripts/check.sh` on Linux, but it has **not been run** in this
-  environment (no CI runner was available).  It is not claimed as passing.
+* **CI execution.** `.github/workflows/ci.yml` mirrors `scripts/check.sh`
+  and `scripts/test.sh` on a clean Linux runner.  It has been executed
+  (run 48226455661 on `main`: install, type check, tests — all green,
+  51 s).  The local verification on Windows was done with the same
+  script, not with GitHub's runner.
