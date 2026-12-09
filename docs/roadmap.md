@@ -36,10 +36,10 @@ finite addition with associativity, both identities and commutativity
 ## M2 — Classical computability [done]
 
 *Delivered:* alphabets, tapes with content laws, classical TMs, the
-executable iterator, `UnaryIncrement` with a correctness theorem for all
-input lengths, `Spinner` with a non-termination proof.
-*Obligations:* none for the model; adding a second worked machine (e.g. a
-binary successor machine) is optional follow-up work.
+executable iterator, `UnaryIncrement` and `Erase` with correctness theorems
+for all input lengths, `Spinner` with a non-termination proof.
+*Obligations:* none for the model; further machines (a binary successor, a
+copier) would be routine applications of the same pattern.
 
 ## M3 — Oracle machines [partial]
 

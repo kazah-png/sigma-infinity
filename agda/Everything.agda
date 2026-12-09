@@ -42,6 +42,7 @@ open import Sigma.Machines.Classical
 open import Sigma.Examples.Alphabets
 open import Sigma.Examples.UnaryIncrement
 open import Sigma.Examples.Spinner
+open import Sigma.Examples.Erase
 
 -- Verification and complexity
 open import Sigma.Verification.Invariants

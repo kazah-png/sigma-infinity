@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 26 library modules + 1 test module · ~2,450 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 27 library modules + 1 test module · ~2,600 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -73,7 +73,8 @@ agda/
     Semantics/               Core.agda  Deterministic.agda  Simulation.agda
     Verification/            Invariants.agda  Determinism.agda
     Complexity/              Resources.agda
-    Examples/                Alphabets.agda  UnaryIncrement.agda  Spinner.agda
+    Examples/                Alphabets.agda  UnaryIncrement.agda
+                             Erase.agda  Spinner.agda
     Tests/                   Runnable.agda          -- ground tests (refl)
 scripts/                     env.sh  bootstrap.sh  check.sh  test.sh
 tests/                       run_tests.py
@@ -97,6 +98,7 @@ docs/                        architecture · mathematical-foundations
 | a deterministic system has at most one terminal state | `Semantics.Core` |
 | `run` is sound for `⟶*`; `run-add`; `run-suc`; halting is monotone | `Semantics.Deterministic` |
 | the increment machine is correct for **all** input lengths and halts | `Examples.UnaryIncrement` |
+| the erasing machine is correct for **all** input lengths and halts | `Examples.Erase` |
 | the spinner halts **nowhere** (`spin-¬halts`) | `Examples.Spinner` |
 | oracle consultation is local to the queried number | `Computability.Oracle` |
 | every classical machine embeds in an oracle machine; runs agree for **every** oracle | `Computability.OracleEmbedding` |
@@ -123,6 +125,7 @@ through Agda's interaction protocol.  Actual output of the harness:
 == evaluation
    OK   R.run 4 (scan , inp 2)            => just (halt , write bnk end (mkTape (mrk ∷ mrk ∷ mrk ∷ []) end []))
    OK   R.run 5 (scan , inp 2)            => nothing
+   OK   R.run 4 (scan , inp 2)            => just (halt , write bnk end (mkTape (bnk ∷ bnk ∷ bnk ∷ []) end []))
    OK   R.run 1000 (spin , mkTape [] bnk []) => just (spin , …)
    OK   1ᵒ +ᵒ ωᵒ                          => 1 , 0
    OK   ωᵒ +ᵒ 1ᵒ                          => 1 , 1
@@ -138,18 +141,19 @@ after five steps it has stopped (`nothing`).  The spinner, by contrast,
 returns the *same* configuration after 1000 steps — a bounded observation.
 The unbounded statement is the theorem `spin-¬halts`.
 
-`agda/Sigma/Tests/Runnable.agda` contains eight further ground facts proved
-by `refl`, so type checking that module *is* running them:
-halting at step 5, halting state after step 4, head on the end marker,
-three visited cells, the spinner unchanged after 64 steps, `1 + ω = ω`,
-`ω + 1 = ω + 1`, and `duration discrete 3 = fin 3`.
+`agda/Sigma/Tests/Runnable.agda` contains twelve further ground facts proved
+by `refl`, so type checking that module *is* running them: halting at step
+5, halting state after step 4, head on the end marker, three visited cells,
+the spinner unchanged after 64 steps, `1 + ω = ω`, `ω + 1 = ω + 1`,
+`duration discrete 3 = fin 3`, the embedded machine halting with an
+always-true oracle, and the erasing machine halting with three blank cells.
 
 ## Status of every claim
 
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 26 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Type checked** | 27 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
 | **Tested** | 8 ground tests (`refl`) + 7 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |

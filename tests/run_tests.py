@@ -44,6 +44,8 @@ EVALUATIONS = [
      ["halt", "mrk ∷ mrk ∷ mrk ∷ []"]),
     ("Sigma/Examples/UnaryIncrement.agda", "R.run 5 (scan , inp 2)",
      ["nothing"]),
+    ("Sigma/Examples/Erase.agda", "R.run 4 (scan , inp 2)",
+     ["halt", "bnk ∷ bnk ∷ bnk ∷ []"]),
     ("Sigma/Examples/Spinner.agda", "R.run 1000 (spin , mkTape [] bnk [])",
      ["just", "spin"]),
     ("Sigma/Ordinals/OmegaSquared.agda", "1ᵒ +ᵒ ωᵒ", ["1"]),
@@ -116,7 +118,7 @@ def main():
             continue
         missing = [e for e in expected if e not in nf]
         status = "OK  " if not missing else "FAIL"
-        print("   %s %-46s => %s" % (status, expression, nf[:160]))
+        print("   %s %-34s %-34s => %s" % (status, os.path.basename(module), expression, nf[:150]))
         if missing:
             print("        missing:", missing)
             failures.append(expression)

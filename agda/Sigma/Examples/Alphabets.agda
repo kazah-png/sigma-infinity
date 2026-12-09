@@ -31,3 +31,10 @@ end ≟ₜ end = yes refl
 
 Tally : Alphabet
 Tally = record { Symbol = TallySymbol ; _≟_ = _≟ₜ_ ; blank = bnk }
+
+-- Shifting one cell right prepends a symbol to the visited part.  This is
+-- the list identity behind the inductions in the worked examples.
+rep-shift : ∀ (s : TallySymbol) (m : ℕ) (l : List TallySymbol)
+          → replicate (suc m) s ++ (s ∷ l) ≡ replicate (suc (suc m)) s ++ l
+rep-shift s zero    l = refl
+rep-shift s (suc m) l = cong (s ∷_) (rep-shift s m l)

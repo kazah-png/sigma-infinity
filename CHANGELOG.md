@@ -19,6 +19,9 @@ project adheres to semantic versioning.
 - `classicalSimulation`: the oracle embedding is a `Simulation` object, so
   `simulates*` lifts it to whole derivations
   (`classical-derivations-simulate`).
+- `Sigma.Examples.Erase`: a second terminating machine, with `erase-spec`
+  (correct for every input length), `erase-halts`, and three ground tests;
+  `rep-shift` in `Examples.Alphabets` is now shared by both examples.
 - Ground test `test-oracle-embed` (the embedded increment machine halts in
   five steps with an oracle that always answers `true`).
 - Documentation: oracle section of `docs/computational-models.md`, M3/M9

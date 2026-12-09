@@ -22,6 +22,7 @@ open import Sigma.Computability.Accelerating
 open import Sigma.Examples.Alphabets
 import Sigma.Examples.UnaryIncrement as U
 import Sigma.Examples.Spinner as Sp
+import Sigma.Examples.Erase as E
 
 
 -- 1. The increment machine halts on two marks after exactly five steps.
@@ -75,3 +76,17 @@ module ORI = Or.Machine.Run Tally always-yes EmbInc.OM
 test-oracle-embed
   : ORI.run 5 (EmbInc.injᶜ (U.scan , U.inp 2)) ≡ nothing
 test-oracle-embed = refl
+
+------------------------------------------------------------------------
+-- 10. The erasing machine: same shape, different write.
+
+test-erase-halts : E.R.run 5 (E.scan , E.inp 2) ≡ nothing
+test-erase-halts = refl
+
+test-erase-focus : mapMaybe (λ c → focus (proj₂ c)) (E.R.run 4 (E.scan , E.inp 2)) ≡ just end
+test-erase-focus = refl
+
+-- ... and the visited cells really are blank, not marks.
+test-erase-blanks : mapMaybe (λ c → left (proj₂ c)) (E.R.run 4 (E.scan , E.inp 2))
+                  ≡ just (replicate 3 bnk)
+test-erase-blanks = refl

@@ -66,13 +66,6 @@ module R = Run inc
 inp : ℕ → Tape TallySymbol
 inp n = mkTape [] mrk (replicate n mrk ++ end ∷ [])
 
--- Shifting one cell right prepends a mark to the visited part; the
--- arithmetic identity behind the induction below.
-marks-shift : ∀ m (l : List TallySymbol)
-            → replicate (suc m) mrk ++ (mrk ∷ l) ≡ replicate (suc (suc m)) mrk ++ l
-marks-shift zero    l = refl
-marks-shift (suc m) l = cong (mrk ∷_) (marks-shift m l)
-
 -- Specification, generalised over the visited prefix `l`.
 inc-spec-gen : ∀ n (l : List TallySymbol)
              → R.run (suc (suc n)) (scan , mkTape l mrk (replicate n mrk ++ end ∷ []))
@@ -80,7 +73,7 @@ inc-spec-gen : ∀ n (l : List TallySymbol)
 inc-spec-gen zero    l = refl
 inc-spec-gen (suc m) l =
   trans (inc-spec-gen m (mrk ∷ l))
-        (cong (λ t → just (halt , t)) (cong (λ x → mkTape x end []) (marks-shift m l)))
+        (cong (λ t → just (halt , t)) (cong (λ x → mkTape x end []) (rep-shift mrk m l)))
 
 -- The specification at the canonical input.
 inc-spec : ∀ n

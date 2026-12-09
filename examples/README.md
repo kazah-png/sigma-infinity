@@ -6,6 +6,7 @@ type checked is not an example:
 | Machine | Module | What is shown |
 | --- | --- | --- |
 | Unary increment | `agda/Sigma/Examples/UnaryIncrement.agda` | `inc-spec` (correct for **all** input lengths), `inc-halts` (explicit halting bound), `inc-spec-gen` (the generalised statement over the visited prefix) |
+| Erase | `agda/Sigma/Examples/Erase.agda` | `erase-spec` (correct for **all** input lengths), `erase-halts`; the same scan/rewrite/stop pattern with a real write |
 | Spinner | `agda/Sigma/Examples/Spinner.agda` | `spin-run` (the configuration never changes), `spin-diverges`, `spin-¬halts` (non-termination for all bounds) |
 | Ground tests | `agda/Sigma/Tests/Runnable.agda` | eight `refl`-checked evaluations of the step function |
 | Ordinals | `agda/Sigma/Ordinals/OmegaSquared.agda` | `1 + ω = ω`, `ω + 1 ≠ ω`, cofinal fundamental sequences |
