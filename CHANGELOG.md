@@ -14,6 +14,10 @@ project adheres to semantic versioning.
   "time to halt" well defined.
 - `UnaryIncrement.inc-halts-at` and **`inc-time-exact`**: the increment
   machine halts after exactly `n + 2` steps, not merely "at some bound".
+- `Sigma.Examples.IncInvariant`: a safety property of the increment
+  machine (`P`: every reachable configuration is still scanning, or is
+  halting *with the head on the end marker*), proved by feeding `P` to the
+  generic `invariant-along`; corollary `inc-halt-focus`.
 - `Sigma.Computability.TapeEquiv`: observational equivalence of tapes
   (`_≈ₜ_`), proved to be an equivalence relation, a congruence for
   `write`/`move`, and satisfied by `moveL (moveR t) ≈ₜ t`.

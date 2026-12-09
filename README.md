@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 29 library modules + 1 test module · ~2,900 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 30 library modules + 1 test module · ~3,000 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -115,6 +115,7 @@ docs/                        architecture · mathematical-foundations
 | acceleration preserves halting | `Computability.Accelerating` |
 | one tape move grows the footprint by at most one cell; `space-bound` | `Complexity.Resources` |
 | invariants hold along every derivation | `Verification.Invariants` |
+| a reachable halting configuration of the increment machine has the head on the end marker (`inc-halt-focus`) | `Examples.IncInvariant` |
 | simulations compose | `Semantics.Simulation` |
 | a machine configuration has at most one terminal successor | `Verification.Determinism` |
 
@@ -161,7 +162,7 @@ observation through `_≈ₜ_`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 29 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Type checked** | 30 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
 | **Tested** | 8 ground tests (`refl`) + 7 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |

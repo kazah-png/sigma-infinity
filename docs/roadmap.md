@@ -109,12 +109,14 @@ separation; the `ModelProfile` table is the place to record the outcome and
 models, (ii) a bisimulation that is not just the identity, (iii) using
 `_≈ₜ_` to state the tape laws of the ITTM limit rule.
 
-## M10 — Advanced formal verification [planned]
+## M10 — Advanced formal verification [partial]
 
-*Obligations:* machine-checked proofs of simulation-based correctness for a
-non-trivial machine pair; invariant generation for the examples; a proof
-that the increment machine computes the successor function on an encoded
-numeral representation.
+*Delivered:* a machine-checked safety invariant for the increment machine
+(`Examples.IncInvariant`: reachable halting configurations have the head on
+the end marker), derived from the generic `invariant-along`.
+*Obligations:* simulation-based correctness for a non-trivial machine pair;
+invariant *generation*; a proof that the increment machine computes the
+successor function on an encoded numeral representation.
 
 ## M11 — Complexity and resource analysis [partial]
 
