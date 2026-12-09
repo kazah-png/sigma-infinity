@@ -1,6 +1,6 @@
 # Σ∞ — The Transfinite Computation Laboratory
 
-<https://github.com/kazah-png/sigma-infinity>
+<img src="assets/logo.svg" alt="Σ∞ — ordinals, abstract machines, operational semantics; Agda, mechanically checked, no postulates" width="720">
 
 [![agda](https://github.com/kazah-png/sigma-infinity/actions/workflows/ci.yml/badge.svg)](https://github.com/kazah-png/sigma-infinity/actions/workflows/ci.yml)
 
@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 27 library modules + 1 test module · ~2,600 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 27 library modules + 1 test module · ~2,700 lines
     everything type checks · no axioms · no unsafe features
 ```
 

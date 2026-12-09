@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="260" viewBox="0 0 860 260" role="img" aria-labelledby="t d">
+  <title id="t">Σ∞ — The Transfinite Computation Laboratory</title>
+  <desc id="d">A dark banner with the sigmas and infinity glyph, the project title, and three rising marks suggesting transfinitely many stages.</desc>
+
+  <rect x="1" y="1" width="858" height="258" rx="28" fill="#0F1720" stroke="#243244" stroke-width="2"/>
+
+  <!-- glyph -->
+  <text x="52" y="168" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="116" font-weight="600" fill="#F2F5F8" letter-spacing="2">Σ∞</text>
+
+  <!-- divider -->
+  <line x1="300" y1="56" x2="300" y2="204" stroke="#243244" stroke-width="2"/>
+
+  <!-- title -->
+  <text x="340" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="29" font-weight="600" fill="#F2F5F8">Transfinite Computation Laboratory</text>
+
+  <!-- subtitle -->
+  <text x="341" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="17" fill="#9DB0C6">ordinals · abstract machines · operational semantics</text>
+
+  <!-- meta -->
+  <text x="341" y="184" font-family="Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="15" fill="#7E93AB">Agda · mechanically checked · no postulates</text>
+
+  <!-- rising stages -->
+  <g stroke-linecap="round">
+    <line x1="341" y1="212" x2="756" y2="212" stroke="#1B2735" stroke-width="2"/>
+    <line x1="756" y1="204" x2="756" y2="212" stroke="#4C9AFF" stroke-width="4"/>
+    <line x1="784" y1="192" x2="784" y2="212" stroke="#F0B429" stroke-width="4"/>
+    <line x1="812" y1="178" x2="812" y2="212" stroke="#57D9A3" stroke-width="4"/>
+  </g>
+</svg>
