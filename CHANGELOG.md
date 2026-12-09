@@ -14,6 +14,10 @@ project adheres to semantic versioning.
   "time to halt" well defined.
 - `UnaryIncrement.inc-halts-at` and **`inc-time-exact`**: the increment
   machine halts after exactly `n + 2` steps, not merely "at some bound".
+- `Sigma.Computability.Search`: verified bounded search (`searchFrom`) with
+  `search-sound`, `search-true`, `search-minimal` and `search-complete`;
+  `ForMachine.firstHalt` computes the first stopping instant within a
+  fuel, with `firstHalt-halts`, `firstHalt-bound` and `firstHalt-first`.
 - `Sigma.Computability.Decision`: deciders (accept/reject states), `Accepts`,
   `Rejects`, **`not-both`** (a configuration is never both accepted and
   rejected, via `haltsAt-unique`), **`complement`** with the four

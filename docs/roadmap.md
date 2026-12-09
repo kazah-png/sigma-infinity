@@ -125,7 +125,9 @@ successor function on an encoded numeral representation.
 *Delivered:* footprint bounds (`space-moveR`, `space-moveL`, `space-bound`);
 `Overhead` interface; **time accounting**: `HaltsAt`, `haltsAt-unique`
 (a machine stops at exactly one instant) and `inc-time-exact` (the increment
-machine halts after exactly `n + 2` steps).
+machine halts after exactly `n + 2` steps); verified bounded search
+(`search-sound/minimal/complete`) and `firstHalt` for the first stopping
+instant within a fuel.
 *Obligations:* (i) time accounting through the iterator, (ii) a proved
 overhead bound for a concrete simulation, (iii) a machine-independent
 resource measure.

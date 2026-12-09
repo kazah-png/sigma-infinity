@@ -118,6 +118,7 @@ test-ord-eq = refl
 -- observation at a concrete index.
 
 open import Sigma.Computability.TapeEquiv
+open import Sigma.Examples.Alphabets
 
 module TE = Equiv bnk
 
@@ -127,3 +128,17 @@ sample-tape = mkTape (mrk ∷ []) end (mrk ∷ mrk ∷ [])
 test-tape-equiv : rightAt bnk (moveL bnk (moveR bnk sample-tape)) 2
                 ≡ rightAt bnk sample-tape 2
 test-tape-equiv = moveR-moveL-rightAt bnk sample-tape 2
+
+------------------------------------------------------------------------
+-- 13. Bounded search for the stopping instant, executed.
+
+open import Sigma.Computability.Search
+import Sigma.Machines.Classical as C
+
+module FM = ForMachine (C.Classical.Sys Tally U.inc)
+
+test-first-halt : FM.firstHalt 10 (U.scan , U.inp 2) ≡ just 5
+test-first-halt = refl
+
+test-first-halt-under : FM.firstHalt 3 (U.scan , U.inp 2) ≡ nothing
+test-first-halt-under = refl
