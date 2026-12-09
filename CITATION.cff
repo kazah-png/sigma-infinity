@@ -9,7 +9,7 @@ abstract: >-
   computation, ordinal mathematics, computability theory, and abstract machine
   semantics, written in Agda.
 license: MIT
-repository-code: "https://example.invalid/sigma-infinity"
+repository-code: "https://github.com/kazah-png/sigma-infinity"
 keywords:
   - agda
   - formal-verification

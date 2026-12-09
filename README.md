@@ -1,5 +1,7 @@
 # Σ∞ — The Transfinite Computation Laboratory
 
+<https://github.com/kazah-png/sigma-infinity>
+
 A formally verified experimental laboratory for unconventional models of
 computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
