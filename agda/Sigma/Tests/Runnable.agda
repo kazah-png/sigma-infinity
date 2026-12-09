@@ -90,3 +90,22 @@ test-erase-focus = refl
 test-erase-blanks : mapMaybe (λ c → left (proj₂ c)) (E.R.run 4 (E.scan , E.inp 2))
                   ≡ just (replicate 3 bnk)
 test-erase-blanks = refl
+
+------------------------------------------------------------------------
+-- 11. The omega^2 order as a library `StrictTotalOrder`.
+--
+-- The same order, consumed through the standard-library interface.
+
+open import Relation.Binary using (StrictTotalOrder)
+open import Relation.Nullary.Decidable using (does)
+
+open StrictTotalOrder <ω²-strictTotalOrder using () renaming (_<?_ to _<ω²?_)
+
+test-ord-lt : does ((1 , 0) <ω²? (2 , 0)) ≡ true
+test-ord-lt = refl
+
+test-ord-gt : does ((2 , 0) <ω²? (1 , 0)) ≡ false
+test-ord-gt = refl
+
+test-ord-eq : does ((1 , 1) <ω²? (1 , 1)) ≡ false
+test-ord-eq = refl

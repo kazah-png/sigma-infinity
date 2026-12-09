@@ -32,7 +32,9 @@ open import Sigma.Logic.Relations
 open import Induction.WellFounded using (WellFounded; Acc; acc; acc-inverse)
 open import Data.Nat.Properties as Nat
 open import Data.Nat.Induction using (<-wellFounded)
-open import Relation.Binary using (Tri; tri<; tri≈; tri>)
+open import Relation.Binary using (Tri; tri<; tri≈; tri>; StrictTotalOrder)
+open import Relation.Binary.Structures using (IsStrictTotalOrder; IsStrictPartialOrder)
+open import Relation.Binary.PropositionalEquality as PE using (isEquivalence)
 
 -- Ordinals below omega^2.
 Ord<ω² : Set
@@ -65,6 +67,59 @@ _<ω²_ : Rel Ord<ω²
 ...   | tri< m<n _ _ = inj₁ (inj₂ (a≡b , m<n))
 ...   | tri≈ _ m≡n _ = inj₂ (inj₁ (cong₂ _,_ a≡b m≡n))
 ...   | tri> _ _ n<m = inj₂ (inj₂ (inj₂ (sym a≡b , n<m)))
+
+-- The order is asymmetric (immediate from transitivity + irreflexivity).
+<ω²-asym : Asymmetric _<ω²_
+<ω²-asym x<y y<x = <ω²-irrefl _ (<ω²-trans x<y y<x)
+
+-- Trichotomy in the shape expected by the standard library (`Tri`).
+<ω²-toTri : ∀ {x y : Ord<ω²}
+          → x <ω² y ⊎ x ≡ y ⊎ y <ω² x
+          → Tri (x <ω² y) (x ≡ y) (y <ω² x)
+<ω²-toTri {x} {y} (inj₁ x<y) =
+  tri< x<y (λ x≡y → <ω²-irrefl y (subst (λ z → z <ω² y) x≡y x<y)) (<ω²-asym x<y)
+<ω²-toTri {x} {y} (inj₂ (inj₁ x≡y)) =
+  tri≈ (λ x<y → <ω²-irrefl y (subst (λ z → z <ω² y) x≡y x<y))
+       x≡y
+       (λ y<x → <ω²-irrefl y (subst (λ z → y <ω² z) x≡y y<x))
+<ω²-toTri {x} {y} (inj₂ (inj₂ y<x)) =
+  tri> (λ x<y → <ω²-asym y<x x<y)
+       (λ x≡y → <ω²-irrefl y (subst (λ z → y <ω² z) x≡y y<x))
+       y<x
+
+------------------------------------------------------------------------
+-- Packaging the order for the standard library
+--
+-- `<ω²-strictTotalOrder` is a `StrictTotalOrder` bundle, so the order can be
+-- consumed by library code written against that interface (sorting,
+-- `Data.AVL`, …) without re-proving anything.
+
+-- `_<ω²_` respects equality on the right ...
+<ω²-respʳ : ∀ {x u v : Ord<ω²} → u ≡ v → x <ω² u → x <ω² v
+<ω²-respʳ refl p = p
+
+-- ... and on the left.
+<ω²-respˡ : ∀ {x y v : Ord<ω²} → x ≡ y → x <ω² v → y <ω² v
+<ω²-respˡ refl p = p
+
+<ω²-isStrictTotalOrder : IsStrictTotalOrder _≡_ _<ω²_
+<ω²-isStrictTotalOrder = record
+  { isStrictPartialOrder = record
+      { isEquivalence = isEquivalence
+      ; irrefl        = λ { refl → <ω²-irrefl _ }
+      ; trans         = <ω²-trans
+      ; <-resp-≈      = <ω²-respʳ , <ω²-respˡ
+      }
+  ; compare = λ x y → <ω²-toTri {x} {y} (<ω²-trichotomous x y)
+  }
+
+<ω²-strictTotalOrder : StrictTotalOrder 0ℓ 0ℓ 0ℓ
+<ω²-strictTotalOrder = record
+  { Carrier            = Ord<ω²
+  ; _≈_                = _≡_
+  ; _<_                = _<ω²_
+  ; isStrictTotalOrder = <ω²-isStrictTotalOrder
+  }
 
 ------------------------------------------------------------------------
 -- Well-foundedness

@@ -3,7 +3,8 @@ title: "Σ∞ — The Transfinite Computation Laboratory"
 message: "If you use this formalisation, please cite it as below."
 type: software
 authors:
-  - name: "Sigma Infinity contributors"
+  - name: "Kazah"
+    website: "https://github.com/kazah-png"
 abstract: >-
   A formally verified experimental laboratory for unconventional models of
   computation, ordinal mathematics, computability theory, and abstract machine

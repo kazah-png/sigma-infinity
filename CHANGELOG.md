@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project adheres to semantic versioning.
 
+## [Unreleased]
+
+### Added
+
+- `OmegaSquared`: `<ω²-asym`, `<ω²-toTri`, `<ω²-isStrictTotalOrder` and the
+  bundle `<ω²-strictTotalOrder : StrictTotalOrder 0ℓ 0ℓ 0ℓ`, so the order
+  can be consumed through the standard-library interface.
+- Three ground tests exercising `_<?_` from that bundle.
+- `AUTHORS.md`, and authorship of every commit is now Kazah (@kazah-png).
+
 ## [0.2.0] — 2026-12-09
 
 ### Added

@@ -60,7 +60,8 @@ none of which is claimed today.
 ## M4 — Transfinite ordinal frameworks [partial]
 
 *Delivered:* ω² fragment with total order, well-foundedness, associative
-addition, non-commutativity, cofinal fundamental sequence; stage syntax.
+addition, non-commutativity, cofinal fundamental sequence; the order packaged
+as a `StrictTotalOrder`; stage syntax.
 *Prerequisites for completion:* a quotient-free representation of finitely
 supported functions (for the CNF exponent measure).
 *Obligations:* (i) Cantor normal form up to any fixed exponent tower,

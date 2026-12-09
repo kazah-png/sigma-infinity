@@ -90,6 +90,7 @@ docs/                        architecture · mathematical-foundations
 | `wf-no-descent` — well-founded orders have no infinite descending sequence | `Logic.Relations` |
 | ω is a presentation; `Fin n` is well founded and totally ordered | `Ordinals.Finite` |
 | `<ω²` is a strict total order, trichotomous, well founded | `Ordinals.OmegaSquared` |
+| `<ω²` is packaged as the library's `StrictTotalOrder` (`<ω²-strictTotalOrder`, `_<?_`) | `Ordinals.OmegaSquared` |
 | ordinal addition below ω² is associative with both units | `Ordinals.OmegaSquared` |
 | `1 + ω = ω` and `ω + 1 ≠ ω`, hence `+ᵒ-¬comm` | `Ordinals.OmegaSquared` |
 | `k ↦ (a , k)` is cofinal below `(suc a , 0)` | `Ordinals.OmegaSquared` |
@@ -141,12 +142,13 @@ after five steps it has stopped (`nothing`).  The spinner, by contrast,
 returns the *same* configuration after 1000 steps — a bounded observation.
 The unbounded statement is the theorem `spin-¬halts`.
 
-`agda/Sigma/Tests/Runnable.agda` contains twelve further ground facts proved
+`agda/Sigma/Tests/Runnable.agda` contains fifteen further ground facts proved
 by `refl`, so type checking that module *is* running them: halting at step
 5, halting state after step 4, head on the end marker, three visited cells,
 the spinner unchanged after 64 steps, `1 + ω = ω`, `ω + 1 = ω + 1`,
 `duration discrete 3 = fin 3`, the embedded machine halting with an
-always-true oracle, and the erasing machine halting with three blank cells.
+always-true oracle, the erasing machine halting with three blank cells, and
+three decisions through the packaged `StrictTotalOrder`.
 
 ## Status of every claim
 
@@ -179,6 +181,11 @@ The short version:
 * [`docs/semantics.md`](docs/semantics.md) — iterator, traces, limit rule, what "execution" means.
 * [`docs/limitations.md`](docs/limitations.md) — proof-assumption registry and non-claims.
 * [`docs/roadmap.md`](docs/roadmap.md) — milestones M0–M12 with obligations.
+
+## Authors
+
+**Kazah** ([@kazah-png](https://github.com/kazah-png)) — author and maintainer;
+see [`AUTHORS.md`](AUTHORS.md).
 
 ## Contributing, citation, licence
 

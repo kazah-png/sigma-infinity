@@ -84,6 +84,8 @@ Proved:
 | `+ᵒ-identityˡ`, `+ᵒ-identityʳ` | both units |
 | `1+ω`, `ω+1`, `ω+1≢ω`, `+ᵒ-¬comm` | **addition is not commutative**: `1 + ω = ω ≠ ω + 1` |
 | `fs-below`, `fs-cofinal` | `k ↦ (a , k)` is a fundamental sequence at the limit `(suc a , 0)`, strictly below it and cofinal in it |
+| `<ω²-asym` | asymmetry |
+| `<ω²-toTri`, `<ω²-isStrictTotalOrder`, `<ω²-strictTotalOrder` | the order is exposed as the standard library's `StrictTotalOrder`, so library code (`_<?_`, sorting, AVL) can consume it |
 
 The addition is defined by absorption:
 
