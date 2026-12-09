@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 27 library modules + 1 test module · ~2,700 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 28 library modules + 1 test module · ~2,800 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -99,6 +99,8 @@ docs/                        architecture · mathematical-foundations
 | a deterministic system has at most one terminal state | `Semantics.Core` |
 | `run` is sound for `⟶*`; `run-add`; `run-suc`; halting is monotone | `Semantics.Deterministic` |
 | the increment machine is correct for **all** input lengths and halts | `Examples.UnaryIncrement` |
+| a deterministic machine stops at **exactly one** instant (`haltsAt-unique`) | `Complexity.Time` |
+| the increment machine halts after exactly `n + 2` steps (`inc-time-exact`) | `Examples.UnaryIncrement` |
 | the erasing machine is correct for **all** input lengths and halts | `Examples.Erase` |
 | the spinner halts **nowhere** (`spin-¬halts`) | `Examples.Spinner` |
 | oracle consultation is local to the queried number | `Computability.Oracle` |
@@ -155,7 +157,7 @@ three decisions through the packaged `StrictTotalOrder`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 27 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Type checked** | 28 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
 | **Tested** | 8 ground tests (`refl`) + 7 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |

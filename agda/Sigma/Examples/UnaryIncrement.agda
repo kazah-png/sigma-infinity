@@ -22,6 +22,7 @@ open import Sigma.Computability.Alphabet
 open import Sigma.Computability.Tape
 open import Sigma.Semantics.Core
 open import Sigma.Semantics.Deterministic
+open import Sigma.Complexity.Time
 open import Sigma.Examples.Alphabets
 import Sigma.Machines.Classical as C
 open import Data.List.Properties as ListP
@@ -61,6 +62,7 @@ inc = record
   }
 
 module R = Run inc
+module TI = Time (Sys inc)
 
 -- The input word `mrk^(n+1) end`, with the head on its first symbol.
 inp : ℕ → Tape TallySymbol
@@ -93,3 +95,18 @@ inc-halts n = suc (suc n) + 1 , goal
     trans (R.run-add (suc (suc n)) 1 (scan , inp n))
           (trans (cong (λ x → maybe (R.run 1) nothing x) (inc-spec n))
                  (step-halt inc (mkTape (replicate (suc n) mrk) end [])))
+
+------------------------------------------------------------------------
+-- Time to halt
+--
+-- Not merely "it halts": it halts at exactly `n + 2` steps, because
+-- `haltsAt-unique` says a machine stops at only one instant.
+
+inc-halts-at : ∀ n → TI.HaltsAt (suc (suc n)) (scan , inp n)
+inc-halts-at n =
+  (halt , mkTape (replicate (suc n) mrk) end [])
+  , (inc-spec n
+    , M.step-halt inc (mkTape (replicate (suc n) mrk) end []))
+
+inc-time-exact : ∀ {k n} → TI.HaltsAt k (scan , inp n) → k ≡ suc (suc n)
+inc-time-exact {k} {n} h = TI.haltsAt-unique h (inc-halts-at n)

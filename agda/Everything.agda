@@ -48,3 +48,4 @@ open import Sigma.Examples.Erase
 open import Sigma.Verification.Invariants
 open import Sigma.Verification.Determinism
 open import Sigma.Complexity.Resources
+open import Sigma.Complexity.Time

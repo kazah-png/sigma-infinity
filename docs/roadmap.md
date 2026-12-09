@@ -116,8 +116,10 @@ numeral representation.
 
 ## M11 — Complexity and resource analysis [partial]
 
-*Delivered:* footprint bounds (`space-moveR`, `space-moveL`, `space-bound`),
-`Overhead` interface.
+*Delivered:* footprint bounds (`space-moveR`, `space-moveL`, `space-bound`);
+`Overhead` interface; **time accounting**: `HaltsAt`, `haltsAt-unique`
+(a machine stops at exactly one instant) and `inc-time-exact` (the increment
+machine halts after exactly `n + 2` steps).
 *Obligations:* (i) time accounting through the iterator, (ii) a proved
 overhead bound for a concrete simulation, (iii) a machine-independent
 resource measure.

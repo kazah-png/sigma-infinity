@@ -22,6 +22,7 @@ open import Sigma.Computability.Alphabet
 open import Sigma.Computability.Tape
 open import Sigma.Semantics.Core
 open import Sigma.Semantics.Deterministic
+open import Sigma.Complexity.Time
 open import Sigma.Examples.Alphabets
 import Sigma.Machines.Classical as C
 open import Data.List.Properties as ListP
@@ -59,6 +60,7 @@ erase = record
   }
 
 module R = M.Run erase
+module TI = Time (M.Sys erase)
 
 -- The input word `mrk^(n+1) end`, with the head on its first symbol.
 inp : ℕ → Tape TallySymbol
@@ -89,3 +91,15 @@ erase-halts n = suc (suc n) + 1 , goal
     trans (R.run-add (suc (suc n)) 1 (scan , inp n))
           (trans (cong (λ x → maybe (R.run 1) nothing x) (erase-spec n))
                  (M.step-halt erase (mkTape (replicate (suc n) bnk) end [])))
+
+------------------------------------------------------------------------
+-- Time to halt: exactly `n + 2` steps.
+
+erase-halts-at : ∀ n → TI.HaltsAt (suc (suc n)) (scan , inp n)
+erase-halts-at n =
+  (halt , mkTape (replicate (suc n) bnk) end [])
+  , (erase-spec n
+    , M.step-halt erase (mkTape (replicate (suc n) bnk) end []))
+
+erase-time-exact : ∀ {k n} → TI.HaltsAt k (scan , inp n) → k ≡ suc (suc n)
+erase-time-exact {k} {n} h = TI.haltsAt-unique h (erase-halts-at n)

@@ -13,7 +13,7 @@ module Sigma.Prelude where
 
 open import Level public using (Level; _⊔_; 0ℓ) renaming (suc to lsuc)
 open import Function public using (id; _∘_; const; flip; case_of_; _$_)
-open import Data.Nat public using (ℕ; zero; suc; _+_; _*_; _≤_; _<_; z≤n; s≤s)
+open import Data.Nat public using (ℕ; zero; suc; pred; _+_; _*_; _∸_; _≤_; _<_; z≤n; s≤s)
 open import Data.Bool public using (Bool; true; false; not; if_then_else_)
 open import Data.Maybe public using (Maybe; just; nothing; maybe)
 open import Data.List public using (List; []; _∷_; _++_; length; map; replicate; foldr)
@@ -22,7 +22,7 @@ open import Data.Sum public using (_⊎_; inj₁; inj₂)
 open import Data.Empty public using (⊥; ⊥-elim)
 open import Data.Unit public using (⊤; tt)
 open import Relation.Binary.PropositionalEquality public
-  using (_≡_; refl; sym; trans; cong; cong₂; subst; subst₂; module ≡-Reasoning)
+  using (_≡_; _≢_; refl; sym; trans; cong; cong₂; subst; subst₂; module ≡-Reasoning)
 open import Relation.Nullary public using (Dec; yes; no; ¬_)
 
 ------------------------------------------------------------------------

@@ -8,6 +8,13 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Complexity.Time`: `HaltsAt` (halting after exactly `n` steps),
+  `run-halted`, `run-halted⁺`, `haltsAt-halts` and **`haltsAt-unique`** —
+  a deterministic machine stops at exactly one instant, which makes
+  "time to halt" well defined.
+- `UnaryIncrement.inc-halts-at` and **`inc-time-exact`**: the increment
+  machine halts after exactly `n + 2` steps, not merely "at some bound".
+
 - `OmegaSquared`: `<ω²-asym`, `<ω²-toTri`, `<ω²-isStrictTotalOrder` and the
   bundle `<ω²-strictTotalOrder : StrictTotalOrder 0ℓ 0ℓ 0ℓ`, so the order
   can be consumed through the standard-library interface.

@@ -36,7 +36,8 @@ Verification            Complexity              Examples / Tests
 * `Sigma.Machines.Classical` — classical TMs, instantiated at an alphabet.
 * `Sigma.Examples.*` / `Sigma.Tests.*` — concrete machines, including the
   ground tests whose `refl` proofs run at type-checking time.
-* `Sigma.Verification.*`, `Sigma.Complexity.*` — reusable properties.
+* `Sigma.Verification.*`, `Sigma.Complexity.*` — reusable properties;
+  `Complexity.Time` defines the stopping instant and proves it unique.
 
 ## Design decisions
 
