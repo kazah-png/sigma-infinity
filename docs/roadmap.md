@@ -43,11 +43,19 @@ binary successor machine) is optional follow-up work.
 
 ## M3 — Oracle machines [partial]
 
-*Delivered:* model, determinism, oracle locality.
-*Prerequisites for completion:* none beyond the current tape layer.
-*Obligations:* (i) a relative halting problem, (ii) a formalised
-relativised diagonal argument, (iii) a theorem relating oracle runs to
-classical runs when the query state is unreachable.
+*Delivered:* model, determinism, oracle locality; **embedding of every
+classical machine into an oracle machine** with `run-agrees` (the runs
+agree for *every* oracle), halting transported in both directions, the
+query state proved unreachable (`never-queries`), and
+`oracle-independence` (a machine that never asks gets the same result from
+any oracle); the embedding is also packaged as a `Simulation` object, so
+`simulates*` applies to whole derivations.
+*Prerequisites for completion:* an enumeration of machines (or of
+programs) as data.
+*Obligations:* (i) the relativised halting set `∅'` as a concrete oracle,
+(ii) a machine computing it, (iii) a formalised diagonal argument showing
+that the classical halting set is not decidable by any total machine —
+none of which is claimed today.
 
 ## M4 — Transfinite ordinal frameworks [partial]
 
@@ -92,9 +100,11 @@ separation; the `ModelProfile` table is the place to record the outcome and
 
 ## M9 — Simulation and bisimulation [partial]
 
-*Delivered:* simulations, `simulates*`, bisimulations, `Bisim-sym`.
-*Obligations:* (i) composition of simulations, (ii) a concrete simulation
-between two machine models, (iii) observational equivalence for tapes.
+*Delivered:* simulations, `simulates*`, **composition of simulations**
+(`_∘ˢ_`), bisimulations, `Bisim-sym`.
+*Obligations:* (i) a concrete simulation between two *different* machine
+models, (ii) observational equivalence for tapes, (iii) a bisimulation
+that is not just the identity.
 
 ## M10 — Advanced formal verification [planned]
 

@@ -7,7 +7,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 25 library modules + 1 test module · ~2,300 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 26 library modules + 1 test module · ~2,450 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -64,8 +64,9 @@ agda/
     Ordinals/                Presentation.agda  Finite.agda
                              OmegaSquared.agda  Stages.agda
     Computability/           Alphabet.agda  Tape.agda  Partial.agda
-                             Oracle.agda  InfiniteTime.agda
-                             Accelerating.agda  BSM.agda  Comparison.agda
+                             Oracle.agda  OracleEmbedding.agda
+                             InfiniteTime.agda  Accelerating.agda
+                             BSM.agda  Comparison.agda
     Machines/                Classical.agda
     Semantics/               Core.agda  Deterministic.agda  Simulation.agda
     Verification/            Invariants.agda  Determinism.agda
@@ -96,11 +97,15 @@ docs/                        architecture · mathematical-foundations
 | the increment machine is correct for **all** input lengths and halts | `Examples.UnaryIncrement` |
 | the spinner halts **nowhere** (`spin-¬halts`) | `Examples.Spinner` |
 | oracle consultation is local to the queried number | `Computability.Oracle` |
+| every classical machine embeds in an oracle machine; runs agree for **every** oracle | `Computability.OracleEmbedding` |
+| the embedded machine never queries (the query state is unreachable) | `Computability.OracleEmbedding` |
+| a never-querying machine's result is independent of the oracle | `Computability.OracleEmbedding` |
 | the finite prefix of an ITTM trace is the bounded run, and is unique | `Computability.InfiniteTime` |
 | an accelerating schedule never attains its limit | `Computability.Accelerating` |
 | acceleration preserves halting | `Computability.Accelerating` |
 | one tape move grows the footprint by at most one cell; `space-bound` | `Complexity.Resources` |
 | invariants hold along every derivation | `Verification.Invariants` |
+| simulations compose | `Semantics.Simulation` |
 | a machine configuration has at most one terminal successor | `Verification.Determinism` |
 
 ## Running the examples
@@ -142,7 +147,7 @@ three visited cells, the spinner unchanged after 64 steps, `1 + ω = ω`,
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 25 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Type checked** | 26 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
 | **Tested** | 8 ground tests (`refl`) + 7 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |

@@ -50,6 +50,8 @@ EVALUATIONS = [
     ("Sigma/Ordinals/OmegaSquared.agda", "ωᵒ +ᵒ 1ᵒ", ["1"]),
     ("Sigma/Ordinals/Finite.agda", "2 +ᵒ 3", ["5"]),
     ("Sigma/Computability/Accelerating.agda", "duration discrete 7", ["fin 7"]),
+    ("Sigma/Tests/Runnable.agda", "ORI.run 5 (EmbInc.injᶜ (U.scan , U.inp 2))",
+     ["nothing"]),
 ]
 
 

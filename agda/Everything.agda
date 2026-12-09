@@ -26,6 +26,7 @@ open import Sigma.Computability.Alphabet
 open import Sigma.Computability.Tape
 open import Sigma.Computability.Partial
 open import Sigma.Computability.Oracle
+open import Sigma.Computability.OracleEmbedding
 open import Sigma.Computability.InfiniteTime
 open import Sigma.Computability.Accelerating
 open import Sigma.Computability.BSM

@@ -35,9 +35,11 @@ record**, so that every theorem depending on it is visibly conditional.
   recursive function on ordinals.
 * **The standard ITTM limit rule.** See A2 and `docs/semantics.md`; the
   rule is stated in prose, deliberately not postulated.
-* **Relative computability.** The oracle model exists; no theorem relates
-  its power to the classical model.  In particular there is no formalised
-  halting problem, no universal machine, and no diagonal argument.
+* **Relative computability.** There *is* a proved simulation direction:
+  every classical machine embeds in an oracle machine and the runs agree
+  for every oracle (`Computability.OracleEmbedding`).  What is missing is
+  the other direction of the comparison: no separation, no relativised
+  halting problem, no universal machine, no diagonal argument.
 * **Complexity classes.** `Sigma.Complexity.Resources` proves footprint
   bounds for the tape representation (`space-bound`) and provides an
   `Overhead` interface; no class separation, lower bound or overhead

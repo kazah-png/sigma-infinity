@@ -8,7 +8,7 @@ is executed by the type checker**.  The table below is the honest summary;
 | Model | Module | Executable step | What is proved | What is not |
 | --- | --- | --- | --- | --- |
 | Classical TM | `Sigma.Machines.Classical` | yes (total `step`, `run`) | determinism; correctness of the increment machine for all inputs; halting bound | nothing about complexity classes |
-| Oracle TM | `Sigma.Computability.Oracle` | yes (`step` is a function given `O`) | determinism; oracle locality | no relative-power result, no halting problem |
+| Oracle TM | `Sigma.Computability.Oracle`, `.OracleEmbedding` | yes (`step` is a function given `O`) | determinism; oracle locality; classical machines embed and runs agree for **every** oracle; the embedding never queries | no separation, no relativised halting problem |
 | Accelerating (Zeno) | `Sigma.Computability.Accelerating` | finite prefix only | `limit-not-attained`; `zeno-halts-is-classical`; schedule record inhabited | no limit-stage action, no hypercomputation |
 | Infinite-time (ITTM) | `Sigma.Computability.InfiniteTime` | finite prefix only | trace relation; finite prefix = bounded run; trace uniqueness at finite stages; no successor after halting | the liminf limit rule is a parameter, not formalised |
 | Blum–Shub–Smale | `Sigma.Computability.BSM` | yes (`step` is a function) | instruction semantics; determinism | no field axioms, no decision problems over ℝ |
@@ -53,7 +53,21 @@ Assumptions, all explicit in the record:
 `step-locality` says that two oracles agreeing on the queried number give
 the same step.  That is the formal counterpart of "the machine consults the
 oracle at exactly one point per step", and it is what any relativisation
-argument would have to build on.  No such argument is carried out here.
+argument would have to build on.
+
+`Sigma.Computability.OracleEmbedding` pushes this to whole computations.
+For a classical `M` it builds the oracle machine `OM` whose control is
+`Q ⊎ ⊤` — the extra point is the query state, and no transition ever
+reaches it — and proves, for **every** oracle `O`:
+
+```
+run^O n (inj c) = map inj (run^M n c)
+```
+
+so halting is transported in both directions, the query state is
+unreachable (`never-queries`), and a machine that never asks gets the same
+answer from any oracle (`oracle-independence`).  This is a *simulation*
+result: it shows the embedding is faithful, not that oracles are weak.
 
 ## Accelerating machines
 

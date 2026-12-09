@@ -55,3 +55,23 @@ test-ord-2 = refl
 -- 8. The example schedule places the third step at finite time 3.
 test-schedule : duration discrete 3 ≡ fin 3
 test-schedule = refl
+
+------------------------------------------------------------------------
+-- 9. The oracle embedding, executed.
+--
+-- `inc` is embedded into an oracle machine that never queries; even with
+-- an oracle that answers `true` to everything, the run is identical.
+
+open import Sigma.Computability.Oracle as Or
+open import Sigma.Computability.OracleEmbedding
+
+always-yes : Or.Oracle
+always-yes = record { answer = λ _ → true }
+
+module EmbT = Emb Tally
+module EmbInc = EmbT.ForMachine U.inc
+module ORI = Or.Machine.Run Tally always-yes EmbInc.OM
+
+test-oracle-embed
+  : ORI.run 5 (EmbInc.injᶜ (U.scan , U.inp 2)) ≡ nothing
+test-oracle-embed = refl

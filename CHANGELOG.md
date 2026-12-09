@@ -4,6 +4,27 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project adheres to semantic versioning.
 
+## [Unreleased]
+
+### Added
+
+- `Sigma.Computability.OracleEmbedding`: every classical machine embeds in
+  an oracle machine whose control is `Q ⊎ ⊤`; `run-agrees` proves the runs
+  coincide for *every* oracle, halting is transported in both directions
+  (`classical-halts-implies-oracle-halts`,
+  `oracle-halts-implies-classical`), the query state is proved unreachable
+  (`never-queries`), and `oracle-independence` shows a machine that never
+  asks is insensitive to the oracle.
+- `Sigma.Semantics.Simulation._∘ˢ_`: composition of simulations.
+- `classicalSimulation`: the oracle embedding is a `Simulation` object, so
+  `simulates*` lifts it to whole derivations
+  (`classical-derivations-simulate`).
+- Ground test `test-oracle-embed` (the embedded increment machine halts in
+  five steps with an oracle that always answers `true`).
+- Documentation: oracle section of `docs/computational-models.md`, M3/M9
+  entries in `docs/roadmap.md`, relative-computability entry in
+  `docs/limitations.md`.
+
 ## [0.1.0] — 2026-12-09
 
 First milestone: a complete, type-checked mathematical foundation.

@@ -46,6 +46,24 @@ module SimulationLemmas (A B : TransitionSystem) (S : Simulation A B) where
     ; simulates = λ r → r RT.◅ RT.ε
     }
 
+
+------------------------------------------------------------------------
+-- Composition of simulations
+--
+-- Stated outside the module above so that the lemma for the *middle*
+-- system (B ⟶ C) is in scope.  A source step is simulated by a path; the
+-- second simulation turns that path into a path again.
+
+infixr 9 _∘ˢ_
+
+_∘ˢ_ : ∀ {A B C : TransitionSystem}
+     → Simulation B C → Simulation A B → Simulation A C
+_∘ˢ_ {A} {B} {C} T S = record
+  { mapState  = λ x → Simulation.mapState T (Simulation.mapState S x)
+  ; simulates = λ r →
+      SimulationLemmas.simulates* B C T (Simulation.simulates S r)
+  }
+
 ------------------------------------------------------------------------
 -- Bisimulation
 
