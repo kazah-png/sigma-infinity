@@ -21,7 +21,10 @@ jobs:
           mkdir -p .toolchain/agda
           curl -sSL -o agda.tar.xz \
             https://github.com/agda/agda/releases/download/v2.9.0/Agda-v2.9.0-linux.tar.xz
-          tar xJf agda.tar.xz -C .toolchain/agda --strip-components=1
+          # the Linux/macOS release tarballs contain the bare binary, with no
+          # top-level directory: extracting with --strip-components=1 would delete it
+          tar xJf agda.tar.xz -C .toolchain/agda
+          chmod +x .toolchain/agda/agda
           curl -sSL -o stdlib.tar.gz \
             https://codeload.github.com/agda/agda-stdlib/tar.gz/refs/tags/v2.4.1
           mkdir -p .toolchain/stdlib

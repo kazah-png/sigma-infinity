@@ -30,8 +30,16 @@ if [ ! -d agda ]; then
   curl -sSL -o agda-download "https://github.com/agda/agda/releases/download/v${AGDA_VERSION}/${AGDA_ASSET}"
   mkdir -p agda
   case "$AGDA_ASSET" in
-    *.zip) unzip -o -q agda-download -d agda ;;
-    *.tar.xz) tar xJf agda-download -C agda --strip-components=1 ;;
+    *.zip)
+      # the Windows asset contains `agda.exe` at the top level
+      unzip -o -q agda-download -d agda
+      ;;
+    *.tar.xz)
+      # the Linux/macOS assets contain the bare binary, with no top-level
+      # directory: do *not* use --strip-components here
+      tar xJf agda-download -C agda
+      chmod +x agda/agda
+      ;;
   esac
   rm -f agda-download
 fi
