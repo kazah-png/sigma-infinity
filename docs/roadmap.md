@@ -94,6 +94,8 @@ complexity-theoretic statement.
 
 ## M8 — Comparative computability theory [planned]
 
+*Delivered so far:* the algebra of yes/no machines — `Decides`, exclusivity
+of the verdict, and closure under complement.
 *Prerequisites:* M3, M5, M7 giving semantics for the models compared.
 *Obligations:* for each comparison, a proved simulation or a proved
 separation; the `ModelProfile` table is the place to record the outcome and

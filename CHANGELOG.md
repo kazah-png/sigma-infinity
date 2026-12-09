@@ -14,6 +14,11 @@ project adheres to semantic versioning.
   "time to halt" well defined.
 - `UnaryIncrement.inc-halts-at` and **`inc-time-exact`**: the increment
   machine halts after exactly `n + 2` steps, not merely "at some bound".
+- `Sigma.Computability.Decision`: deciders (accept/reject states), `Accepts`,
+  `Rejects`, **`not-both`** (a configuration is never both accepted and
+  rejected, via `haltsAt-unique`), **`complement`** with the four
+  correspondence lemmas (closure under complement), and `verdict-total`
+  under an explicit hypothesis on where the machine may stop.
 - `Sigma.Examples.IncInvariant`: a safety property of the increment
   machine (`P`: every reachable configuration is still scanning, or is
   halting *with the head on the end marker*), proved by feeding `P` to the

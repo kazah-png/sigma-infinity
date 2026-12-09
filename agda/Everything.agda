@@ -32,6 +32,7 @@ open import Sigma.Computability.InfiniteTime
 open import Sigma.Computability.Accelerating
 open import Sigma.Computability.BSM
 open import Sigma.Computability.Comparison
+open import Sigma.Computability.Decision
 
 -- Semantics
 open import Sigma.Semantics.Core
