@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 32 library modules + 1 test module · ~3,300 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 33 library modules + 1 test module · ~3,400 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -115,6 +115,7 @@ docs/                        architecture · mathematical-foundations
 | the embedded machine never queries (the query state is unreachable) | `Computability.OracleEmbedding` |
 | a never-querying machine's result is independent of the oracle | `Computability.OracleEmbedding` |
 | the finite prefix of an ITTM trace is the bounded run, and is unique | `Computability.InfiniteTime` |
+| under a stabilising limit rule, a stopped computation's limit is its final configuration | `Computability.LimitStability` |
 | an accelerating schedule never attains its limit | `Computability.Accelerating` |
 | acceleration preserves halting | `Computability.Accelerating` |
 | one tape move grows the footprint by at most one cell; `space-bound` | `Complexity.Resources` |
@@ -166,7 +167,7 @@ observation through `_≈ₜ_`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 32 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Type checked** | 33 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
 | **Tested** | 8 ground tests (`refl`) + 7 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |

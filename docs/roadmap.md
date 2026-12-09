@@ -70,7 +70,9 @@ supported functions (for the CNF exponent measure).
 ## M5 — Infinite-time Turing machines [partial]
 
 *Delivered:* trace relation, finite-prefix theorems, uniqueness at finite
-stages, no successor after halting.
+stages, no successor after halting; and, conditionally on a *stabilising*
+limit rule, `halting-limit`: the limit of a stopped computation is its
+final configuration.
 *Prerequisites:* an order on symbols and on control states for `liminf`.
 *Obligations:* (i) formalise the liminf limit rule, (ii) prove existence
 and uniqueness of limit configurations, (iii) prove the standard
