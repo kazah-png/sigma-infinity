@@ -14,6 +14,9 @@ project adheres to semantic versioning.
   "time to halt" well defined.
 - `UnaryIncrement.inc-halts-at` and **`inc-time-exact`**: the increment
   machine halts after exactly `n + 2` steps, not merely "at some bound".
+- `Sigma.Computability.TapeEquiv`: observational equivalence of tapes
+  (`_≈ₜ_`), proved to be an equivalence relation, a congruence for
+  `write`/`move`, and satisfied by `moveL (moveR t) ≈ₜ t`.
 
 - `OmegaSquared`: `<ω²-asym`, `<ω²-toTri`, `<ω²-isStrictTotalOrder` and the
   bundle `<ω²-strictTotalOrder : StrictTotalOrder 0ℓ 0ℓ 0ℓ`, so the order

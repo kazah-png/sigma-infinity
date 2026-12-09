@@ -102,10 +102,12 @@ separation; the `ModelProfile` table is the place to record the outcome and
 ## M9 — Simulation and bisimulation [partial]
 
 *Delivered:* simulations, `simulates*`, **composition of simulations**
-(`_∘ˢ_`), bisimulations, `Bisim-sym`.
+(`_∘ˢ_`), bisimulations, `Bisim-sym`; **observational equivalence of tapes**
+(`TapeEquiv`: equivalence relation, congruence for reads/writes/moves, and
+`moveL ∘ moveR` is the identity up to it).
 *Obligations:* (i) a concrete simulation between two *different* machine
-models, (ii) observational equivalence for tapes, (iii) a bisimulation
-that is not just the identity.
+models, (ii) a bisimulation that is not just the identity, (iii) using
+`_≈ₜ_` to state the tape laws of the ITTM limit rule.
 
 ## M10 — Advanced formal verification [planned]
 

@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 28 library modules + 1 test module · ~2,800 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 29 library modules + 1 test module · ~2,900 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -65,7 +65,8 @@ agda/
     Logic/                   Connectives.agda  Relations.agda
     Ordinals/                Presentation.agda  Finite.agda
                              OmegaSquared.agda  Stages.agda
-    Computability/           Alphabet.agda  Tape.agda  Partial.agda
+    Computability/           Alphabet.agda  Tape.agda  TapeEquiv.agda
+                             Partial.agda
                              Oracle.agda  OracleEmbedding.agda
                              InfiniteTime.agda  Accelerating.agda
                              BSM.agda  Comparison.agda
@@ -95,6 +96,8 @@ docs/                        architecture · mathematical-foundations
 | `1 + ω = ω` and `ω + 1 ≠ ω`, hence `+ᵒ-¬comm` | `Ordinals.OmegaSquared` |
 | `k ↦ (a , k)` is cofinal below `(suc a , 0)` | `Ordinals.OmegaSquared` |
 | tape movement preserves content (`moveR-moveL-*`) | `Computability.Tape` |
+| tape equivalence is a congruence for reads, writes and moves | `Computability.TapeEquiv` |
+| `moveL ∘ moveR` is observationally the identity | `Computability.TapeEquiv` |
 | Kleisli composition of partial functions is associative | `Computability.Partial` |
 | a deterministic system has at most one terminal state | `Semantics.Core` |
 | `run` is sound for `⟶*`; `run-add`; `run-suc`; halting is monotone | `Semantics.Deterministic` |
@@ -157,7 +160,7 @@ three decisions through the packaged `StrictTotalOrder`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 28 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Type checked** | 29 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
 | **Tested** | 8 ground tests (`refl`) + 7 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |

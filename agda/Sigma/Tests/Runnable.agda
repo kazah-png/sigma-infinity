@@ -109,3 +109,21 @@ test-ord-gt = refl
 
 test-ord-eq : does ((1 , 1) <ω²? (1 , 1)) ≡ false
 test-ord-eq = refl
+
+------------------------------------------------------------------------
+-- 12. Tape equivalence, executed on a concrete tape.
+--
+-- `moveL (moveR t)` is not the same *record* as `t` (a blank cell is
+-- materialised), but it is observationally equal; here we check the
+-- observation at a concrete index.
+
+open import Sigma.Computability.TapeEquiv
+
+module TE = Equiv bnk
+
+sample-tape : Tape TallySymbol
+sample-tape = mkTape (mrk ∷ []) end (mrk ∷ mrk ∷ [])
+
+test-tape-equiv : rightAt bnk (moveL bnk (moveR bnk sample-tape)) 2
+                ≡ rightAt bnk sample-tape 2
+test-tape-equiv = moveR-moveL-rightAt bnk sample-tape 2

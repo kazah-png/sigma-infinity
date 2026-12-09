@@ -132,6 +132,9 @@ different ordinals and the proof of difference goes through `proj₂`.
   content laws `moveR-moveL-rightAt` / `moveR-moveL-leftAt`: advancing and
   retreating restores the tape *content* (the record itself is not
   restored, because walking into unvisited territory materialises a blank).
+* `TapeEquiv` — observational equivalence of tapes (all cells agree), an
+  equivalence relation and a congruence for `write`/`move`, with
+  `moveL (moveR t) ≈ₜ t`.
 * `Partial` — `A → Maybe B`, Kleisli composition, pointwise associativity
   and both identities.
 * `Oracle` — total Boolean oracles; query state; determinism; locality
