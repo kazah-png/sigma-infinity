@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 34 library modules + 1 test module · ~3,600 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 35 library modules + 1 test module · ~3,700 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -98,6 +98,7 @@ docs/                        architecture · mathematical-foundations
 | tape movement preserves content (`moveR-moveL-*`) | `Computability.Tape` |
 | tape equivalence is a congruence for reads, writes and moves | `Computability.TapeEquiv` |
 | `moveL ∘ moveR` is observationally the identity | `Computability.TapeEquiv` |
+| the machine cannot distinguish padding: `_∥_` is a **bisimulation** (`tape-bisim`) | `Computability.TapeBisimulation` |
 | Kleisli composition of partial functions is associative | `Computability.Partial` |
 | a deterministic system has at most one terminal state | `Semantics.Core` |
 | `run` is sound for `⟶*`; `run-add`; `run-suc`; halting is monotone | `Semantics.Deterministic` |
@@ -168,7 +169,7 @@ observation through `_≈ₜ_`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 34 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Type checked** | 35 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
 | **Tested** | 8 ground tests (`refl`) + 7 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |

@@ -25,6 +25,7 @@ open import Sigma.Ordinals.Stages
 open import Sigma.Computability.Alphabet
 open import Sigma.Computability.Tape
 open import Sigma.Computability.TapeEquiv
+open import Sigma.Computability.TapeBisimulation
 open import Sigma.Computability.Partial
 open import Sigma.Computability.Search
 open import Sigma.Computability.Oracle

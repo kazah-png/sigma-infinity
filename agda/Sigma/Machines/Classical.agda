@@ -57,12 +57,25 @@ module Classical (A : Alphabet) where
   ------------------------------------------------------------------------
   -- The transition function
 
+  -- Applying a transition entry to a tape.
+  runInstr : (M : TM) → Q M → Maybe (Q M × Symbol × Dir) → Tape Symbol → Maybe (Config M)
+  runInstr M q nothing t             = nothing
+  runInstr M q (just (q' , s , d))   t = just (q' , moveT d (writeT s t))
+
+  -- Written as a single `if` so that `δ M q (focus t)` stays a visible
+  -- subterm: with `with` clauses it hides behind an auxiliary function and
+  -- the congruence lemmas (e.g. `TapeBisimulation.step-cong`) become
+  -- unprovable.
   step : (M : TM) → Config M → Maybe (Config M)
-  step M (q , t) with halt? M q
-  ... | true  = nothing
-  ... | false with δ M q (focus t)
-  ...   | nothing                = nothing
-  ...   | just (q' , s , d)      = just (q' , moveT d (writeT s t))
+  step M (q , t) = if halt? M q then nothing else runInstr M q (δ M q (focus t)) t
+
+  -- In a non-halting state, `step` is exactly the transition entry applied
+  -- to the tape.  Stated with `cong`, so it needs no case analysis.
+  step-runInstr : ∀ (M : TM) (q : Q M) (t : Tape Symbol)
+                → halt? M q ≡ false
+                → step M (q , t) ≡ runInstr M q (δ M q (focus t)) t
+  step-runInstr M q t eqh =
+    cong (λ b → if b then nothing else runInstr M q (δ M q (focus t)) t) eqh
 
   -- The machine as a deterministic transition system.
   Sys : TM → DeterministicSystem

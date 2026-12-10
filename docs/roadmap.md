@@ -109,13 +109,10 @@ separation; the `ModelProfile` table is the place to record the outcome and
 *Delivered:* simulations, `simulates*`, **composition of simulations**
 (`_∘ˢ_`), bisimulations, `Bisim-sym`; **observational equivalence of tapes**
 (`TapeEquiv`: equivalence relation, congruence for reads/writes/moves, and
-`moveL ∘ moveR` is the identity up to it).
+`moveL ∘ moveR` is the identity up to it); and **`tape-bisim`**: the machine
+is bisimilar to itself modulo padding (`_∥_`), via `step-cong`.
 *Obligations:* (i) a concrete simulation between two *different* machine
-models, (ii) a bisimulation that is not just the identity — the intended one
-is `(q , t) ~ (q' , t') := q ≡ q' × t ≈ₜ t'`; the missing lemma is that one
-step respects `_≈ₜ_`, which needs a rewriting lemma for `δ` at equivalent
-foci (`focus t ≡ focus t'`) and has not been completed, (iii) using `_≈ₜ_`
-to state the tape laws of the ITTM limit rule.
+models, (ii) using `_≈ₜ_` to state the tape laws of the ITTM limit rule.
 
 ## M10 — Advanced formal verification [partial]
 
