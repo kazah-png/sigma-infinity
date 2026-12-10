@@ -14,6 +14,10 @@ project adheres to semantic versioning.
   "time to halt" well defined.
 - `UnaryIncrement.inc-halts-at` and **`inc-time-exact`**: the increment
   machine halts after exactly `n + 2` steps, not merely "at some bound".
+- `Sigma.Examples.EmptyTest`: a concrete decider (the empty-word test) with
+  a proved `Decider`, `accepts-marks` (every non-empty unary word),
+  `rejects-empty`, and `no-both` obtained from the generic exclusivity
+  theorem.
 - `Sigma.Computability.LimitStability`: the `Stabilising` hypothesis on a
   limit rule, and **`halting-limit`** — if a run stops after `k` steps,
   the limit of the configuration sequence is exactly the final

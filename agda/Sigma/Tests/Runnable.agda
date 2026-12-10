@@ -142,3 +142,18 @@ test-first-halt = refl
 
 test-first-halt-under : FM.firstHalt 3 (U.scan , U.inp 2) ≡ nothing
 test-first-halt-under = refl
+
+------------------------------------------------------------------------
+-- 14. The empty-test decider, executed: one step, in `accept`.
+
+import Sigma.Examples.EmptyTest as E
+
+module ER = C.Classical.Run Tally E.emptyTest
+
+test-empty-accept
+  : mapMaybe (λ c → proj₁ c) (ER.run 1 (E.scan , E.nonEmpty 0)) ≡ just E.accept
+test-empty-accept = refl
+
+test-empty-reject
+  : mapMaybe (λ c → proj₁ c) (ER.run 1 (E.scan , E.emptyWord)) ≡ just E.reject
+test-empty-reject = refl

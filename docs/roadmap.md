@@ -97,7 +97,8 @@ complexity-theoretic statement.
 ## M8 — Comparative computability theory [planned]
 
 *Delivered so far:* the algebra of yes/no machines — `Decides`, exclusivity
-of the verdict, and closure under complement.
+of the verdict, and closure under complement; plus a concrete instance
+(`Examples.EmptyTest`).
 *Prerequisites:* M3, M5, M7 giving semantics for the models compared.
 *Obligations:* for each comparison, a proved simulation or a proved
 separation; the `ModelProfile` table is the place to record the outcome and
@@ -110,8 +111,11 @@ separation; the `ModelProfile` table is the place to record the outcome and
 (`TapeEquiv`: equivalence relation, congruence for reads/writes/moves, and
 `moveL ∘ moveR` is the identity up to it).
 *Obligations:* (i) a concrete simulation between two *different* machine
-models, (ii) a bisimulation that is not just the identity, (iii) using
-`_≈ₜ_` to state the tape laws of the ITTM limit rule.
+models, (ii) a bisimulation that is not just the identity — the intended one
+is `(q , t) ~ (q' , t') := q ≡ q' × t ≈ₜ t'`; the missing lemma is that one
+step respects `_≈ₜ_`, which needs a rewriting lemma for `δ` at equivalent
+foci (`focus t ≡ focus t'`) and has not been completed, (iii) using `_≈ₜ_`
+to state the tape laws of the ITTM limit rule.
 
 ## M10 — Advanced formal verification [partial]
 

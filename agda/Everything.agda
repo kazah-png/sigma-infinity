@@ -48,6 +48,7 @@ open import Sigma.Examples.UnaryIncrement
 open import Sigma.Examples.Spinner
 open import Sigma.Examples.Erase
 open import Sigma.Examples.IncInvariant
+open import Sigma.Examples.EmptyTest
 
 -- Verification and complexity
 open import Sigma.Verification.Invariants
