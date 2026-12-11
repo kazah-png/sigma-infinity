@@ -4,6 +4,19 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project adheres to semantic versioning.
 
+## [Unreleased]
+
+### Added
+
+- `Examples.EmptyTest`: the complement instantiated (`complemented`,
+  `complement-accepts-empty`, `complement-rejects-marks`,
+  `complement-agrees`), plus `stops-at-halt` and the instantiated
+  `verdict-total` (`every-halted-run-has-a-verdict`).
+- `docs/roadmap.md`: the machine-level alphabet transport is recorded with a
+  precise diagnosis (the `TM` record does not elaborate for `Q = Bool` or
+  `Q = Fin 2` inside a module parameterised by the alphabet, although it does
+  for `Q = ⊤`).
+
 ## [0.3.0] — 2026-12-11
 
 ### Added

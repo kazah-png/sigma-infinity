@@ -117,3 +117,48 @@ rejects-empty =
 no-both : ∀ {c : Config emptyTest}
         → ¬ (Accepts decider c × Rejects decider c)
 no-both (a , r) = not-both decider a r
+
+------------------------------------------------------------------------
+-- The complemented decider, from `Decision.complement`: swapping the two
+-- labels turns "is it empty?" into "is it non-empty?".
+
+complemented : Decider
+complemented = complement decider
+
+complement-accepts-empty : Accepts complemented (scan , emptyWord)
+complement-accepts-empty =
+  1 , (reject , move bnk N (write bnk end emptyWord))
+    , (refl , step-halt emptyTest (move bnk N (write bnk end emptyWord)) , refl)
+
+complement-rejects-marks : ∀ n → Rejects complemented (scan , nonEmpty n)
+complement-rejects-marks n =
+  1 , (accept , move bnk N (write bnk mrk (nonEmpty n)))
+    , (refl , step-halt emptyTest (move bnk N (write bnk mrk (nonEmpty n))) , refl)
+
+-- The correspondence lemmas are exercised, not just stated.
+complement-agrees
+  : ∀ {c} → Accepts complemented c → Rejects decider c
+complement-agrees = complement-accepts decider
+
+------------------------------------------------------------------------
+-- The machine only ever stops in one of the two labelled states, so the
+-- generic `verdict-total` applies: every halted run gets a verdict.
+
+just≢nothing : ∀ {d : Config emptyTest} → just d ≡ nothing → ⊥
+just≢nothing ()
+
+stops-at-halt : ∀ (d : Config emptyTest)
+              → step emptyTest d ≡ nothing → halt-test (proj₁ d) ≡ true
+stops-at-halt (scan , t) h with focus t
+... | bnk = ⊥-elim (just≢nothing h)
+... | mrk = ⊥-elim (just≢nothing h)
+... | end = ⊥-elim (just≢nothing h)
+stops-at-halt (accept , t) h = refl
+stops-at-halt (reject , t) h = refl
+
+every-halted-run-has-a-verdict
+  : ∀ {c d : Config emptyTest}
+  → K.Run.run emptyTest 1 c ≡ just d → step emptyTest d ≡ nothing
+  → Accepts decider c ⊎ Rejects decider c
+every-halted-run-has-a-verdict {c} {d} p q =
+  verdict-total decider stops-at-halt {n = 1} {c = c} {d = d} p q

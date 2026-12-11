@@ -98,7 +98,8 @@ complexity-theoretic statement.
 
 *Delivered so far:* the algebra of yes/no machines — `Decides`, exclusivity
 of the verdict, and closure under complement; plus a concrete instance
-(`Examples.EmptyTest`).
+(`Examples.EmptyTest`) both as a decider and as its complement, with the
+totality of the verdict instantiated.
 *Prerequisites:* M3, M5, M7 giving semantics for the models compared.
 *Obligations:* for each comparison, a proved simulation or a proved
 separation; the `ModelProfile` table is the place to record the outcome and

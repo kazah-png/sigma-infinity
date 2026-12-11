@@ -108,6 +108,7 @@ docs/                        architecture · mathematical-foundations
 | no configuration is both accepted and rejected (`not-both`) | `Computability.Decision` |
 | yes/no decidability is closed under complement (`complement-accepts`) | `Computability.Decision` |
 | the empty-word test accepts `mrk^n end` for every `n` and rejects `end`, and never both (`no-both`) | `Examples.EmptyTest` |
+| its complement accepts `end` and rejects `mrk^n end` (`complement-*`), and every halted run of it has a verdict (`every-halted-run-has-a-verdict`) | `Examples.EmptyTest` |
 | the increment machine halts after exactly `n + 2` steps (`inc-time-exact`) | `Examples.UnaryIncrement` |
 | bounded search is sound, minimal and complete (`search-sound`, `search-minimal`, `search-complete`) | `Computability.Search` |
 | the first stopping instant within a fuel is computed exactly (`firstHalt-*`) | `Computability.Search` |
