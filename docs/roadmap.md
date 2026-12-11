@@ -112,7 +112,12 @@ separation; the `ModelProfile` table is the place to record the outcome and
 `moveL ∘ moveR` is the identity up to it); and **`tape-bisim`**: the machine
 is bisimilar to itself modulo padding (`_∥_`), via `step-cong`.
 *Obligations:* (i) a concrete simulation between two *different* machine
-models, (ii) using `_≈ₜ_` to state the tape laws of the ITTM limit rule.
+models — the tape-level half is done (`AlphabetEmbedding`: transport through
+an injection commutes with every tape operation), the machine-level half is
+not: building a `TM` record over an alphabet that depends on the module
+parameter leaves unsolved metas (reproducible in ten lines), so `M⁺` and its
+`Simulation` are still open; (ii) using `_≈ₜ_` to state the tape laws of the
+ITTM limit rule.
 
 ## M10 — Advanced formal verification [partial]
 

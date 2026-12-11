@@ -14,6 +14,9 @@ project adheres to semantic versioning.
   "time to halt" well defined.
 - `UnaryIncrement.inc-halts-at` and **`inc-time-exact`**: the increment
   machine halts after exactly `n + 2` steps, not merely "at some bound".
+- `Sigma.Computability.AlphabetEmbedding`: the alphabet `Embed A` (one extra
+  symbol), tape transport by injection, and its commutation with focus,
+  write and both moves.
 - `Sigma.Computability.TapeBisimulation`: `step-cong` (one step respects
   `_≈ₜ_`) and **`tape-bisim`**, a bisimulation of the machine with itself
   modulo padding.  `Classical.step` is now a single `if` with `runInstr`,
