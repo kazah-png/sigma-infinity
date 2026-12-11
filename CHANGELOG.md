@@ -12,10 +12,12 @@ project adheres to semantic versioning.
   `complement-accepts-empty`, `complement-rejects-marks`,
   `complement-agrees`), plus `stops-at-halt` and the instantiated
   `verdict-total` (`every-halted-run-has-a-verdict`).
-- `docs/roadmap.md`: the machine-level alphabet transport is recorded with a
-  precise diagnosis (the `TM` record does not elaborate for `Q = Bool` or
-  `Q = Fin 2` inside a module parameterised by the alphabet, although it does
-  for `Q = ⊤`).
+- `docs/roadmap.md`: the machine-level alphabet transport is recorded with the
+  full measured behaviour of `record { … } : TM` (fourteen-line table, six
+  reproduced cases): `⊤` works, `Bool`/`Fin 2`/two-constructor data do not,
+  and one three-constructor case does.
+- One more ground test: `firstHalt 10 (scan , inp 1) = just 4` for the erasing
+  machine.
 
 ## [0.3.0] — 2026-12-11
 

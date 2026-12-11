@@ -114,11 +114,23 @@ separation; the `ModelProfile` table is the place to record the outcome and
 is bisimilar to itself modulo padding (`_∥_`), via `step-cong`.
 *Obligations:* (i) a concrete simulation between two *different* machine
 models — the tape-level half is done (`AlphabetEmbedding`: transport through
-an injection commutes with every tape operation), the machine-level half is
-not: building a `TM` record over an alphabet that depends on the module
-parameter leaves unsolved metas (reproducible in ten lines), so `M⁺` and its
-`Simulation` are still open; (ii) using `_≈ₜ_` to state the tape laws of the
-ITTM limit rule.
+an injection commutes with every tape operation); the machine-level half is
+blocked by an elaboration problem, not by mathematics.  Measured behaviour of
+`record { … } : TM` in Agda 2.9.0, each row reproduced in a ten-line module:
+
+| state type | alphabet | record elaborates? |
+| --- | --- | --- |
+| `⊤` | any (parameter, `Tally`, `Embed Tally`) | yes |
+| `Bool`, `Fin 2`, a local two-constructor `data` | parameter | no (unsolved metas) |
+| local two-constructor `data` | `Tally` | no |
+| three-constructor `data` (local) | `Tally` | yes (`Examples.EmptyTest`) |
+
+The pattern is not "how many constructors" nor "is the alphabet concrete";
+the working and failing cases differ only in details we have not isolated.
+Since Agda reports nothing but "unsolved metas", the next step is to reduce
+the two working examples to a common minimal form (or to ask on the Agda
+issue tracker) before re-attempting the machine-level transport.
+(ii) using `_≈ₜ_` to state the tape laws of the ITTM limit rule.
 
 ## M10 — Advanced formal verification [partial]
 

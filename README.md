@@ -157,7 +157,7 @@ after five steps it has stopped (`nothing`).  The spinner, by contrast,
 returns the *same* configuration after 1000 steps — a bounded observation.
 The unbounded statement is the theorem `spin-¬halts`.
 
-`agda/Sigma/Tests/Runnable.agda` contains twenty further ground facts proved
+`agda/Sigma/Tests/Runnable.agda` contains twenty-one further ground facts proved
 by `refl`, so type checking that module *is* running them: halting at step
 5, halting state after step 4, head on the end marker, three visited cells,
 the spinner unchanged after 64 steps, `1 + ω = ω`, `ω + 1 = ω + 1`,

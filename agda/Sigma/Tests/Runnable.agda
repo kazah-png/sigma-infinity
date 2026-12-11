@@ -157,3 +157,8 @@ test-empty-accept = refl
 test-empty-reject
   : mapMaybe (λ c → proj₁ c) (ER.run 1 (E.scan , E.emptyWord)) ≡ just E.reject
 test-empty-reject = refl
+
+module FME = ForMachine (C.Classical.Sys Tally E.erase)
+
+test-first-halt-erase : FME.firstHalt 10 (E.scan , E.inp 1) ≡ just 4
+test-first-halt-erase = refl
