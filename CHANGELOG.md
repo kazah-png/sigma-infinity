@@ -18,6 +18,9 @@ project adheres to semantic versioning.
   and one three-constructor case does.
 - One more ground test: `firstHalt 10 (scan , inp 1) = just 4` for the erasing
   machine.
+- `docs/semantics.md`: why there is no geometric schedule — `Schedule` has an
+  order but no metric, so all countably-staged schedules are order-isomorphic
+  to `discrete`; a Zeno schedule needs distances, which is a model extension.
 
 ## [0.3.0] — 2026-12-11
 

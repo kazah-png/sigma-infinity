@@ -149,6 +149,25 @@ So acceleration, as formalised, is a change of *timing*, not of
 computational power.  A model in which the machine could inspect its own
 limit configuration is not formalised and is not claimed.
 
+### Why there is no "geometric" schedule in the code
+
+A second, geometric schedule was attempted: stages at `1 - 2^-(n+1)` on the
+dyadic rationals.  Building it revealed a limitation of the *model*, not of
+the proof:
+
+* `Schedule` orders time but has no notion of distance.  Every schedule with
+  countably many stages and a limit above them is order-isomorphic, so
+  `discrete` (finite stages `fin 0 < fin 1 < … < beyond`) already realises
+  that order type;
+* what distinguishes a Zeno machine is the *metric* — the durations shrink —
+  and a metric is not part of the record.
+
+Consequently a geometric schedule would add no theorem beyond `mono` and
+`bounded` unless the record is extended with a distance (e.g. `ℚ`-valued
+durations and a proof that the sum converges).  That is a genuine extension
+of the model, recorded as an obligation in `docs/roadmap.md` (M6) rather than
+smuggled in as a definition.
+
 ## What an execution is
 
 Nothing in this repository executes infinitely many steps, and nothing

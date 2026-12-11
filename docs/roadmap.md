@@ -82,10 +82,13 @@ stabilisation results, (iv) only then discuss power.
 
 *Delivered:* schedules, `limit-not-attained`, inhabited instance, halting
 equivalence with classical machines.
-*Obligations:* (i) a geometric schedule over `ℚ` with a proved geometric
-series bound, (ii) a model with an explicit limit action (if one is to be
-studied at all), (iii) a statement of which physical assumptions such a
-model would need.
+*Obligations:* (i) a **metric** on time, not just an order: `Schedule` is
+ordered but has no distance, so every schedule with countably many stages and
+a limit is order-isomorphic to `discrete` and a geometric one adds no
+theorem.  Extending the record with `ℚ`-valued durations plus a convergence
+proof is the prerequisite; (ii) a model with an explicit limit action (if one
+is to be studied at all); (iii) a statement of which physical assumptions
+such a model would need.
 
 ## M7 — Blum–Shub–Smale models [partial]
 
