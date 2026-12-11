@@ -51,6 +51,7 @@ open import Sigma.Examples.Spinner
 open import Sigma.Examples.Erase
 open import Sigma.Examples.UnaryAdd
 open import Sigma.Examples.Rewind
+open import Sigma.Examples.RoundTrip
 open import Sigma.Examples.IncInvariant
 open import Sigma.Examples.EmptyTest
 

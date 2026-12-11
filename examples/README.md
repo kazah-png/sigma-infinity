@@ -6,6 +6,7 @@ type checked is not an example:
 | Machine | Module | What is shown |
 | --- | --- | --- |
 | Unary increment | `agda/Sigma/Examples/UnaryIncrement.agda` | `inc-spec` (correct for **all** input lengths), `inc-halts` (explicit halting bound), `inc-spec-gen` (the generalised statement over the visited prefix) |
+| Round trip | `agda/Sigma/Examples/RoundTrip.agda` | `forward` + `back` composed with `run-add`; out and back in one run |
 | Rewind (moves left) | `agda/Sigma/Examples/Rewind.agda` | `rewind-marks`, `copy-spec`; the only example that uses `moveL` |
 | Unary addition | `agda/Sigma/Examples/UnaryAdd.agda` | `sum-from` (any mark/blank word), one ground test for `2 + 3` |
 | Erase | `agda/Sigma/Examples/Erase.agda` | `erase-spec` (correct for **all** input lengths), `erase-halts`; the same scan/rewrite/stop pattern with a real write |

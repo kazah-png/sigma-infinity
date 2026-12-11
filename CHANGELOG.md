@@ -8,6 +8,11 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Examples.RoundTrip`: the first machine that goes out and comes back
+  in one run.  `forward` (walk right to the end marker) and `back` (walk
+  left to the blank padding) are separate inductions, composed with
+  `run-add` into `roundtrip`.
+
 - `Sigma.Examples.Rewind`: the first machine that moves **left**.  `q0` marks
   the cell and steps left, `q1` walks left over marks and marks the first
   non-mark; `rewind-marks` and `copy-spec` prove that starting on a blank

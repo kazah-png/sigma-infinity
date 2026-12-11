@@ -184,3 +184,14 @@ test-rewind
   : W.R.run 4 (W.q0 , mkTape (replicate 2 mrk) bnk (end ∷ []))
   ≡ just (W.halt , mkTape [] mrk (replicate 3 mrk ++ end ∷ []))
 test-rewind = refl
+
+------------------------------------------------------------------------
+-- 17. The round trip, executed: two marks and the end marker, six steps
+-- out and back.
+
+import Sigma.Examples.RoundTrip as T
+
+test-roundtrip
+  : T.R.run 6 (T.q0 , mkTape [] mrk (mrk ∷ end ∷ []))
+  ≡ just (T.halt , mkTape [] bnk (mrk ∷ mrk ∷ end ∷ []))
+test-roundtrip = refl
