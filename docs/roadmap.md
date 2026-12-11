@@ -37,9 +37,9 @@ finite addition with associativity, both identities and commutativity
 
 *Delivered:* alphabets, tapes with content laws, classical TMs, the
 executable iterator, `UnaryIncrement`, `Erase`, `UnaryAdd`, `Rewind`,
-`RoundTrip` (out and back) and `MarkEnds` (four-symbol alphabet, writes away
-from the head) with correctness theorems for all input lengths, `Spinner`
-with a non-termination proof.
+`RoundTrip` (out and back), `MarkEnds` (four-symbol alphabet) and
+`ParityTest` (a decider with memory) with correctness theorems for all input
+lengths, `Spinner` with a non-termination proof.
 *Obligations:* none for the model; further machines (a binary successor, a
 copier) would be routine applications of the same pattern.
 

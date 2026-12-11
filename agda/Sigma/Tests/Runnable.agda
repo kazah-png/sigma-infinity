@@ -215,3 +215,14 @@ test-tape-equiv-both
   : leftAt bnk (moveR bnk (moveL bnk sample-tape)) 1
   ≡ leftAt bnk sample-tape 1
 test-tape-equiv-both = TE.moveR-moveL sample-tape .proj₂ 1
+
+------------------------------------------------------------------------
+-- 20-21. The parity decider: one mark is rejected, two are accepted.
+
+import Sigma.Examples.ParityTest as P
+
+test-parity-one : P.R.run 2 (P.qE , P.inp 0) ≡ just (P.rej , mkTape (replicate 1 mrk) end [])
+test-parity-one = refl
+
+test-parity-two : P.R.run 3 (P.qE , P.inp 1) ≡ just (P.acc , mkTape (replicate 2 mrk) end [])
+test-parity-two = refl

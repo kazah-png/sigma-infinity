@@ -53,6 +53,7 @@ open import Sigma.Examples.UnaryAdd
 open import Sigma.Examples.Rewind
 open import Sigma.Examples.RoundTrip
 open import Sigma.Examples.MarkEnds
+open import Sigma.Examples.ParityTest
 open import Sigma.Examples.IncInvariant
 open import Sigma.Examples.EmptyTest
 

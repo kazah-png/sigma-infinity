@@ -28,6 +28,7 @@ the full types.
 | [`Sigma.Examples.Erase`](../agda/Sigma/Examples/Erase.agda) | A second terminating machine, verifying a different transformation. |
 | [`Sigma.Examples.IncInvariant`](../agda/Sigma/Examples/IncInvariant.agda) | A safety property of the increment machine, proved with the generic |
 | [`Sigma.Examples.MarkEnds`](../agda/Sigma/Examples/MarkEnds.agda) | A machine with an auxiliary symbol, writing in a cell it is not reading. |
+| [`Sigma.Examples.ParityTest`](../agda/Sigma/Examples/ParityTest.agda) | A decider that keeps a bit in its control state. |
 | [`Sigma.Examples.Rewind`](../agda/Sigma/Examples/Rewind.agda) | The first machine that moves left. |
 | [`Sigma.Examples.RoundTrip`](../agda/Sigma/Examples/RoundTrip.agda) | The first machine that goes out and comes back. |
 | [`Sigma.Examples.Spinner`](../agda/Sigma/Examples/Spinner.agda) | A non-terminating machine, with a *proof* of non-termination. |
@@ -178,6 +179,12 @@ Top-level declarations: `TSᵢ`, `P`, `just≢nothing`, `preserved`, `inv-inc`, 
 `agda/Sigma/Examples/MarkEnds.agda` -- A machine with an auxiliary symbol, writing in a cell it is not reading.
 
 Top-level declarations: `data MarkSym`, `blank mark dot endMark`, `_≟m_`, `MarkAlpha`, `data St`, `q0 q1 q2 halt`, `_≟s_`, `halt-test`, `step-δ`, `marks`, `sweep`, `mark-one`, `mark-many`, `c0`, `c1`, `step0`, `finish`
+
+## `Sigma.Examples.ParityTest`
+
+`agda/Sigma/Examples/ParityTest.agda` -- A decider that keeps a bit in its control state.
+
+Top-level declarations: `data St`, `qE qO acc rej`, `_≟s_`, `halt-test`, `step-δ`, `parity`, `other`, `turn`, `verdict`, `shift-eq`, `parity-verdict`, `other-invol`, `turn-step`, `turn-even`, `turn-odd`, `decider`, `false≢true`, `inp`, `clean`, `accepts-even`, `rejects-odd`, `no-both`
 
 ## `Sigma.Examples.Rewind`
 
