@@ -82,7 +82,9 @@ ignored by git.
 ## Testing strategy
 
 1. **Type checking** — the primary verification method.  A theorem that
-   does not type check does not exist.
+   does not type check does not exist.  `scripts/check-modules.py` first
+   confirms that `Everything.agda` imports every module on disk, so no
+   module escapes the build.
 2. **Ground tests** — `Sigma/Tests/Runnable.agda`, whose eight `refl`
    proofs are evaluated by the type checker.
 3. **Evaluation harness** — `tests/run_tests.py` normalises closed terms

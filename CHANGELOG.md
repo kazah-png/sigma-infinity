@@ -8,6 +8,11 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `scripts/check-modules.py`, wired into `scripts/check.sh`: fails when a
+  module exists on disk but is not imported by `Everything.agda`, which would
+  silently leave it unchecked.  Verified in both directions (it reports
+  `Sigma.Examples.RoundTrip` when its import is removed).
+
 - `Sigma.Examples.RoundTrip`: the first machine that goes out and comes back
   in one run.  `forward` (walk right to the end marker) and `back` (walk
   left to the blank padding) are separate inductions, composed with

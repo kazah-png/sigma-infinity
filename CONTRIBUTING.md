@@ -24,6 +24,10 @@ scripts/test.sh           # type check + evaluation tests
 Add new modules to `agda/Everything.agda` (and to the test module if they
 carry ground tests). Keep module boundaries small and purposeful.
 
+`scripts/check.sh` fails if a module exists on disk but is missing from
+`Everything.agda` (`scripts/check-modules.py`), so a forgotten import cannot
+slip through — that module would otherwise never be type checked.
+
 ## Style
 
 - One concept per module; headers explain what is *not* claimed.
