@@ -8,6 +8,12 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Examples.Rewind`: the first machine that moves **left**.  `q0` marks
+  the cell and steps left, `q1` walks left over marks and marks the first
+  non-mark; `rewind-marks` and `copy-spec` prove that starting on a blank
+  with `n` marks to the left it halts in `n + 2` steps with `n + 1` marks to
+  the right.
+
 - `Sigma.Examples.UnaryAdd`: a fourth verified machine, unary addition.  The
   theorem `sum-from` covers *any* word of marks and blanks before the end
   marker: after `length ws + 2` steps the machine has halted with

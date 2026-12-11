@@ -36,9 +36,9 @@ finite addition with associativity, both identities and commutativity
 ## M2 — Classical computability [done]
 
 *Delivered:* alphabets, tapes with content laws, classical TMs, the
-executable iterator, `UnaryIncrement`, `Erase` and `UnaryAdd` with
-correctness theorems for all input lengths, `Spinner` with a
-non-termination proof.
+executable iterator, `UnaryIncrement`, `Erase`, `UnaryAdd` and `Rewind`
+(the only left-moving one) with correctness theorems for all input lengths,
+`Spinner` with a non-termination proof.
 *Obligations:* none for the model; further machines (a binary successor, a
 copier) would be routine applications of the same pattern.
 

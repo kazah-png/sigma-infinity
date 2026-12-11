@@ -173,3 +173,14 @@ test-add
   : A.R.run 8 (A.scan , mkTape [] mrk (mrk ∷ mrk ∷ bnk ∷ mrk ∷ mrk ∷ mrk ∷ end ∷ []))
   ≡ just (A.halt , mkTape (replicate 7 mrk) end [])
 test-add = refl
+
+------------------------------------------------------------------------
+-- 16. The rewinding machine, executed: two marks on the left, the head
+-- on a blank, gives three marks on the right after four steps.
+
+import Sigma.Examples.Rewind as W
+
+test-rewind
+  : W.R.run 4 (W.q0 , mkTape (replicate 2 mrk) bnk (end ∷ []))
+  ≡ just (W.halt , mkTape [] mrk (replicate 3 mrk ++ end ∷ []))
+test-rewind = refl
