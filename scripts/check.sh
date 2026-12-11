@@ -24,4 +24,9 @@ echo "== checking that Everything.agda imports every module on disk"
 PYTHON=python3
 command -v "$PYTHON" >/dev/null 2>&1 || PYTHON=python
 "$PYTHON" "$ROOT/scripts/check-modules.py"
+echo "== checking that docs/api-index.md is up to date"
+if ! "$PYTHON" "$ROOT/scripts/gen-api-index.py" | diff -q - "$ROOT/docs/api-index.md" >/dev/null; then
+  echo "docs/api-index.md is stale: run scripts/gen-api-index.py > docs/api-index.md" >&2
+  exit 1
+fi
 echo "== OK"

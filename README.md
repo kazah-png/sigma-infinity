@@ -201,6 +201,7 @@ The short version:
 * [`docs/semantics.md`](docs/semantics.md) — iterator, traces, limit rule, what "execution" means.
 * [`docs/limitations.md`](docs/limitations.md) — proof-assumption registry and non-claims.
 * [`docs/roadmap.md`](docs/roadmap.md) — milestones M0–M12 with obligations.
+* [`docs/api-index.md`](docs/api-index.md) — generated index: every module with its purpose and declarations (checked for freshness by `scripts/check.sh`).
 
 ## Authors
 

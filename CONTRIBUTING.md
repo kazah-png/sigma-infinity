@@ -26,7 +26,12 @@ carry ground tests). Keep module boundaries small and purposeful.
 
 `scripts/check.sh` fails if a module exists on disk but is missing from
 `Everything.agda` (`scripts/check-modules.py`), so a forgotten import cannot
-slip through — that module would otherwise never be type checked.
+slip through — that module would otherwise never be type checked.  It also
+fails when `docs/api-index.md` is stale; regenerate it with
+
+```bash
+python3 scripts/gen-api-index.py > docs/api-index.md
+```
 
 ## Style
 
