@@ -46,6 +46,16 @@ scripts/test.sh          # ... plus evaluation tests
 `make check` does the same where GNU make is available; the scripts are the
 canonical entry points because they need only bash and curl.
 
+To check that a *fresh clone* builds (no unversioned files, no line-ending
+drift, no stale generated file):
+
+```bash
+scripts/check-clone.sh
+```
+
+This is what found the CRLF/LF mismatch in the generated API index; see
+[`docs/architecture.md`](docs/architecture.md).
+
 ### Install notes
 
 The Agda distribution used is the official 2.9.0 release binary — no GHC,

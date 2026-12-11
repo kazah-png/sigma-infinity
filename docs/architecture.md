@@ -90,3 +90,8 @@ ignored by git.
 3. **Evaluation harness** — `tests/run_tests.py` normalises closed terms
    through Agda's interaction protocol and compares them with expected
    shapes, because no GHC backend is assumed.
+4. **Fresh-clone check** — `scripts/check-clone.sh` clones the repository into
+   a temporary directory, builds it with the toolchain and runs the tests.
+   It found that the generated API index was committed with CRLF (Python's
+   text-mode stdout translates newlines on Windows), which made `check.sh`
+   fail for anyone cloning the repo; the generator now writes bytes.

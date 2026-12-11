@@ -19,6 +19,7 @@
 scripts/bootstrap.sh      # once: fetches Agda 2.9.0 + stdlib 2.4.1
 scripts/check.sh          # type check everything
 scripts/test.sh           # type check + evaluation tests
+scripts/check-clone.sh    # before a release: build a fresh clone
 ```
 
 Add new modules to `agda/Everything.agda` (and to the test module if they

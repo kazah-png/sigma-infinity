@@ -11,7 +11,7 @@
 
 SHELL := /bin/bash
 
-.PHONY: all check test check-fresh bootstrap clean
+.PHONY: all check test check-fresh check-clone bootstrap clean
 
 all: check
 
@@ -22,6 +22,11 @@ check:
 ## Type check + run the evaluation harness.
 test:
 	./scripts/test.sh
+
+## Clone the repository into a temporary directory and build it there.
+## Catches unversioned files, line-ending drift and stale generated files.
+check-clone:
+	./scripts/check-clone.sh
 
 ## Ignore cached interfaces and re-check from scratch (slow).
 check-fresh:
