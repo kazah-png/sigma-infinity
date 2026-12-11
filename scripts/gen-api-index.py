@@ -12,10 +12,6 @@ import os
 import re
 import sys
 
-try:                                   # keep the output UTF-8 on every console
-    sys.stdout.reconfigure(encoding="utf-8")
-except Exception:
-    pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGDA = os.path.join(ROOT, "agda")
@@ -113,4 +109,6 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.stdout.write(main())
+    # Write bytes directly, to avoid the newline translation that
+    # text-mode stdout applies on Windows.
+    sys.stdout.buffer.write(main().encode("utf-8"))
