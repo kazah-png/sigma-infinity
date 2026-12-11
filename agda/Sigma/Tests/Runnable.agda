@@ -210,3 +210,8 @@ test-mark-many
   : K.R.run 5 (K.q0 , mkTape [] K.mark (K.mark ∷ K.mark ∷ K.endMark ∷ []))
   ≡ just (K.halt , mkTape (K.mark ∷ K.dot ∷ []) K.dot (K.endMark ∷ []))
 test-mark-many = refl
+
+test-tape-equiv-both
+  : leftAt bnk (moveR bnk (moveL bnk sample-tape)) 1
+  ≡ leftAt bnk sample-tape 1
+test-tape-equiv-both = TE.moveR-moveL sample-tape .proj₂ 1

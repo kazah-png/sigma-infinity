@@ -53,3 +53,46 @@ record**, so that every theorem depending on it is visibly conditional.
   (run 48226455661 on `main`: install, type check, tests — all green,
   51 s).  The local verification on Windows was done with the same
   script, not with GitHub's runner.
+
+## Open technical obstacles
+
+Three pieces of *mathematics* are not the problem in three pending areas; the
+obstacle is Agda's elaboration or the shape of the model.  They are recorded
+here because each was attempted, measured, and abandoned rather than faked.
+
+### 1. Numeric codification (M3)
+
+`decode : ℕ → List Bool` must invert `encode (b ∷ bs) = 2 * encode bs + bit b`,
+which needs division by two.  `decode` defined with `Nat.<-rec` does not
+reduce on the neutral term `encode bs`, so `decode-encode` cannot be proved by
+induction on `bs`: the recursor has no computation rule for variables.
+Defining `decode` structurally needs `halve`, which is structural, but the
+recursive call `decode (halve n)` is not on a subterm.  Both routes through
+`Data.Nat.DivMod` require the same unfolding lemma.
+
+*Consequence:* no numeric enumeration of machines, hence no relativised
+halting problem and no diagonal argument.  `Computability.OracleEmbedding`
+gives the simulation direction only.
+
+### 2. Machine-level alphabet transport (M9-i)
+
+Building a `TM` record over a *different* alphabet leaves unsolved metas.
+Six cases were reproduced in ten-line modules:
+
+| state type | alphabet | elaborates? |
+| --- | --- | --- |
+| `⊤` | any | yes |
+| `Bool`, `Fin 2`, a local two-constructor `data` | parameter | no |
+| local two-constructor `data` | `Tally` | no |
+| three-constructor `data` | `Tally` | yes |
+
+Agda reports only "unsolved metas", so the differing feature has not been
+isolated.  The tape-level half is proved (`AlphabetEmbedding`).
+
+### 3. A metric for schedules (M6)
+
+`Schedule` orders time but has no distance.  Every schedule with countably
+many stages below a limit is order-isomorphic to `discrete`, so a geometric
+schedule proves nothing new: what distinguishes a Zeno machine is that the
+durations converge, which is a model extension (`ℚ`-valued durations plus a
+convergence proof), not a definition.

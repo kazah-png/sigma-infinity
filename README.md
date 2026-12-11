@@ -97,7 +97,7 @@ docs/                        architecture · mathematical-foundations
 | `k ↦ (a , k)` is cofinal below `(suc a , 0)` | `Ordinals.OmegaSquared` |
 | tape movement preserves content (`moveR-moveL-*`) | `Computability.Tape` |
 | tape equivalence is a congruence for reads, writes and moves | `Computability.TapeEquiv` |
-| `moveL ∘ moveR` is observationally the identity | `Computability.TapeEquiv` |
+| a one-cell excursion is invisible from both sides (`moveL ∘ moveR`, `moveR ∘ moveL`) | `Computability.TapeEquiv` |
 | the machine cannot distinguish padding: `_∥_` is a **bisimulation** (`tape-bisim`) | `Computability.TapeBisimulation` |
 | injecting a fresh symbol commutes with every tape operation | `Computability.AlphabetEmbedding` |
 | Kleisli composition of partial functions is associative | `Computability.Partial` |
@@ -161,7 +161,7 @@ after five steps it has stopped (`nothing`).  The spinner, by contrast,
 returns the *same* configuration after 1000 steps — a bounded observation.
 The unbounded statement is the theorem `spin-¬halts`.
 
-`agda/Sigma/Tests/Runnable.agda` contains twenty-six further ground facts proved
+`agda/Sigma/Tests/Runnable.agda` contains twenty-seven further ground facts proved
 by `refl`, so type checking that module *is* running them: halting at step
 5, halting state after step 4, head on the end marker, three visited cells,
 the spinner unchanged after 64 steps, `1 + ω = ω`, `ω + 1 = ω + 1`,

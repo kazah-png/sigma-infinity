@@ -96,3 +96,18 @@ module Equiv {S : Set} (blank : S) where
 
   moveL-moveR : ∀ (t : Tape S) → moveL blank (moveR blank t) ≈ₜ t
   moveL-moveR t = moveR-moveL-rightAt blank t , moveR-moveL-leftAt blank t
+
+  -- The other direction: stepping right and then left.  Together with
+  -- `moveL-moveR` this says that a one-cell excursion is invisible from
+  -- both sides.
+  moveR-moveL : ∀ (t : Tape S) → moveR blank (moveL blank t) ≈ₜ t
+  moveR-moveL t = rm , lm
+    where
+    rm : ∀ k → rightAt blank (moveR blank (moveL blank t)) k
+             ≡ rightAt blank t k
+    rm k = trans (moveR-rightAt blank (moveL blank t) k) (moveL-rightAt blank t k)
+
+    lm : ∀ k → leftAt blank (moveR blank (moveL blank t)) k
+             ≡ leftAt blank t k
+    lm zero    = trans (focus-moveR blank (moveL blank t)) (moveL-rightAt blank t zero)
+    lm (suc k) = trans (moveR-leftAt blank (moveL blank t) k) (moveL-leftAt blank t k)

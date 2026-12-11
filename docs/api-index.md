@@ -147,7 +147,7 @@ Declarations are nested inside named modules; see the source.
 
 `agda/Sigma/Computability/TapeEquiv.agda` -- Observational equivalence of tapes.
 
-Top-level declarations: `_≈ₜ_`, `≈ₜ-refl`, `≈ₜ-sym`, `≈ₜ-trans`, `rightAt-tail`, `leftAt-tail`, `moveR-cong`, `moveL-cong`, `write-cong`, `move-cong`, `moveL-moveR`
+Top-level declarations: `_≈ₜ_`, `≈ₜ-refl`, `≈ₜ-sym`, `≈ₜ-trans`, `rightAt-tail`, `leftAt-tail`, `moveR-cong`, `moveL-cong`, `write-cong`, `move-cong`, `moveL-moveR`, `moveR-moveL`
 
 ## `Sigma.Examples.Alphabets`
 
