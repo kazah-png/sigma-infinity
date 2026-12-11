@@ -21,5 +21,7 @@ echo "== type checking agda/Everything.agda"
 echo "== type checking agda/Sigma/Tests/Runnable.agda (ground tests)"
 "$AGDA" "${SIGMA_FLAGS[@]}" "${FRESH[@]}" agda/Sigma/Tests/Runnable.agda
 echo "== checking that Everything.agda imports every module on disk"
-python "$ROOT/scripts/check-modules.py"
+PYTHON=python3
+command -v "$PYTHON" >/dev/null 2>&1 || PYTHON=python
+"$PYTHON" "$ROOT/scripts/check-modules.py"
 echo "== OK"
