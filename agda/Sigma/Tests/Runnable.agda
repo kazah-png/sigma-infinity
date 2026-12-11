@@ -195,3 +195,18 @@ test-roundtrip
   : T.R.run 6 (T.q0 , mkTape [] mrk (mrk ∷ end ∷ []))
   ≡ just (T.halt , mkTape [] bnk (mrk ∷ mrk ∷ end ∷ []))
 test-roundtrip = refl
+
+------------------------------------------------------------------------
+-- 18-19. The four-symbol machine: dots on both ends of the block.
+
+import Sigma.Examples.MarkEnds as K
+
+test-mark-one
+  : K.R.run 3 (K.q0 , mkTape [] K.mark (K.endMark ∷ []))
+  ≡ just (K.halt , mkTape [] K.dot (K.endMark ∷ []))
+test-mark-one = refl
+
+test-mark-many
+  : K.R.run 5 (K.q0 , mkTape [] K.mark (K.mark ∷ K.mark ∷ K.endMark ∷ []))
+  ≡ just (K.halt , mkTape (K.mark ∷ K.dot ∷ []) K.dot (K.endMark ∷ []))
+test-mark-many = refl

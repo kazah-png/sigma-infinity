@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 39 library modules + 1 test module · ~4,100 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 40 library modules + 1 test module · ~4,300 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -116,6 +116,7 @@ docs/                        architecture · mathematical-foundations
 | unary addition rewrites any mark/blank word in `length ws + 2` steps (`sum-from`) | `Examples.UnaryAdd` |
 | a **left-moving** machine marks, rewinds over `n` marks and marks again in `n + 2` steps (`copy-spec`) | `Examples.Rewind` |
 | a machine that goes out to the end marker and comes back (`roundtrip`, composed with `run-add`) | `Examples.RoundTrip` |
+| a four-symbol machine writes in two cells it is not reading (`mark-one`, `mark-many`) | `Examples.MarkEnds` |
 | the spinner halts **nowhere** (`spin-¬halts`) | `Examples.Spinner` |
 | oracle consultation is local to the queried number | `Computability.Oracle` |
 | every classical machine embeds in an oracle machine; runs agree for **every** oracle | `Computability.OracleEmbedding` |
@@ -160,7 +161,7 @@ after five steps it has stopped (`nothing`).  The spinner, by contrast,
 returns the *same* configuration after 1000 steps — a bounded observation.
 The unbounded statement is the theorem `spin-¬halts`.
 
-`agda/Sigma/Tests/Runnable.agda` contains twenty-four further ground facts proved
+`agda/Sigma/Tests/Runnable.agda` contains twenty-six further ground facts proved
 by `refl`, so type checking that module *is* running them: halting at step
 5, halting state after step 4, head on the end marker, three visited cells,
 the spinner unchanged after 64 steps, `1 + ω = ω`, `ω + 1 = ω + 1`,
@@ -174,7 +175,7 @@ observation through `_≈ₜ_`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 39 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Type checked** | 40 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
 | **Tested** | 8 ground tests (`refl`) + 7 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |

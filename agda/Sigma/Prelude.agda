@@ -62,6 +62,13 @@ mapMaybe : ∀ {A B : Set} → (A → B) → Maybe A → Maybe B
 mapMaybe f (just a) = just (f a)
 mapMaybe f nothing  = nothing
 
+-- Shifting one element of a run of copies: the list identity behind the
+-- inductions over `replicate` in the worked examples.
+replicate-shift : ∀ {A : Set} (x : A) (m : ℕ) (l : List A)
+                → replicate (suc m) x ++ (x ∷ l) ≡ replicate (suc (suc m)) x ++ l
+replicate-shift x zero    l = refl
+replicate-shift x (suc m) l = cong (x ∷_) (replicate-shift x m l)
+
 -- Two-element decision helper used by machine definitions.
 decide : ∀ {A : Set} → Dec A → Bool
 decide (yes _) = true

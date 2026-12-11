@@ -8,6 +8,14 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Examples.MarkEnds`: the first machine over a **four-symbol** alphabet
+  (blank, mark, dot, end-of-word) and the first that writes in cells it is
+  not reading.  `mark-one` (three steps) and `mark-many` (`suc k + 3` steps)
+  annotate both ends of a block; `sweep` is the shared walk.
+- `Sigma.Prelude.replicate-shift`: the list identity behind those inductions,
+  now generic over the element type (`Alphabets.rep-shift` stays as the
+  `TallySymbol` instance).
+
 - `scripts/check-modules.py`, wired into `scripts/check.sh`: fails when a
   module exists on disk but is not imported by `Everything.agda`, which would
   silently leave it unchecked.  Verified in both directions (it reports
