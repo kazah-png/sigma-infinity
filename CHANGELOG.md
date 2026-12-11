@@ -8,6 +8,11 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Examples.UnaryAdd`: a fourth verified machine, unary addition.  The
+  theorem `sum-from` covers *any* word of marks and blanks before the end
+  marker: after `length ws + 2` steps the machine has halted with
+  `length ws + 1` marks behind the head.
+
 - `Examples.EmptyTest`: the complement instantiated (`complemented`,
   `complement-accepts-empty`, `complement-rejects-marks`,
   `complement-agrees`), plus `stops-at-halt` and the instantiated

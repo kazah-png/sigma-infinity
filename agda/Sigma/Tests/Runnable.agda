@@ -162,3 +162,14 @@ module FME = ForMachine (C.Classical.Sys Tally E.erase)
 
 test-first-halt-erase : FME.firstHalt 10 (E.scan , E.inp 1) ≡ just 4
 test-first-halt-erase = refl
+
+------------------------------------------------------------------------
+-- 15. Unary addition, executed: `mrk mrk ▢ mrk mrk mrk end` becomes
+-- seven marks, and the machine stops after eight steps.
+
+import Sigma.Examples.UnaryAdd as A
+
+test-add
+  : A.R.run 8 (A.scan , mkTape [] mrk (mrk ∷ mrk ∷ bnk ∷ mrk ∷ mrk ∷ mrk ∷ end ∷ []))
+  ≡ just (A.halt , mkTape (replicate 7 mrk) end [])
+test-add = refl
