@@ -1,0 +1,37 @@
+name: windows
+
+# The development platform is Windows, so the formalisation is also checked
+# there.  This job installs the same pinned toolchain with the repository's
+# own bootstrap script (official Agda win64 binary + agda-stdlib sources, no
+# GHC), then runs exactly the commands a contributor runs locally.
+#
+# Status: started as a manual workflow so that a red job could not silently
+# degrade the main badge; see docs/roadmap.md (M12).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/windows.yml'
+
+jobs:
+  typecheck-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show platform
+        run: uname -a
+
+      - name: Install Agda 2.9.0 and agda-stdlib 2.4.1
+        run: ./scripts/bootstrap.sh
+
+      - name: Type check
+        run: ./scripts/check.sh
+
+      - name: Tests
+        run: ./scripts/test.sh
