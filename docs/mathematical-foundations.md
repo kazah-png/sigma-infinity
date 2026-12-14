@@ -102,7 +102,14 @@ different ordinals and the proof of difference goes through `proj₂`.
 
 * No Cantor normal form beyond exponent 1 (i.e. nothing above ω²).
 * No ε₀, no Veblen hierarchy, no ordinal collapsing.
-* No ordinal multiplication or exponentiation.
+* No ordinal multiplication by an infinite ordinal, and no
+  exponentiation.  What *is* available is multiplication by a finite
+  ordinal (`Sigma.Ordinals.Multiples`, `_*ⁿ_`), which stays inside the
+  fragment: `(0 , b) *ⁿ n = (0 , b * n)` for finite ordinals, and
+  `(a+1 , b) *ⁿ (n+1) = (a+1 * (n+1) , b)` because the finite addends are
+  absorbed.  `no-ω·ω` proves the fragment cannot be extended this way:
+  no element of it lies above every `(n , 0)`, so `ω · ω` has no
+  representative below ω².
 * No general suprema: only the one cofinality result above.
 * Transfinite recursion is not available as a general principle here; the
   transfinite part of the semantics (`Sigma.Ordinals.Stages`) is phrased as

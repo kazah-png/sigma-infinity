@@ -19,6 +19,7 @@ open import Sigma.Logic.Relations
 open import Sigma.Ordinals.Presentation
 open import Sigma.Ordinals.Finite
 open import Sigma.Ordinals.OmegaSquared
+open import Sigma.Ordinals.Multiples
 open import Sigma.Ordinals.Stages
 
 -- Computability

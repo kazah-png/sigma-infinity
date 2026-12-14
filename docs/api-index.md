@@ -41,6 +41,7 @@ the full types.
 | [`Sigma.Logic.Relations`](../agda/Sigma/Logic/Relations.agda) | Relation vocabulary plus the well-foundedness facts the laboratory |
 | [`Sigma.Machines.Classical`](../agda/Sigma/Machines/Classical.agda) | Classical deterministic Turing machines with a two-way infinite tape. |
 | [`Sigma.Ordinals.Finite`](../agda/Sigma/Ordinals/Finite.agda) | The finite ordinals, and the ordinal omega, as presentations. |
+| [`Sigma.Ordinals.Multiples`](../agda/Sigma/Ordinals/Multiples.agda) | Right multiplication by a *finite* ordinal, below omega^2. |
 | [`Sigma.Ordinals.OmegaSquared`](../agda/Sigma/Ordinals/OmegaSquared.agda) | Ordinals below omega^2, as the pair representation |
 | [`Sigma.Ordinals.Presentation`](../agda/Sigma/Ordinals/Presentation.agda) | Ordinal *presentations*: a carrier set equipped with a strictly |
 | [`Sigma.Ordinals.Stages`](../agda/Sigma/Ordinals/Stages.agda) | Stages of a transfinite computation. |
@@ -260,6 +261,12 @@ Top-level declarations: `record TM`, `Config`, `writeT`, `moveT`, `runInstr`, `s
 `agda/Sigma/Ordinals/Finite.agda` -- The finite ordinals, and the ordinal omega, as presentations.
 
 Top-level declarations: `≮0`, `NatOrd`, `FiniteOrdinal`, `finite-wf`, `finite-total-order`, `fin-bounded`, `_+ᵒ_`, `+ᵒ-identityˡ`, `+ᵒ-identityʳ`, `+ᵒ-assoc`, `+ᵒ-comm`, `suc-mono`, `no-largest`, `no-finite-descent`
+
+## `Sigma.Ordinals.Multiples`
+
+`agda/Sigma/Ordinals/Multiples.agda` -- Right multiplication by a *finite* ordinal, below omega^2.
+
+Top-level declarations: `0ᵒ`, `_*ⁿ_`, `*ⁿ-zero`, `*ⁿ-one`, `*ⁿ-suc`, `*ⁿ-add`, `*ⁿ-fin`, `*ⁿ-lead`, `ωᵒ-*ⁿ`, `1ᵒ-*ⁿ`, `AboveAll`, `AboveAll p = ∀ (n`, `no-ω·ω`
 
 ## `Sigma.Ordinals.OmegaSquared`
 

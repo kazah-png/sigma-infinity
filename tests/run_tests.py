@@ -58,6 +58,7 @@ EVALUATIONS = [
      "USp.space (mkTape (mrk ∷ []) mrk (end ∷ []))", ["3"]),
     ("Sigma/Examples/RightWalker.agda", "R.run 3 start",
      ["walk", "bnk ∷ bnk ∷ bnk ∷ []"]),
+    ("Sigma/Ordinals/Multiples.agda", "(0 , 3) *ⁿ 4", ["0 , 12"]),
 ]
 
 

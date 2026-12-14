@@ -19,7 +19,9 @@
 -- What is NOT claimed
 -- ===================
 -- This fragment stops at omega^2.  There is no Cantor normal form beyond
--- it, no epsilon_0, no ordinal multiplication or exponentiation, and no
+-- it, no epsilon_0, no multiplication by an infinite ordinal and no
+-- exponentiation (multiplication by a *finite* ordinal lives in
+-- `Sigma.Ordinals.Multiples`), and no
 -- claim that the carrier is closed under suprema of arbitrary sequences
 -- (the cofinality result above is the only supremum fact proved).
 -- The path to general Cantor normal form is sketched in

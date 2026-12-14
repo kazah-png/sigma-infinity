@@ -74,7 +74,8 @@ agda/
     Prelude.agda
     Logic/                   Connectives.agda  Relations.agda
     Ordinals/                Presentation.agda  Finite.agda
-                             OmegaSquared.agda  Stages.agda
+                             OmegaSquared.agda  Multiples.agda
+                             Stages.agda
     Computability/           Alphabet.agda  Tape.agda  TapeEquiv.agda
                              Partial.agda
                              Oracle.agda  OracleEmbedding.agda
@@ -105,6 +106,8 @@ docs/                        architecture · mathematical-foundations
 | `<ω²` is packaged as the library's `StrictTotalOrder` (`<ω²-strictTotalOrder`, `_<?_`) | `Ordinals.OmegaSquared` |
 | ordinal addition below ω² is associative with both units | `Ordinals.OmegaSquared` |
 | `1 + ω = ω` and `ω + 1 ≠ ω`, hence `+ᵒ-¬comm` | `Ordinals.OmegaSquared` |
+| multiplication by a **finite** ordinal is closed in the fragment, with the absorption closed form `(a+1 , b) *ⁿ (n+1) = (a+1 * (n+1) , b)` (`*ⁿ-fin`, `*ⁿ-lead`, `ωᵒ-*ⁿ`) | `Ordinals.Multiples` |
+| `ω · ω` is **unrepresentable** below ω²: no fragment element lies above every `(n , 0)` (`no-ω·ω`) | `Ordinals.Multiples` |
 | `k ↦ (a , k)` is cofinal below `(suc a , 0)` | `Ordinals.OmegaSquared` |
 | tape movement preserves content (`moveR-moveL-*`) | `Computability.Tape` |
 | tape equivalence is a congruence for reads, writes and moves | `Computability.TapeEquiv` |
@@ -191,18 +194,19 @@ observation through `_≈ₜ_`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 44 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
-| **Tested** | 34 ground tests (`refl`) + 11 evaluated expressions (harness) |
+| **Type checked** | 45 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Tested** | 37 ground tests (`refl`) + 12 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |
-| **Planned** | Cantor normal form, ε₀, relative computability, CI execution — `docs/roadmap.md` |
+| **Planned** | Cantor normal form, ε₀, relative computability, Windows CI — `docs/roadmap.md` |
 
 ## Limitations
 
 Read [`docs/limitations.md`](docs/limitations.md) before citing anything.
 The short version:
 
-* no Cantor normal form beyond ω², no ε₀, no ordinal multiplication;
+* no Cantor normal form beyond ω², no ε₀, no multiplication by an
+  infinite ordinal (finite multiples only, and `no-ω·ω` proves why);
 * the ITTM limit rule (liminf) is a **parameter**, not formalised;
 * acceleration, as formalised, provably adds no computational power;
 * no relative-power result, no halting problem, no complexity classes;

@@ -43,6 +43,23 @@ project adheres to semantic versioning.
 - Three ground tests (34 total) for the walker, and an eleventh harness
   evaluation normalising `R.run 3 start`.
 
+- `Sigma.Ordinals.Multiples`: multiplication by a **finite** ordinal inside
+  the ω² fragment.  `_*ⁿ_` is `n` copies added on the right;
+  `*ⁿ-zero/one/suc` and `*ⁿ-add` (the index distributes over addition) are
+  proved, plus two closed forms: `*ⁿ-fin` (`(0 , b) *ⁿ n ≡ (0 , b * n)`) and
+  `*ⁿ-lead`, the absorption law (`(a+1 , b) *ⁿ (n+1) ≡ (a+1 * (n+1) , b)`),
+  with `ωᵒ-*ⁿ` and `1ᵒ-*ⁿ` as instances.
+
+- `Sigma.Ordinals.Multiples.no-ω·ω`: the fragment is **not** closed under
+  multiplication by an infinite ordinal.  No element of it lies above every
+  `(n , 0)`, so `ω · ω` has no representative below ω² — the actual
+  obstruction, stated as a theorem rather than as a missing proof.
+
+- Three ground tests (37 total) and a twelfth harness evaluation for
+  multiples; `docs/mathematical-foundations.md`, `docs/limitations.md`,
+  `docs/roadmap.md` (M4) and the `OmegaSquared` header updated to say
+  exactly which multiplication exists.
+
 ## [0.4.0] — 2026-12-11
 
 ### Added

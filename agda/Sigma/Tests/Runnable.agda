@@ -274,3 +274,24 @@ test-walker-space = refl
 test-walker-attains
   : USp.space (RT.walker-tape 3) ≡ USp.space (mkTape [] bnk []) + 3
 test-walker-attains = RT.bound-attained 3
+
+------------------------------------------------------------------------
+-- 27-29. Multiplication by a finite ordinal, below omega^2.
+--
+-- `_*ⁿ_` is `n` copies added on the right.  Finite ordinals multiply as
+-- natural numbers; above the first limit ordinal the finite addends are
+-- absorbed, so only the *last* one survives.
+
+import Sigma.Ordinals.Multiples as Mul
+
+test-mult-fin
+  : (0 , 3) Mul.*ⁿ 4 ≡ (0 , 12)
+test-mult-fin = Mul.*ⁿ-fin 3 4
+
+test-mult-absorb
+  : (2 , 5) Mul.*ⁿ 3 ≡ (6 , 5)
+test-mult-absorb = Mul.*ⁿ-lead 1 5 2
+
+test-mult-omega
+  : ωᵒ Mul.*ⁿ 4 ≡ (4 , 0)
+test-mult-omega = Mul.ωᵒ-*ⁿ 4

@@ -26,8 +26,11 @@ record**, so that every theorem depending on it is visibly conditional.
 ## Not formalised
 
 * **Ordinal notation beyond ω².** No Cantor normal form, no ε₀, no
-  multiplication or exponentiation.  `Sigma.Ordinals.OmegaSquared` stops at
-  `ω·a + n`.
+  exponentiation, and no multiplication by an infinite ordinal.
+  `Sigma.Ordinals.OmegaSquared` stops at `ω·a + n`;
+  `Sigma.Ordinals.Multiples` adds multiplication by a *finite* ordinal
+  (`_*ⁿ_`) and proves by `no-ω·ω` that multiplication by ω itself cannot be
+  represented in the fragment — the obstruction, not an unfinished proof.
 * **General suprema.** Only the one cofinality result `fs-cofinal` at
   limits of the form `(suc a , 0)`.
 * **Transfinite recursion as a principle.** The transfinite part of the
