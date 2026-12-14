@@ -19,6 +19,7 @@ open import Sigma.Semantics.Core
 open import Sigma.Semantics.Deterministic
 open import Data.Nat.Properties as Nat
 import Sigma.Machines.Classical as C
+import Sigma.Complexity.Time as TimeMod
 
 module ForMachine (A : Alphabet) where
 
@@ -82,3 +83,27 @@ module ForMachine (A : Alphabet) where
              → Run.run M n c ≡ just d
              → space (proj₂ d) ≤ space (proj₂ c) + n
   run-space′ M n c = run-space M n
+
+  --------------------------------------------------------------------
+  -- Space of a halting computation is bounded by its halting time
+  --
+  -- `Complexity.Time` records the unique instant at which a machine
+  -- stops; `run-space` bounds the footprint of a bounded run.  Together
+  -- they give the familiar `space <= time + initial footprint`, with the
+  -- halting time supplied as a witness rather than assumed.
+
+  module ForRun (M : TM) where
+
+    module T = TimeMod.Time (K.Sys M)
+
+    haltsAt-space
+      : ∀ {n : ℕ} {c : Config M}
+      → T.HaltsAt n c
+      → Σ (Config M) (λ d → space (proj₂ d) ≤ space (proj₂ c) + n)
+    haltsAt-space {n} {c} (d , p , _) = d , run-space M n p
+
+    -- The configuration reached when the machine stops, with its bound.
+    space-≤-time
+      : ∀ {n : ℕ} {c : Config M} (h : T.HaltsAt n c)
+      → space (proj₂ (proj₁ h)) ≤ space (proj₂ c) + n
+    space-≤-time {n} {c} (d , p , _) = run-space M n p

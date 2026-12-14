@@ -317,3 +317,18 @@ test-query-no = refl
 test-query-halt
   : Qy.R.run Qy.always-yes 3 (Qy.ask , Qy.input) ≡ nothing
 test-query-halt = refl
+
+------------------------------------------------------------------------
+-- 33. Space is bounded by the halting time.
+--
+-- The increment machine halts on two marks after four steps, and the
+-- footprint never exceeds `space c + 4`.
+
+module URun = USp.ForRun U.inc
+
+test-space-≤-time
+  : USp.space (mkTape (replicate 3 mrk) end [])
+  ≤ USp.space (mkTape [] mrk (mrk ∷ mrk ∷ end ∷ [])) + 4
+test-space-≤-time =
+  URun.space-≤-time {n = 4} {c = U.scan , U.inp 2}
+    ( (U.halt , mkTape (replicate 3 mrk) end []) , refl , refl )

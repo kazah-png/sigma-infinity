@@ -144,6 +144,7 @@ docs/                        architecture · mathematical-foundations
 | acceleration preserves halting | `Computability.Accelerating` |
 | one tape move grows the footprint by at most one cell; `space-bound` | `Complexity.Resources` |
 | one machine step grows the footprint by at most one cell (`step-space`), so a real run of `n` steps visits at most `space c + n` cells (`run-space`) | `Complexity.RunSpace` |
+| the footprint of a halting computation is at most its initial footprint plus its **halting time** (`haltsAt-space`, `space-≤-time`), with the instant supplied by `Complexity.Time` | `Complexity.RunSpace` |
 | that bound is **attained**: the right-walking machine fills exactly one fresh cell per step (`walker-space`, `bound-attained`, `run-space-attained`), and at `n = 1` it already needs two cells (`one-step-not-free`) | `Complexity.Tightness`, `Examples.RightWalker` |
 | the right-walking machine never halts (`walker-¬halts`), yet every finite prefix is specified exactly (`walker-run`) | `Examples.RightWalker` |
 | the first machine that really **queries** an oracle: the answer is written to the tape (`query-verdict`), it halts in three steps (`query-halts`), disagreeing oracles give different runs (`query-matters`), agreeing ones give the same run (`locality-run`) | `Examples.QueryMachine` |
@@ -196,7 +197,7 @@ observation through `_≈ₜ_`.
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
 | **Type checked** | 46 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
-| **Tested** | 40 ground tests (`refl`) + 13 evaluated expressions (harness) |
+| **Tested** | 41 ground tests (`refl`) + 13 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |
 | **Planned** | Cantor normal form, ε₀, relative computability, Windows CI — `docs/roadmap.md` |

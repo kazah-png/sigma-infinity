@@ -85,6 +85,13 @@ project adheres to semantic versioning.
 - Three ground tests (40 total) and a thirteenth harness evaluation for the
   query machine.
 
+- `Complexity.RunSpace.ForRun`: the two resource measures meet.
+  `haltsAt-space` and `space-≤-time` combine `Complexity.Time.HaltsAt` (the
+  unique instant at which a machine stops) with `run-space`, giving
+  `space d ≤ space c + n` for a run *known to halt* at `n` — the familiar
+  `space ≤ time + initial footprint`, with the halting time supplied as a
+  witness instead of assumed.  One ground test (41 total).
+
 ## [0.4.0] — 2026-12-11
 
 ### Added
