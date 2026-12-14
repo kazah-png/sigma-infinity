@@ -1,9 +1,9 @@
 name: agda
 
 # Mirrors scripts/check.sh and scripts/test.sh on a clean Linux runner.
-# NOTE: this workflow has not been executed in the development environment
-# (no CI runner available); it is provided so that the checks are
-# reproducible, not as evidence that they pass on GitHub.
+# It has been executed on GitHub's runner and is green; see the badge in the
+# README and the run ids recorded in docs/roadmap.md (M12).  The Windows job
+# lives in windows.yml.
 
 on:
   push:

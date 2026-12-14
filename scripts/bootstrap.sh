@@ -31,8 +31,16 @@ if [ ! -d agda ]; then
   mkdir -p agda
   case "$AGDA_ASSET" in
     *.zip)
-      # the Windows asset contains `agda.exe` at the top level
-      unzip -o -q agda-download -d agda
+      # the Windows asset contains `agda.exe` at the top level.
+      # `unzip` is not always present (Git Bash on the GitHub windows runner
+      # has no `unzip`), so fall back to Python's zipfile and then PowerShell.
+      if command -v unzip >/dev/null 2>&1; then
+        unzip -o -q agda-download -d agda
+      elif command -v python >/dev/null 2>&1; then
+        python -m zipfile -e agda-download agda
+      else
+        powershell.exe -NoProfile -Command "Expand-Archive -Force agda-download agda"
+      fi
       ;;
     *.tar.xz)
       # the Linux/macOS assets contain the bare binary, with no top-level
