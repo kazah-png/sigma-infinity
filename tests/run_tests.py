@@ -54,6 +54,8 @@ EVALUATIONS = [
     ("Sigma/Computability/Accelerating.agda", "duration discrete 7", ["fin 7"]),
     ("Sigma/Tests/Runnable.agda", "ORI.run 5 (EmbInc.injᶜ (U.scan , U.inp 2))",
      ["nothing"]),
+    ("Sigma/Tests/Runnable.agda",
+     "USp.space (mkTape (mrk ∷ []) mrk (end ∷ []))", ["3"]),
 ]
 
 

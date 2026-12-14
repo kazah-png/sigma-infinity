@@ -62,3 +62,4 @@ open import Sigma.Verification.Invariants
 open import Sigma.Verification.Determinism
 open import Sigma.Complexity.Resources
 open import Sigma.Complexity.Time
+open import Sigma.Complexity.RunSpace

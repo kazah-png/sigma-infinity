@@ -4,6 +4,29 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project adheres to semantic versioning.
 
+## [Unreleased]
+
+### Added
+
+- `Sigma.Complexity.RunSpace`: the footprint bound is now a theorem about an
+  **actual run**, not about an abstract sequence.
+  * `step-space` — one machine step grows the visited region by at most one
+    cell, for any machine (`step-space`), obtained by cases on `halt?` and
+    `δ`, using `space-write` and `space-moveL/R`.
+  * `space-move` — a move in any direction costs at most one cell.
+  * `run-space` — a run of `n` steps ends in a configuration whose tape visits
+    at most `space c + n` cells; `run-space′` restates it with the initial
+    configuration as an ordinary argument.
+  * Note on the proof: `suc a + n` computes to `suc (a + n)` while
+    `a + suc n` is stuck, so the two are only propositionally equal; the
+    induction therefore rewrites the goal with `subst` instead of chaining
+    `≤-trans`.
+
+- Two new ground tests (31 total): `test-space-values` (the measure on a
+  concrete tape) and `test-space-bound` (the theorem applied to a real run of
+  the increment machine), plus a tenth harness evaluation normalising a tape
+  footprint.
+
 ## [0.4.0] — 2026-12-11
 
 ### Added

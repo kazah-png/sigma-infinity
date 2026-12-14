@@ -7,6 +7,7 @@ the full types.
 | Module | Purpose |
 | --- | --- |
 | [`Sigma.Complexity.Resources`](../agda/Sigma/Complexity/Resources.agda) | Resource accounting: space used by a tape, and how fast it can grow. |
+| [`Sigma.Complexity.RunSpace`](../agda/Sigma/Complexity/RunSpace.agda) | Space used by an actual run, not by an abstract sequence. |
 | [`Sigma.Complexity.Time`](../agda/Sigma/Complexity/Time.agda) | When exactly does a machine stop? |
 | [`Sigma.Computability.Accelerating`](../agda/Sigma/Computability/Accelerating.agda) | Accelerating ("Zeno") machines. |
 | [`Sigma.Computability.Alphabet`](../agda/Sigma/Computability/Alphabet.agda) | Alphabets. |
@@ -53,6 +54,12 @@ the full types.
 `agda/Sigma/Complexity/Resources.agda` -- Resource accounting: space used by a tape, and how fast it can grow.
 
 Top-level declarations: `space`, `space-write`, `space-moveR`, `space-moveL`, `space-bound`, `record Overhead`
+
+## `Sigma.Complexity.RunSpace`
+
+`agda/Sigma/Complexity/RunSpace.agda` -- Space used by an actual run, not by an abstract sequence.
+
+Top-level declarations: `space`, `space-move`, `just-inj`, `nothing-not-just`, `step-space`, `step-arith`, `run-space`, `run-space′`
 
 ## `Sigma.Complexity.Time`
 

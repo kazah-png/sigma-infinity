@@ -226,3 +226,29 @@ test-parity-one = refl
 
 test-parity-two : P.R.run 3 (P.qE , P.inp 1) ≡ just (P.acc , mkTape (replicate 2 mrk) end [])
 test-parity-two = refl
+
+------------------------------------------------------------------------
+-- 22-23. Space used by a real run.
+--
+-- `run-space` is the machine-level version of the footprint bound: the
+-- tape of a state reached in `n` steps visits at most `space c + n`
+-- cells.  Test 22 checks the measure on a concrete tape, test 23 applies
+-- the theorem to an actual run of the increment machine.
+
+import Sigma.Complexity.RunSpace as RS
+
+module USp = RS.ForMachine Tally
+
+test-space-values
+  : USp.space (mkTape (mrk ∷ []) mrk (end ∷ [])) ≡ 3
+test-space-values = refl
+
+test-space-bound
+  : USp.space (mkTape (replicate 3 mrk) end [])
+  ≤ USp.space (mkTape [] mrk (mrk ∷ mrk ∷ end ∷ [])) + 4
+test-space-bound =
+  USp.run-space′ U.inc 4 (U.scan , U.inp 2) run-ok
+  where
+    run-ok : U.R.run 4 (U.scan , U.inp 2)
+           ≡ just (U.halt , mkTape (replicate 3 mrk) end [])
+    run-ok = refl
