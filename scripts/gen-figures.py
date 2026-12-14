@@ -98,17 +98,22 @@ def svg(width, height, body):
             % (width, height, width, height, STYLE, width, height, body))
 
 
-def run_figure(title, subtitle, rows):
+def run_figure(title, subtitle, rows, footer=None):
     """A vertical list of (label, snapshot, note) rows."""
     top, step = 62, 44
-    height = top + step * len(rows) + 34
+    height = top + step * len(rows) + (58 if footer else 34)
     width = 900
     body = ['<text class="ttl" x="24" y="30">%s</text>' % esc(title),
             '<text class="sm" x="24" y="48">%s</text>' % esc(subtitle)]
     for k, (label, snap, note) in enumerate(rows):
         body.append(tape_row(96, top + step * k, snap, label, note))
-    body.append('<text class="sm" x="24" y="%d">yellow cell = head; '
-                '\u2423 blank, # mark, \u22a5 end</text>' % (height - 12))
+    if footer:
+        body.append('<text class="sm" x="24" y="%d">%s</text>'
+                    % (height - 30, esc(footer)))
+    legend = ('yellow cell = head; ' + GLYPH[0] + ' blank, ' + GLYPH[1]
+              + ' mark, ' + GLYPH[2] + ' end')
+    body.append('<text class="sm" x="24" y="%d">%s</text>'
+                % (height - 12, esc(legend)))
     return svg(width, height, "".join(body))
 
 
@@ -116,7 +121,7 @@ def evaluate_all():
     agda, libs = default_agda(), os.path.join(ROOT, ".build", "libraries")
     if not os.path.exists(libs):
         libs = os.environ.get("SIGMA_LIBRARIES", libs)
-    names = ["inc-trace", "walker-trace", "spinner-trace", "query-yes-trace",
+    names = ["inc-trace", "walker-trace", "spinner-trace", "mark-trace", "query-yes-trace",
              "query-no-trace", "walker-spaces", "ordinals", "multiples"]
     data = {}
     for name in names:
@@ -149,6 +154,19 @@ def fig_walker(snaps):
         "Right walker, steps 0-6: one fresh cell per step",
         "Sigma.Examples.RightWalker: space = t + 1, so the bound space ≤ space c + n "
         "of Complexity.RunSpace is attained (walker-space)", rows)
+
+
+def fig_markwalker(snaps):
+    rows = []
+    for n, snap in enumerate(snaps):
+        rows.append(("t = %d" % n, snap, "cell %d marked" % n if n else "start"))
+    return run_figure(
+        "Mark walker: marks a fresh cell, then steps right, forever",
+        "Sigma.Examples.MarkWalker: mark-run gives the exact prefix, and mark-eventually "
+        "shows every cell is settled from some stage on",
+        rows,
+        footer="the pointwise limit would be a mark at every distance to the left - "
+               "no tape is (no-finite-limit)")
 
 
 def fig_query(yes, no):
@@ -245,6 +263,7 @@ def main():
         "run-increment.svg": fig_increment(parse_snapshots(data["inc-trace"])),
         "run-walker.svg": fig_walker(parse_snapshots(data["walker-trace"])),
         "run-spinner.svg": fig_spinner(parse_snapshots(data["spinner-trace"])),
+        "run-markwalker.svg": fig_markwalker(parse_snapshots(data["mark-trace"])),
         "run-query.svg": fig_query(parse_snapshots(data["query-yes-trace"]),
                                    parse_snapshots(data["query-no-trace"])),
         "space-tight.svg": fig_space(data["walker-spaces"]),

@@ -4,6 +4,28 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project adheres to semantic versioning.
 
+## [Unreleased]
+
+### Added
+
+- `Computability.LimitTape`: the representational reason the ITTM limit rule is
+  a parameter, stated as a theorem.  `lookup-length` (everything beyond the
+  stored cells is blank) yields `no-marked-column`: for any symbol type, **no
+  tape is marked at every distance to the left**.
+
+- `Examples.MarkWalker`: a machine that marks a fresh cell and steps right
+  forever.  `mark-run` gives the exact configuration after `n` steps,
+  `mark-eventually` proves every cell settles from some stage on, and
+  `no-limit-tape` / `no-finite-limit` prove that nevertheless **no tape**
+  agrees with those settled values — a cell-respecting limit rule cannot
+  return a `Tape`.  `docs/limitations.md`, `docs/roadmap.md` (M5) and the
+  model table now cite the theorem instead of only asserting the obstacle.
+
+- A seventh figure, `assets/figures/run-markwalker.svg`, drawn from the same
+  Agda evaluation pipeline.
+
+- Two ground tests (43 total).
+
 ## [0.6.0] — 2026-12-14
 
 ### Added

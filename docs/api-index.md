@@ -18,6 +18,7 @@ the full types.
 | [`Sigma.Computability.Decision`](../agda/Sigma/Computability/Decision.agda) | Machines that answer yes/no, and the closure of decidability under |
 | [`Sigma.Computability.InfiniteTime`](../agda/Sigma/Computability/InfiniteTime.agda) | Infinite-time Turing machines (ITTMs), as a *specification*. |
 | [`Sigma.Computability.LimitStability`](../agda/Sigma/Computability/LimitStability.agda) | What is a limit stage worth when the machine has already stopped? |
+| [`Sigma.Computability.LimitTape`](../agda/Sigma/Computability/LimitTape.agda) | Why the ITTM limit rule is a parameter, not a function. |
 | [`Sigma.Computability.Oracle`](../agda/Sigma/Computability/Oracle.agda) | Oracle Turing machines. |
 | [`Sigma.Computability.OracleEmbedding`](../agda/Sigma/Computability/OracleEmbedding.agda) | Classical machines are oracle machines that never ask. |
 | [`Sigma.Computability.Partial`](../agda/Sigma/Computability/Partial.agda) | Partial functions, constructively. |
@@ -30,6 +31,7 @@ the full types.
 | [`Sigma.Examples.Erase`](../agda/Sigma/Examples/Erase.agda) | A second terminating machine, verifying a different transformation. |
 | [`Sigma.Examples.IncInvariant`](../agda/Sigma/Examples/IncInvariant.agda) | A safety property of the increment machine, proved with the generic |
 | [`Sigma.Examples.MarkEnds`](../agda/Sigma/Examples/MarkEnds.agda) | A machine with an auxiliary symbol, writing in a cell it is not reading. |
+| [`Sigma.Examples.MarkWalker`](../agda/Sigma/Examples/MarkWalker.agda) | A machine whose finite prefixes are all perfectly described, but whose |
 | [`Sigma.Examples.ParityTest`](../agda/Sigma/Examples/ParityTest.agda) | A decider that keeps a bit in its control state. |
 | [`Sigma.Examples.QueryMachine`](../agda/Sigma/Examples/QueryMachine.agda) | The first example that actually *consults* an oracle. |
 | [`Sigma.Examples.Rewind`](../agda/Sigma/Examples/Rewind.agda) | The first machine that moves left. |
@@ -125,6 +127,12 @@ Top-level declarations: `record Machine`, `Config`, `step`, `Sys`, `data TraceFr
 
 Top-level declarations: `seqOf`, `record Stabilising (M`, `stopped`, `seq-agrees`, `halting-limit`
 
+## `Sigma.Computability.LimitTape`
+
+`agda/Sigma/Computability/LimitTape.agda` -- Why the ITTM limit rule is a parameter, not a function.
+
+Top-level declarations: `lookup-length`, `no-marked-column`
+
 ## `Sigma.Computability.Oracle`
 
 `agda/Sigma/Computability/Oracle.agda` -- Oracle Turing machines.
@@ -196,6 +204,12 @@ Top-level declarations: `TSᵢ`, `P`, `just≢nothing`, `preserved`, `inv-inc`, 
 `agda/Sigma/Examples/MarkEnds.agda` -- A machine with an auxiliary symbol, writing in a cell it is not reading.
 
 Top-level declarations: `data MarkSym`, `blank mark dot endMark`, `_≟m_`, `MarkAlpha`, `data St`, `q0 q1 q2 halt`, `_≟s_`, `halt-test`, `step-δ`, `marks`, `sweep`, `mark-one`, `mark-many`, `c0`, `c1`, `step0`, `finish`
+
+## `Sigma.Examples.MarkWalker`
+
+`agda/Sigma/Examples/MarkWalker.agda` -- A machine whose finite prefixes are all perfectly described, but whose
+
+Top-level declarations: `data QState`, `walk stop`, `_≟qs_`, `halt-test`, `step-δ`, `marker`, `start`, `blank-shift`, `mark-run-gen`, `mark-run`, `tape`, `look-mark`, `cell-mark`, `mark-eventually`, `mrk≢bnk`, `no-limit-tape`, `: (t`
 
 ## `Sigma.Examples.ParityTest`
 

@@ -10,7 +10,7 @@ is executed by the type checker**.  The table below is the honest summary;
 | Classical TM | `Sigma.Machines.Classical` | yes (total `step`, `run`) | determinism; correctness of the increment machine for all inputs; halting bound | nothing about complexity classes |
 | Oracle TM | `Sigma.Computability.Oracle`, `.OracleEmbedding` | yes (`step` is a function given `O`) | determinism; oracle locality; classical machines embed and runs agree for **every** oracle; the embedding never queries | no separation, no relativised halting problem |
 | Accelerating (Zeno) | `Sigma.Computability.Accelerating` | finite prefix only | `limit-not-attained`; `zeno-halts-is-classical`; schedule record inhabited | no limit-stage action, no hypercomputation |
-| Infinite-time (ITTM) | `Sigma.Computability.InfiniteTime` | finite prefix only | trace relation; finite prefix = bounded run; trace uniqueness at finite stages; no successor after halting | the liminf limit rule is a parameter, not formalised |
+| Infinite-time (ITTM) | `Sigma.Computability.InfiniteTime` | finite prefix only | trace relation; finite prefix = bounded run; trace uniqueness at finite stages; no successor after halting; `LimitTape.no-marked-column` + `MarkWalker.no-finite-limit` show a cell-respecting rule need not land in `Tape` | the liminf limit rule is a parameter, not formalised (and provably cannot always be a `Tape`-valued function here) |
 | Blum–Shub–Smale | `Sigma.Computability.BSM` | yes (`step` is a function) | instruction semantics; determinism | no field axioms, no decision problems over ℝ |
 
 ## Classical machines

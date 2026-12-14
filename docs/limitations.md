@@ -37,7 +37,13 @@ record**, so that every theorem depending on it is visibly conditional.
   semantics is an inductive *relation* over the stage syntax, not a
   recursive function on ordinals.
 * **The standard ITTM limit rule.** See A2 and `docs/semantics.md`; the
-  rule is stated in prose, deliberately not postulated.
+  rule is stated in prose, deliberately not postulated.  There is now a
+  *theorem* behind that decision: `Computability.LimitTape.no-marked-column`
+  proves that no `Tape` can be marked at every distance to the left, and
+  `Examples.MarkWalker.no-finite-limit` exhibits a machine whose cells all
+  settle (`mark-eventually`) while no tape agrees with those settled values.
+  A concrete rule therefore need not land in `Tape Symbol`, which is why
+  the model carries `lim-rule` as a parameter.
 * **Relative computability.** There *is* a proved simulation direction:
   every classical machine embeds in an oracle machine and the runs agree
   for every oracle (`Computability.OracleEmbedding`).  What is missing is

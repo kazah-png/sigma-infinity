@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 46 library modules + 2 test modules · ~5,400 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 48 library modules + 2 test modules · ~5,600 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -92,7 +92,7 @@ agda/
                              Traces.agda            -- figure data
 scripts/                     env.sh  bootstrap.sh  check.sh  test.sh
 tests/                       run_tests.py
-assets/figures/              6 SVG figures generated from Agda runs
+assets/figures/              7 SVG figures generated from Agda runs
 docs/                        architecture · mathematical-foundations
                              computational-models · semantics · limitations
                              roadmap
@@ -149,6 +149,7 @@ docs/                        architecture · mathematical-foundations
 | the footprint of a halting computation is at most its initial footprint plus its **halting time** (`haltsAt-space`, `space-≤-time`), with the instant supplied by `Complexity.Time` | `Complexity.RunSpace` |
 | that bound is **attained**: the right-walking machine fills exactly one fresh cell per step (`walker-space`, `bound-attained`, `run-space-attained`), and at `n = 1` it already needs two cells (`one-step-not-free`) | `Complexity.Tightness`, `Examples.RightWalker` |
 | the right-walking machine never halts (`walker-¬halts`), yet every finite prefix is specified exactly (`walker-run`) | `Examples.RightWalker` |
+| **no tape can be marked at every distance to the left** (`no-marked-column`); the mark walker settles every cell (`mark-eventually`) yet its pointwise limit agrees with no tape (`no-finite-limit`) — the representational reason the ITTM limit rule is a parameter | `Computability.LimitTape`, `Examples.MarkWalker` |
 | the first machine that really **queries** an oracle: the answer is written to the tape (`query-verdict`), it halts in three steps (`query-halts`), disagreeing oracles give different runs (`query-matters`), agreeing ones give the same run (`locality-run`), and the two directions match exactly (`observable`, `run-determines-answer`) | `Examples.QueryMachine` |
 | invariants hold along every derivation | `Verification.Invariants` |
 | a reachable halting configuration of the increment machine has the head on the end marker (`inc-halt-focus`) | `Examples.IncInvariant` |
@@ -195,6 +196,18 @@ is why `+ n` cannot be improved to a constant.  This machine never halts
 
 The same machine under two oracles.  `observable` proves the correspondence
 is exact: same answer at the queried number ⇔ same run.
+
+### A limit that is not a tape
+
+<img src="assets/figures/run-markwalker.svg" alt="Mark walker: marks the cell it leaves behind, at steps 0 to 5">
+
+Every cell to the left of the head settles on a mark (`mark-eventually`), so the
+stabilisation rule assigns each of them a value "at ω" — but the result would
+be marked at *every* distance to the left, and **no tape is**
+(`no-limit-tape`, generically `Computability.LimitTape.no-marked-column`).
+`no-finite-limit` states it as the failure of any tape-valued limit rule.  This
+is why [`docs/limitations.md`](docs/limitations.md) lists the concrete ITTM
+limit rule as absent: it is not unwritten, it does not land in this tape type.
 
 ### A machine that provably makes no progress
 
@@ -256,8 +269,8 @@ observation through `_≈ₜ_`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 46 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` and `Sigma/Tests/Traces.agda` |
-| **Tested** | 41 ground tests (`refl`) + 16 evaluated expressions (harness) |
+| **Type checked** | 48 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` and `Sigma/Tests/Traces.agda` |
+| **Tested** | 43 ground tests (`refl`) + 16 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |
 | **Planned** | Cantor normal form, ε₀, relative computability, Windows CI — `docs/roadmap.md` |

@@ -332,3 +332,19 @@ test-space-≤-time
 test-space-≤-time =
   URun.space-≤-time {n = 4} {c = U.scan , U.inp 2}
     ( (U.halt , mkTape (replicate 3 mrk) end []) , refl , refl )
+
+------------------------------------------------------------------------
+-- 34-35. The mark walker: exact prefix, and a cell that stays marked.
+--
+-- The limit of this trace is *not* a tape (`MarkWalker.no-finite-limit`,
+-- a proof, not a test); these two check the finite side concretely.
+
+import Sigma.Examples.MarkWalker as MW
+
+test-mark-run
+  : MW.R.run 3 MW.start ≡ just (MW.walk , mkTape (mrk ∷ mrk ∷ mrk ∷ []) bnk [])
+test-mark-run = refl
+
+test-mark-cell
+  : leftAt bnk (MW.tape 3) 3 ≡ mrk
+test-mark-cell = MW.cell-mark 3 2 (s≤s (s≤s (s≤s z≤n)))

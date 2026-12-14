@@ -38,6 +38,7 @@ import Sigma.Examples.UnaryIncrement as U
 import Sigma.Examples.RightWalker as W
 import Sigma.Examples.Spinner as Sp
 import Sigma.Examples.QueryMachine as Qy
+import Sigma.Examples.MarkWalker as Mk
 
 ------------------------------------------------------------------------
 -- Encoding
@@ -107,6 +108,11 @@ q-no-tape k with Qy.R.run Qy.always-no k (Qy.ask , Qy.input)
 ... | just c  = proj₂ c
 ... | nothing = Qy.input
 
+mark-tape-t : ℕ → Tape TallySymbol
+mark-tape-t k with Mk.R.run k Mk.start
+... | just c  = proj₂ c
+... | nothing = mkTape [] bnk []
+
 ------------------------------------------------------------------------
 -- The closed terms the figure generator normalises
 
@@ -127,6 +133,10 @@ query-yes-trace = trace-of q-yes-tape 3
 
 query-no-trace : List ℕ
 query-no-trace = trace-of q-no-tape 3
+
+-- Steps 0 to 5 of the mark walker: cells are marked as the head passes.
+mark-trace : List ℕ
+mark-trace = trace-of mark-tape-t 6
 
 -- Footprint of the walker after 0, 1, ... 8 steps.
 walker-spaces : List ℕ

@@ -33,6 +33,7 @@ open import Sigma.Computability.Search
 open import Sigma.Computability.Oracle
 open import Sigma.Computability.OracleEmbedding
 open import Sigma.Computability.InfiniteTime
+open import Sigma.Computability.LimitTape
 open import Sigma.Computability.LimitStability
 open import Sigma.Computability.Accelerating
 open import Sigma.Computability.BSM
@@ -59,6 +60,7 @@ open import Sigma.Examples.IncInvariant
 open import Sigma.Examples.EmptyTest
 open import Sigma.Examples.RightWalker
 open import Sigma.Examples.QueryMachine
+open import Sigma.Examples.MarkWalker
 
 -- Verification and complexity
 open import Sigma.Verification.Invariants

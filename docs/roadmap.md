@@ -75,6 +75,12 @@ multiplication by ω is not merely unwritten but unrepresentable below ω².
 
 ## M5 — Infinite-time Turing machines [partial]
 
+*Delivered since:* the obstruction that keeps the limit rule a parameter is
+now a theorem, not a remark — `Computability.LimitTape.no-marked-column`
+(no tape is marked at every distance to the left) and
+`Examples.MarkWalker.no-finite-limit` (a machine whose every cell settles yet
+no tape agrees with the settled values).
+
 *Delivered:* trace relation, finite-prefix theorems, uniqueness at finite
 stages, no successor after halting; and, conditionally on a *stabilising*
 limit rule, `halting-limit`: the limit of a stopped computation is its
