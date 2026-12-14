@@ -1,35 +1,33 @@
 name: agda
 
-# Mirrors scripts/check.sh and scripts/test.sh on a clean Linux runner.
-# It has been executed on GitHub's runner and is green; see the badge in the
-# README and the run ids recorded in docs/roadmap.md (M12).  The Windows job
-# lives in windows.yml.
+# Mirrors scripts/check.sh and scripts/test.sh on a clean machine, on both
+# platforms the formalisation is expected to work on: the Linux runner and
+# Windows, which is where it is developed.  The toolchain is installed with
+# scripts/bootstrap.sh, the same script a contributor runs, so CI and local
+# builds cannot drift apart.
 
 on:
   push:
     branches: [ main ]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   typecheck:
-    runs-on: ubuntu-latest
+    name: typecheck (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
       - name: Install Agda 2.9.0 and agda-stdlib 2.4.1
-        run: |
-          mkdir -p .toolchain/agda
-          curl -sSL -o agda.tar.xz \
-            https://github.com/agda/agda/releases/download/v2.9.0/Agda-v2.9.0-linux.tar.xz
-          # the Linux/macOS release tarballs contain the bare binary, with no
-          # top-level directory: extracting with --strip-components=1 would delete it
-          tar xJf agda.tar.xz -C .toolchain/agda
-          chmod +x .toolchain/agda/agda
-          curl -sSL -o stdlib.tar.gz \
-            https://codeload.github.com/agda/agda-stdlib/tar.gz/refs/tags/v2.4.1
-          mkdir -p .toolchain/stdlib
-          tar xzf stdlib.tar.gz -C .toolchain/stdlib --strip-components=1
-          .toolchain/agda/agda --version
+        run: ./scripts/bootstrap.sh
 
       - name: Type check
         run: ./scripts/check.sh
