@@ -149,14 +149,15 @@ successor function on an encoded numeral representation.
 ## M11 — Complexity and resource analysis [partial]
 
 *Delivered:* footprint bounds (`space-moveR`, `space-moveL`, `space-bound`);
-`Overhead` interface; **time accounting**: `HaltsAt`, `haltsAt-unique`
+the same bound for an **actual run** (`step-space`, `run-space`: `n` steps
+visit at most `space c + n` cells); `Overhead` interface; **time accounting**: `HaltsAt`, `haltsAt-unique`
 (a machine stops at exactly one instant) and `inc-time-exact` (the increment
 machine halts after exactly `n + 2` steps); verified bounded search
 (`search-sound/minimal/complete`) and `firstHalt` for the first stopping
 instant within a fuel.
-*Obligations:* (i) time accounting through the iterator, (ii) a proved
-overhead bound for a concrete simulation, (iii) a machine-independent
-resource measure.
+*Obligations:* (i) a proved overhead bound for a concrete simulation,
+(ii) a machine-independent resource measure, (iii) a space *lower* bound
+— `run-space` is an upper bound only.
 
 ## M12 — Research-grade reproducibility [partial]
 
@@ -189,5 +190,6 @@ None of them is claimed anywhere in the code.
    quotients by using finitely supported functions; whether the proofs stay
    manageable at ε₀ is unknown.
 5. **Which simulation overheads are provable with the current tape
-   measure?**  `space-bound` gives a linear footprint bound per step, but
-   no theorem yet relates two machines' footprints.
+   measure?**  `space-bound` (abstract sequence) and `run-space` (an actual
+   run) now give a linear footprint bound, but no theorem relates two
+   machines' footprints, and nothing bounds space from below.

@@ -27,6 +27,22 @@ project adheres to semantic versioning.
   the increment machine), plus a tenth harness evaluation normalising a tape
   footprint.
 
+- `Sigma.Examples.RightWalker`: a machine that writes a blank and steps right
+  at every step.  `walker-run` specifies the exact configuration after `n`
+  steps (`mkTape (replicate n bnk) bnk []`), `walker-diverges` derives
+  `Diverges` and `walker-¬halts` proves it never halts — a non-halting
+  machine whose *finite prefixes* are still completely described.
+
+- `Sigma.Complexity.Tightness`: the footprint bound of `RunSpace` is sharp.
+  `walker-space` gives the closed form `space = suc n`, `bound-attained`
+  shows `space d ≡ space c + n` for a run that genuinely happens
+  (`run-space-attained` packages the configuration with its run equation),
+  and `one-step-not-free` shows that `+ n` cannot be weakened to a constant:
+  after one step the walker already needs two cells.
+
+- Three ground tests (34 total) for the walker, and an eleventh harness
+  evaluation normalising `R.run 3 start`.
+
 ## [0.4.0] — 2026-12-11
 
 ### Added

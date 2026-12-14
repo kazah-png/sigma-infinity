@@ -40,10 +40,13 @@ record**, so that every theorem depending on it is visibly conditional.
   for every oracle (`Computability.OracleEmbedding`).  What is missing is
   the other direction of the comparison: no separation, no relativised
   halting problem, no universal machine, no diagonal argument.
-* **Complexity classes.** `Sigma.Complexity.Resources` proves footprint
-  bounds for the tape representation (`space-bound`) and provides an
-  `Overhead` interface; no class separation, lower bound or overhead
-  theorem is proved.
+* **Complexity classes.** `Sigma.Complexity.Resources` and
+  `Sigma.Complexity.RunSpace` prove footprint bounds for the tape
+  representation — `space-bound` for an abstract sequence, `run-space` for
+  a genuine `run` — and `Resources` provides an `Overhead` interface.  These
+  are *upper* bounds on a syntactic measure (cells explicitly stored), not
+  class separations; no lower bound, overhead theorem or machine-independent
+  measure is proved.
 * **Extraction to an executable.** The verification machine has no GHC, so
   there is no `agda --compile` pipeline.  Evaluation of closed terms goes
   through the type checker (see `tests/run_tests.py`); this is stated in

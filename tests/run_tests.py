@@ -56,6 +56,8 @@ EVALUATIONS = [
      ["nothing"]),
     ("Sigma/Tests/Runnable.agda",
      "USp.space (mkTape (mrk ∷ []) mrk (end ∷ []))", ["3"]),
+    ("Sigma/Examples/RightWalker.agda", "R.run 3 start",
+     ["walk", "bnk ∷ bnk ∷ bnk ∷ []"]),
 ]
 
 

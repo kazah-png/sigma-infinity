@@ -252,3 +252,25 @@ test-space-bound =
     run-ok : U.R.run 4 (U.scan , U.inp 2)
            ≡ just (U.halt , mkTape (replicate 3 mrk) end [])
     run-ok = refl
+
+------------------------------------------------------------------------
+-- 24-26. The bound of `run-space` is attained.
+--
+-- The walker writes a fresh blank and steps right at every step, so the
+-- footprint of the `n`-step prefix is exactly `space start + n`.
+
+import Sigma.Examples.RightWalker as RW
+import Sigma.Complexity.Tightness as RT
+
+test-walker-two
+  : RW.R.run 2 RW.start
+  ≡ just (RW.walk , mkTape (bnk ∷ bnk ∷ []) bnk [])
+test-walker-two = refl
+
+test-walker-space
+  : USp.space (mkTape (replicate 4 bnk) bnk []) ≡ 5
+test-walker-space = refl
+
+test-walker-attains
+  : USp.space (RT.walker-tape 3) ≡ USp.space (mkTape [] bnk []) + 3
+test-walker-attains = RT.bound-attained 3

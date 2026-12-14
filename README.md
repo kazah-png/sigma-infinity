@@ -83,7 +83,8 @@ agda/
     Machines/                Classical.agda
     Semantics/               Core.agda  Deterministic.agda  Simulation.agda
     Verification/            Invariants.agda  Determinism.agda
-    Complexity/              Resources.agda  RunSpace.agda  Time.agda
+    Complexity/              Resources.agda  Time.agda
+                             RunSpace.agda  Tightness.agda
     Examples/                Alphabets.agda  UnaryIncrement.agda
                              Erase.agda  Spinner.agda
     Tests/                   Runnable.agda          -- ground tests (refl)
@@ -140,6 +141,8 @@ docs/                        architecture · mathematical-foundations
 | acceleration preserves halting | `Computability.Accelerating` |
 | one tape move grows the footprint by at most one cell; `space-bound` | `Complexity.Resources` |
 | one machine step grows the footprint by at most one cell (`step-space`), so a real run of `n` steps visits at most `space c + n` cells (`run-space`) | `Complexity.RunSpace` |
+| that bound is **attained**: the right-walking machine fills exactly one fresh cell per step (`walker-space`, `bound-attained`, `run-space-attained`), and at `n = 1` it already needs two cells (`one-step-not-free`) | `Complexity.Tightness`, `Examples.RightWalker` |
+| the right-walking machine never halts (`walker-¬halts`), yet every finite prefix is specified exactly (`walker-run`) | `Examples.RightWalker` |
 | invariants hold along every derivation | `Verification.Invariants` |
 | a reachable halting configuration of the increment machine has the head on the end marker (`inc-halt-focus`) | `Examples.IncInvariant` |
 | simulations compose | `Semantics.Simulation` |
@@ -188,8 +191,8 @@ observation through `_≈ₜ_`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 42 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
-| **Tested** | 31 ground tests (`refl`) + 10 evaluated expressions (harness) |
+| **Type checked** | 44 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
+| **Tested** | 34 ground tests (`refl`) + 11 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |
 | **Planned** | Cantor normal form, ε₀, relative computability, CI execution — `docs/roadmap.md` |

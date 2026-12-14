@@ -8,6 +8,7 @@ the full types.
 | --- | --- |
 | [`Sigma.Complexity.Resources`](../agda/Sigma/Complexity/Resources.agda) | Resource accounting: space used by a tape, and how fast it can grow. |
 | [`Sigma.Complexity.RunSpace`](../agda/Sigma/Complexity/RunSpace.agda) | Space used by an actual run, not by an abstract sequence. |
+| [`Sigma.Complexity.Tightness`](../agda/Sigma/Complexity/Tightness.agda) | The footprint bound of `RunSpace` is *sharp*. |
 | [`Sigma.Complexity.Time`](../agda/Sigma/Complexity/Time.agda) | When exactly does a machine stop? |
 | [`Sigma.Computability.Accelerating`](../agda/Sigma/Computability/Accelerating.agda) | Accelerating ("Zeno") machines. |
 | [`Sigma.Computability.Alphabet`](../agda/Sigma/Computability/Alphabet.agda) | Alphabets. |
@@ -31,6 +32,7 @@ the full types.
 | [`Sigma.Examples.MarkEnds`](../agda/Sigma/Examples/MarkEnds.agda) | A machine with an auxiliary symbol, writing in a cell it is not reading. |
 | [`Sigma.Examples.ParityTest`](../agda/Sigma/Examples/ParityTest.agda) | A decider that keeps a bit in its control state. |
 | [`Sigma.Examples.Rewind`](../agda/Sigma/Examples/Rewind.agda) | The first machine that moves left. |
+| [`Sigma.Examples.RightWalker`](../agda/Sigma/Examples/RightWalker.agda) | A machine that walks right forever, one fresh cell per step. |
 | [`Sigma.Examples.RoundTrip`](../agda/Sigma/Examples/RoundTrip.agda) | The first machine that goes out and comes back. |
 | [`Sigma.Examples.Spinner`](../agda/Sigma/Examples/Spinner.agda) | A non-terminating machine, with a *proof* of non-termination. |
 | [`Sigma.Examples.UnaryAdd`](../agda/Sigma/Examples/UnaryAdd.agda) | A fourth verified machine: unary addition. |
@@ -60,6 +62,12 @@ Top-level declarations: `space`, `space-write`, `space-moveR`, `space-moveL`, `s
 `agda/Sigma/Complexity/RunSpace.agda` -- Space used by an actual run, not by an abstract sequence.
 
 Top-level declarations: `space`, `space-move`, `just-inj`, `nothing-not-just`, `step-space`, `step-arith`, `run-space`, `run-space′`
+
+## `Sigma.Complexity.Tightness`
+
+`agda/Sigma/Complexity/Tightness.agda` -- The footprint bound of `RunSpace` is *sharp*.
+
+Top-level declarations: `walker-tape`, `walker-space`, `reached`, `bound-attained`, `: ∀ (n`, `one-step-not-free`
 
 ## `Sigma.Complexity.Time`
 
@@ -198,6 +206,12 @@ Top-level declarations: `data St`, `qE qO acc rej`, `_≟s_`, `halt-test`, `step
 `agda/Sigma/Examples/Rewind.agda` -- The first machine that moves left.
 
 Top-level declarations: `data St`, `q0 q1 halt`, `_≟s_`, `halt-test`, `step-δ`, `rew`, `rewind-marks`, `copy-spec`
+
+## `Sigma.Examples.RightWalker`
+
+`agda/Sigma/Examples/RightWalker.agda` -- A machine that walks right forever, one fresh cell per step.
+
+Top-level declarations: `data QState`, `walk stop`, `_≟qs_`, `halt-test`, `step-δ`, `walker`, `start`, `tape-step`, `blank-shift`, `walker-run-gen`, `walker-run`, `walker-diverges`, `walker-¬halts`
 
 ## `Sigma.Examples.RoundTrip`
 

@@ -56,6 +56,7 @@ open import Sigma.Examples.MarkEnds
 open import Sigma.Examples.ParityTest
 open import Sigma.Examples.IncInvariant
 open import Sigma.Examples.EmptyTest
+open import Sigma.Examples.RightWalker
 
 -- Verification and complexity
 open import Sigma.Verification.Invariants
@@ -63,3 +64,4 @@ open import Sigma.Verification.Determinism
 open import Sigma.Complexity.Resources
 open import Sigma.Complexity.Time
 open import Sigma.Complexity.RunSpace
+open import Sigma.Complexity.Tightness
