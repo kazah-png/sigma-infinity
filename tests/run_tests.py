@@ -61,6 +61,11 @@ EVALUATIONS = [
     ("Sigma/Ordinals/Multiples.agda", "(0 , 3) *ⁿ 4", ["0 , 12"]),
     ("Sigma/Examples/QueryMachine.agda", "R.run always-yes 2 (ask , input)",
      ["stop", "mrk ∷ mrk ∷ []", "mrk"]),
+    # The data behind the README figures (`scripts/gen-figures.py` reads the
+    # same terms): pin the numbers here so the figures cannot drift either.
+    ("Sigma/Tests/Traces.agda", "walker-spaces", ["1", "2", "3", "4", "5", "6", "7", "8", "9"]),
+    ("Sigma/Tests/Traces.agda", "ordinals", ["1", "0", "1", "1", "2", "0", "1", "0"]),
+    ("Sigma/Tests/Traces.agda", "multiples", ["3", "0", "0", "3", "6", "5", "0", "12"]),
 ]
 
 

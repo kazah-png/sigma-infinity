@@ -9,7 +9,7 @@ computation, ordinal mathematics, computability theory, and abstract machine
 semantics — written in Agda, with no postulates.
 
 ```
-    Agda 2.9.0 · agda-stdlib 2.4.1 · 41 library modules + 1 test module · ~4,500 lines
+    Agda 2.9.0 · agda-stdlib 2.4.1 · 46 library modules + 2 test modules · ~5,400 lines
     everything type checks · no axioms · no unsafe features
 ```
 
@@ -89,8 +89,10 @@ agda/
     Examples/                Alphabets.agda  UnaryIncrement.agda
                              Erase.agda  Spinner.agda
     Tests/                   Runnable.agda          -- ground tests (refl)
+                             Traces.agda            -- figure data
 scripts/                     env.sh  bootstrap.sh  check.sh  test.sh
 tests/                       run_tests.py
+assets/figures/              6 SVG figures generated from Agda runs
 docs/                        architecture · mathematical-foundations
                              computational-models · semantics · limitations
                              roadmap
@@ -153,6 +155,64 @@ docs/                        architecture · mathematical-foundations
 | simulations compose | `Semantics.Simulation` |
 | a machine configuration has at most one terminal successor | `Verification.Determinism` |
 
+## Visual proofs
+
+These figures are **not illustrations**: each cell, each number and each bar
+comes from an Agda evaluation of the executable semantics, normalised
+through the interaction protocol by
+[`scripts/gen-figures.py`](scripts/gen-figures.py) from the closed terms in
+[`agda/Sigma/Tests/Traces.agda`](agda/Sigma/Tests/Traces.agda).
+
+```
+Agda term (Sigma/Tests/Traces.agda)   →  normal form  →  SVG in assets/figures/
+```
+
+`scripts/check.sh` regenerates them and fails if a committed figure differs,
+so a figure cannot drift away from the proof it claims to show.
+
+### A run that halts
+
+<img src="assets/figures/run-increment.svg" alt="Increment machine, steps 0 to 4: the head walks right over the marks and stops on the end marker">
+
+Five snapshots of `R.run` on two marks.  `inc-spec` and `inc-time-exact`
+say this halts in exactly `n + 2` steps for **every** input length, not just
+for the two marks drawn here.
+
+### A run that does not halt, with its space bound attained
+
+<img src="assets/figures/run-walker.svg" alt="Right walker, steps 0 to 6, gaining one blank cell per step">
+
+<img src="assets/figures/space-tight.svg" alt="Bar chart: visited cells after t steps equals 1 + t, coinciding with the proved bound">
+
+The bars are the actual footprint; the dashes are `space c + n` from
+`Complexity.RunSpace`.  They coincide exactly (`Complexity.Tightness`), which
+is why `+ n` cannot be improved to a constant.  This machine never halts
+(`walker-¬halts`) — the picture shows a *finite prefix*, nothing more.
+
+### An oracle consult
+
+<img src="assets/figures/run-query.svg" alt="Query machine with an always-yes and an always-no oracle: only the cell under the head differs">
+
+The same machine under two oracles.  `observable` proves the correspondence
+is exact: same answer at the queried number ⇔ same run.
+
+### A machine that provably makes no progress
+
+<img src="assets/figures/run-spinner.svg" alt="Spinner at steps 0, 1 and 1000: identical configuration">
+
+Three instantiations of `spin-run`, which proves the configuration is fixed
+for **every** `n`; `spin-¬halts` turns that into non-termination.
+
+### Ordinals, drawn
+
+<img src="assets/figures/ordinals.svg" alt="Bars for 1+w, w+1, w+w, 3+w and for finite multiples w*3, 1*3, (2,5)*3, (0,3)*4">
+
+A wide cell is one copy of ω, an orange tick is one successor.  The first
+rows are `+ᵒ` (`1 + ω = ω` but `ω + 1 ≠ ω`); the last rows are `_*ⁿ_`, where
+the finite addends are absorbed and only the final one survives — and where
+`ω · ω` would need a row with infinitely many wide cells, which is exactly
+what `no-ω·ω` proves has no representative below ω².
+
 ## Running the examples
 
 `scripts/test.sh` type checks everything and then normalises closed terms
@@ -196,8 +256,8 @@ observation through `_≈ₜ_`.
 | Status | Applies to |
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
-| **Type checked** | 46 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` |
-| **Tested** | 41 ground tests (`refl`) + 13 evaluated expressions (harness) |
+| **Type checked** | 46 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` and `Sigma/Tests/Traces.agda` |
+| **Tested** | 41 ground tests (`refl`) + 16 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |
 | **Planned** | Cantor normal form, ε₀, relative computability, Windows CI — `docs/roadmap.md` |

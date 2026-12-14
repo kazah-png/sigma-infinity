@@ -98,6 +98,29 @@ project adheres to semantic versioning.
   the cell the machine writes *is* the oracle bit.  With `query-matters`
   and `locality-run` this gives "same answer ⇔ same run".
 
+- **Figures generated from Agda runs** (`assets/figures/`, six SVGs).  The new
+  test-side module `Sigma.Tests.Traces` exposes machine runs as plain natural
+  numbers (a tape is `lenL, codesL…, focus, lenR, codesR…`), and
+  `scripts/gen-figures.py` normalises those closed terms through the
+  interaction protocol and draws them.  Nothing is hand-drawn and nothing is
+  re-implemented in Python: the cells come from `R.run`.
+
+  The six figures show: the increment machine halting in four steps; the
+  right walker gaining one cell per step; the walker's footprint against the
+  bound of `Complexity.RunSpace` (they coincide — tightness); the query
+  machine under an always-yes and an always-no oracle; the spinner unchanged
+  at steps 0, 1 and 1000; and ordinals drawn as `ω` blocks plus successors
+  (`1 + ω = ω`, `ω + 1 ≠ ω`, `ω · 3`, the absorption `(2,5) · 3 = (6,5)`).
+
+- `scripts/gen-figures.py --check`, wired into `scripts/check.sh`, fails when
+  a committed figure differs from a fresh rendering, so a figure cannot drift
+  from the proof it illustrates.  `scripts/check.sh` also type checks
+  `Sigma.Tests.Traces`, whose `selfcheck-window`/`selfcheck-codes` pin the
+  encoding with `refl`.
+
+- Three new harness evaluations (16 total) pin the numbers read by the
+  generator (`walker-spaces`, `ordinals`, `multiples`).
+
 ## [0.4.0] — 2026-12-11
 
 ### Added

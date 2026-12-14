@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="360" viewBox="0 0 756 360" role="img"><style>
+  .bg{fill:#ffffff}
+  .cell{fill:#f6f7fb;stroke:#c9cede;stroke-width:1}
+  .left{fill:#eef1f9}
+  .head{fill:#ffe9a8;stroke:#c79a12;stroke-width:2}
+  .grid{stroke:#e6e9f2;stroke-width:1}
+  .lbl{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#2b2f3a}
+  .sm{font:11px ui-sans-serif,system-ui,sans-serif;fill:#5b6270}
+  .ttl{font:600 14px ui-sans-serif,system-ui,sans-serif;fill:#1f2430}
+  .num{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#3b4150}
+  .bar{fill:#8ab4f8;stroke:#5b8def;stroke-width:1}
+  .bar2{fill:#f6b26b;stroke:#d98b2b;stroke-width:1}
+  .dash{stroke:#d0483b;stroke-width:2;stroke-dasharray:6 5;fill:none}
+  .om{fill:#c7d7f5;stroke:#7f9ed4;stroke-width:1}
+  .fin{fill:#f6b26b;stroke:#d98b2b;stroke-width:1}
+</style><rect class="bg" width="756" height="360"/><text class="ttl" x="24" y="30">Footprint of the right walker vs. the proved bound</text><text class="sm" x="24" y="48">bars: visited cells after t steps (Agda evaluation); red dashes: space c + t from Complexity.RunSpace</text><rect class="bar" x="78" y="263" width="48" height="21" rx="3"/><text class="num" x="102" y="257" text-anchor="middle">1</text><text class="sm" x="102" y="302" text-anchor="middle">0</text><rect class="bar" x="152" y="242" width="48" height="42" rx="3"/><text class="num" x="176" y="236" text-anchor="middle">2</text><text class="sm" x="176" y="302" text-anchor="middle">1</text><rect class="bar" x="226" y="221" width="48" height="63" rx="3"/><text class="num" x="250" y="215" text-anchor="middle">3</text><text class="sm" x="250" y="302" text-anchor="middle">2</text><rect class="bar" x="300" y="200" width="48" height="84" rx="3"/><text class="num" x="324" y="194" text-anchor="middle">4</text><text class="sm" x="324" y="302" text-anchor="middle">3</text><rect class="bar" x="374" y="179" width="48" height="105" rx="3"/><text class="num" x="398" y="173" text-anchor="middle">5</text><text class="sm" x="398" y="302" text-anchor="middle">4</text><rect class="bar" x="448" y="158" width="48" height="126" rx="3"/><text class="num" x="472" y="152" text-anchor="middle">6</text><text class="sm" x="472" y="302" text-anchor="middle">5</text><rect class="bar" x="522" y="137" width="48" height="147" rx="3"/><text class="num" x="546" y="131" text-anchor="middle">7</text><text class="sm" x="546" y="302" text-anchor="middle">6</text><rect class="bar" x="596" y="116" width="48" height="168" rx="3"/><text class="num" x="620" y="110" text-anchor="middle">8</text><text class="sm" x="620" y="302" text-anchor="middle">7</text><rect class="bar" x="670" y="95" width="48" height="189" rx="3"/><text class="num" x="694" y="89" text-anchor="middle">9</text><text class="sm" x="694" y="302" text-anchor="middle">8</text><polyline class="dash" points="102,263 176,242 250,221 324,200 398,179 472,158 546,137 620,116 694,95"/><text class="sm" x="70" y="324">steps t</text><text class="sm" x="24" y="346">bars and dashes coincide exactly: the bound is tight (Complexity.Tightness)</text></svg>
