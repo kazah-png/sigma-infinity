@@ -168,9 +168,15 @@ instant within a fuel.
 *Delivered:* pinned toolchain bootstrap, `scripts/check.sh`,
 `scripts/test.sh`, evaluation harness, CI workflow file, documentation.
 *Delivered:* the CI workflow has been executed on GitHub's Linux runner
-(run 48226455661, green: install → type check → tests).
+(run 48226455661, green: install → type check → tests) and now runs as a
+**matrix** on Linux *and* Windows (run 49191268091: both jobs green, 1 m
+16 s).  The Windows job was proved separately first (manual run 49190910794)
+and only then promoted; it also forced a real fix in `scripts/bootstrap.sh`,
+which assumed `unzip`.  CI installs the toolchain with the same
+`scripts/bootstrap.sh` a contributor runs, so the two cannot drift.
 *Obligations:* (i) publish a tagged release, (ii) add a Nix or Docker pin
-for the toolchain, (iii) a Windows CI job (the development platform).
+for the toolchain, (iii) a Windows CI job — **done**.
+*Remaining for M12:* (i) and (ii).
 
 ## Open research questions
 

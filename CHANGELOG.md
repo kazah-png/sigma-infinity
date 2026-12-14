@@ -60,6 +60,14 @@ project adheres to semantic versioning.
   `docs/roadmap.md` (M4) and the `OmegaSquared` header updated to say
   exactly which multiplication exists.
 
+- **CI on Windows.** The development platform is Windows but only Linux was
+  checked.  A Windows job was first run manually (49190910794, green) and
+  then folded into `ci.yml` as a matrix with Linux (key run 49191268091:
+  both jobs green).  It surfaced a real bug: `scripts/bootstrap.sh` assumed
+  `unzip`, which the runner's Git Bash lacks; it now falls back to Python's
+  `zipfile` and then PowerShell's `Expand-Archive`.  CI installs the
+  toolchain with the same script contributors use.
+
 ## [0.4.0] — 2026-12-11
 
 ### Added

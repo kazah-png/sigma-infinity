@@ -55,7 +55,7 @@ record**, so that every theorem depending on it is visibly conditional.
   through the type checker (see `tests/run_tests.py`); this is stated in
   the README and is not presented as a compiled binary.
 * **CI execution.** `.github/workflows/ci.yml` mirrors `scripts/check.sh`
-  and `scripts/test.sh` on a clean Linux runner.  It has been executed
+  and `scripts/test.sh` on clean Linux **and** Windows runners.  It has been executed
   (run 48226455661 on `main`: install, type check, tests — all green,
   51 s).  The local verification on Windows was done with the same
   script, not with GitHub's runner.

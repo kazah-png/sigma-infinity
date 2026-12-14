@@ -211,7 +211,10 @@ The short version:
 * acceleration, as formalised, provably adds no computational power;
 * no relative-power result, no halting problem, no complexity classes;
 * no compiled executable (no GHC backend); evaluation is by the type checker;
-* the CI workflow runs `scripts/check.sh` + `scripts/test.sh` on Linux and is green (see the badge).
+* the CI workflow runs `scripts/check.sh` + `scripts/test.sh` on Linux and
+  Windows and is green on both (runs 48226455661 and 49191268091, see the
+  badge); it installs the toolchain with the same `scripts/bootstrap.sh`
+  that contributors run.
 
 ## Documentation
 
