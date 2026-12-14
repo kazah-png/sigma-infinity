@@ -123,6 +123,7 @@ docs/                        architecture · mathematical-foundations
 | the increment machine halts after exactly `n + 2` steps (`inc-time-exact`) | `Examples.UnaryIncrement` |
 | bounded search is sound, minimal and complete (`search-sound`, `search-minimal`, `search-complete`) | `Computability.Search` |
 | the first stopping instant within a fuel is computed exactly (`firstHalt-*`) | `Computability.Search` |
+| and it is the instant recorded by `HaltsAt` (`firstHalt-haltsAt`) | `Computability.Search` |
 | the erasing machine is correct for **all** input lengths and halts | `Examples.Erase` |
 | unary addition rewrites any mark/blank word in `length ws + 2` steps (`sum-from`) | `Examples.UnaryAdd` |
 | a **left-moving** machine marks, rewinds over `n` marks and marks again in `n + 2` steps (`copy-spec`) | `Examples.Rewind` |

@@ -130,7 +130,7 @@ Top-level declarations: `Partial`, `_∘?_`, `Defined`, `total-on`, `∘?-assoc`
 
 `agda/Sigma/Computability/Search.agda` -- Verified bounded search for the first index at which a Boolean test
 
-Top-level declarations: `searchFrom`, `nothing≢just`, `just-inj`, `search-sound`, `search-true`, `≤-<-absurd`, `suc≤-from`, `search-minimal`, `false≢true`, `search-complete`, `l≤i`, `i≢l`, `is-nothing`, `is-nothing-true`, `firstHalt`, `firstHalt-halts`, `firstHalt-bound`, `firstHalt-first`
+Top-level declarations: `searchFrom`, `nothing≢just`, `just-inj`, `search-sound`, `search-true`, `≤-<-absurd`, `suc≤-from`, `search-minimal`, `false≢true`, `search-complete`, `l≤i`, `i≢l`, `is-nothing`, `is-nothing-true`, `firstHalt`, `firstHalt-halts`, `firstHalt-bound`, `firstHalt-first`, `just-not-nothing`, `last-step`, `firstHalt-haltsAt`
 
 ## `Sigma.Computability.Tape`
 

@@ -12,13 +12,16 @@
 --   * exists whenever some index in range works  (`search-complete`).
 --
 -- Nothing here decides halting in general: the fuel is explicit, and the
--- theorems are about that finite window.
+-- theorems are about that finite window.  The last result,
+-- `firstHalt-haltsAt`, identifies the answer with the stopping instant of
+-- `Sigma.Complexity.Time`: the search and the time module agree.
 ------------------------------------------------------------------------
 module Sigma.Computability.Search where
 
 open import Sigma.Prelude
 open import Sigma.Semantics.Core
 open import Sigma.Semantics.Deterministic
+open import Sigma.Complexity.Time
 open import Data.Nat.Properties as Nat
 open import Data.Nat using (_≟_)
 open import Relation.Binary using (Tri; tri<; tri≈; tri>)
@@ -135,6 +138,8 @@ module ForMachine (M : DeterministicSystem) where
   open DeterministicSystem M
   open DS M
 
+  module T = Time M
+
   -- The first bound at which the run has stopped, within `k` steps.
   firstHalt : ℕ → State → Maybe ℕ
   firstHalt k c = searchFrom (λ j → is-nothing (run j c)) 0 k
@@ -155,3 +160,31 @@ module ForMachine (M : DeterministicSystem) where
   firstHalt-first {k} {c} {j} eq l l<j h =
     false≢true (trans (sym (search-minimal (λ i → is-nothing (run i c)) 0 k eq l z≤n l<j))
                       (cong is-nothing h))
+
+  --------------------------------------------------------------------
+  -- The search answers exactly the stopping instant
+  --
+  -- `firstHalt` returns the first bound at which `run` is `nothing`.  The
+  -- step before it is therefore the step that halts, so it is also the
+  -- instant recorded by `Time.HaltsAt`.
+
+  just-not-nothing : ∀ {a : State} → just a ≡ nothing → ⊥
+  just-not-nothing ()
+
+  last-step : ∀ (n : ℕ) {c : State} → run (suc n) c ≡ nothing
+            → (run n c ≡ nothing)
+            ⊎ (∃ λ d → (run n c ≡ just d) × (step d ≡ nothing))
+  last-step zero {c} h with step c in eqs
+  ... | nothing = inj₂ (c , refl , eqs)
+  ... | just c' = ⊥-elim (just-not-nothing h)
+  last-step (suc n) {c} h with step c
+  ... | nothing = inj₁ refl
+  ... | just c' = last-step n h
+
+  firstHalt-haltsAt : ∀ {k j : ℕ} {c : State}
+                    → firstHalt k c ≡ just (suc j)
+                    → T.HaltsAt j c
+  firstHalt-haltsAt {k} {j} {c} eq
+    with last-step j (firstHalt-halts {k = k} {c = c} {j = suc j} eq)
+  ... | inj₁ h = ⊥-elim (firstHalt-first {k = k} {c = c} eq j (Nat.n<1+n j) h)
+  ... | inj₂ (d , r , s) = d , r , s
