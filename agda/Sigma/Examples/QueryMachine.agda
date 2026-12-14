@@ -169,3 +169,39 @@ locality-run O O' eq =
 -- The question really is "is 2 in the set?".
 question-is-two : marks input ≡ 2
 question-is-two = refl
+
+------------------------------------------------------------------------
+-- The converse direction: the tape reveals the answer
+--
+-- `query-matters` says different answers give different runs.  Here the
+-- other direction: two oracles that produce the *same* run must have
+-- agreed at the queried number.  Together they say the written cell is
+-- exactly the oracle's answer, so the machine observes the oracle bit.
+
+-- The written symbol determines the answer it came from.
+verdict-inj : ∀ (O O' : Oracle) → verdict O ≡ verdict O' → answer O 2 ≡ answer O' 2
+verdict-inj O O' eq with answer O 2 | answer O' 2
+... | true  | true  = refl
+... | true  | false = ⊥-elim (mrk≢bnk eq)
+... | false | true  = ⊥-elim (mrk≢bnk (sym eq))
+... | false | false = refl
+
+-- Equal runs imply equal answers at the queried number.
+run-determines-answer
+  : ∀ (O O' : Oracle) → R.run O 2 (ask , input) ≡ R.run O' 2 (ask , input)
+  → answer O 2 ≡ answer O' 2
+run-determines-answer O O' h =
+  verdict-inj O O'
+    (cong (λ c → focus (proj₂ c))
+          (just-inj (trans (trans (sym (query-verdict O)) h)
+                           (query-verdict O'))))
+
+-- The exact correspondence between the oracle and what the machine
+-- shows: agreement at the queried number, in both directions.
+observable
+  : ∀ (O O' : Oracle)
+  → ((answer O 2 ≡ answer O' 2)
+      → R.run O 2 (ask , input) ≡ R.run O' 2 (ask , input))
+  × ((R.run O 2 (ask , input) ≡ R.run O' 2 (ask , input))
+      → answer O 2 ≡ answer O' 2)
+observable O O' = locality-run O O' , run-determines-answer O O'

@@ -147,7 +147,7 @@ docs/                        architecture · mathematical-foundations
 | the footprint of a halting computation is at most its initial footprint plus its **halting time** (`haltsAt-space`, `space-≤-time`), with the instant supplied by `Complexity.Time` | `Complexity.RunSpace` |
 | that bound is **attained**: the right-walking machine fills exactly one fresh cell per step (`walker-space`, `bound-attained`, `run-space-attained`), and at `n = 1` it already needs two cells (`one-step-not-free`) | `Complexity.Tightness`, `Examples.RightWalker` |
 | the right-walking machine never halts (`walker-¬halts`), yet every finite prefix is specified exactly (`walker-run`) | `Examples.RightWalker` |
-| the first machine that really **queries** an oracle: the answer is written to the tape (`query-verdict`), it halts in three steps (`query-halts`), disagreeing oracles give different runs (`query-matters`), agreeing ones give the same run (`locality-run`) | `Examples.QueryMachine` |
+| the first machine that really **queries** an oracle: the answer is written to the tape (`query-verdict`), it halts in three steps (`query-halts`), disagreeing oracles give different runs (`query-matters`), agreeing ones give the same run (`locality-run`), and the two directions match exactly (`observable`, `run-determines-answer`) | `Examples.QueryMachine` |
 | invariants hold along every derivation | `Verification.Invariants` |
 | a reachable halting configuration of the increment machine has the head on the end marker (`inc-halt-focus`) | `Examples.IncInvariant` |
 | simulations compose | `Semantics.Simulation` |

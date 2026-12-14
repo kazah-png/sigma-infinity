@@ -92,6 +92,12 @@ project adheres to semantic versioning.
   `space ≤ time + initial footprint`, with the halting time supplied as a
   witness instead of assumed.  One ground test (41 total).
 
+- `Examples.QueryMachine.observable`: the correspondence is exact in both
+  directions.  `run-determines-answer` (with `verdict-inj`) shows that two
+  oracles producing the same run must have agreed at the queried number, so
+  the cell the machine writes *is* the oracle bit.  With `query-matters`
+  and `locality-run` this gives "same answer ⇔ same run".
+
 ## [0.4.0] — 2026-12-11
 
 ### Added

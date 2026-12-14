@@ -207,7 +207,7 @@ Top-level declarations: `data St`, `qE qO acc rej`, `_≟s_`, `halt-test`, `step
 
 `agda/Sigma/Examples/QueryMachine.agda` -- The first example that actually *consults* an oracle.
 
-Top-level declarations: `data QState`, `ask yesQ noQ stop`, `_≟qs_`, `halt-test`, `marks`, `step-δ`, `querier`, `input`, `verdict`, `verdict-tape`, `always-yes always-no`, `query-step`, `query-verdict`, `query-halts`, `mrk≢bnk`, `just-inj`, `verdict-eq`, `locality-run`, `question-is-two`
+Top-level declarations: `data QState`, `ask yesQ noQ stop`, `_≟qs_`, `halt-test`, `marks`, `step-δ`, `querier`, `input`, `verdict`, `verdict-tape`, `always-yes always-no`, `query-step`, `query-verdict`, `query-halts`, `mrk≢bnk`, `just-inj`, `verdict-eq`, `locality-run`, `question-is-two`, `verdict-inj`, `: ∀ (O O'`, `: ∀ (O O'`
 
 ## `Sigma.Examples.Rewind`
 
