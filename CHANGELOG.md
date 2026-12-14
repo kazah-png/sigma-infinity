@@ -4,6 +4,68 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project adheres to semantic versioning.
 
+## [0.6.0] — 2026-12-14
+
+### Added
+
+- `Sigma.Examples.QueryMachine`: the first example whose **query state is
+  reachable**.  `Computability.OracleEmbedding` proved that its embedding
+  never asks, so until now the oracle branch of `Oracle.step` was dead code
+  in every example.  Here the machine starts in the query state, reads the
+  mark count as its question, and writes the answer:
+
+  * `query-step` (one step, tape untouched), `query-verdict` (two steps, the
+    answer is on the tape, for *every* oracle), `query-halts` (three steps);
+  * `query-matters` — oracles disagreeing at the queried number give
+    different runs, so the answer is not decorative;
+  * `locality-run` — oracles agreeing at the queried number give the same
+    run, lifting `Oracle.step-locality` from steps to runs;
+  * `question-is-two` — the question really is "is 2 in the set?".
+
+- Three ground tests (40 total) and a thirteenth harness evaluation for the
+  query machine.
+
+- `Complexity.RunSpace.ForRun`: the two resource measures meet.
+  `haltsAt-space` and `space-≤-time` combine `Complexity.Time.HaltsAt` (the
+  unique instant at which a machine stops) with `run-space`, giving
+  `space d ≤ space c + n` for a run *known to halt* at `n` — the familiar
+  `space ≤ time + initial footprint`, with the halting time supplied as a
+  witness instead of assumed.  One ground test (41 total).
+
+- `Examples.QueryMachine.observable`: the correspondence is exact in both
+  directions.  `run-determines-answer` (with `verdict-inj`) shows that two
+  oracles producing the same run must have agreed at the queried number, so
+  the cell the machine writes *is* the oracle bit.  With `query-matters`
+  and `locality-run` this gives "same answer ⇔ same run".
+
+- **Figures generated from Agda runs** (`assets/figures/`, six SVGs).  The new
+  test-side module `Sigma.Tests.Traces` exposes machine runs as plain natural
+  numbers (a tape is `lenL, codesL…, focus, lenR, codesR…`), and
+  `scripts/gen-figures.py` normalises those closed terms through the
+  interaction protocol and draws them.  Nothing is hand-drawn and nothing is
+  re-implemented in Python: the cells come from `R.run`.
+
+  The six figures show: the increment machine halting in four steps; the
+  right walker gaining one cell per step; the walker's footprint against the
+  bound of `Complexity.RunSpace` (they coincide — tightness); the query
+  machine under an always-yes and an always-no oracle; the spinner unchanged
+  at steps 0, 1 and 1000; and ordinals drawn as `ω` blocks plus successors
+  (`1 + ω = ω`, `ω + 1 ≠ ω`, `ω · 3`, the absorption `(2,5) · 3 = (6,5)`).
+
+- `scripts/gen-figures.py --check`, wired into `scripts/check.sh`, fails when
+  a committed figure differs from a fresh rendering, so a figure cannot drift
+  from the proof it illustrates.  `scripts/check.sh` also type checks
+  `Sigma.Tests.Traces`, whose `selfcheck-window`/`selfcheck-codes` pin the
+  encoding with `refl`.
+
+- Three new harness evaluations (16 total) pin the numbers read by the
+  generator (`walker-spaces`, `ordinals`, `multiples`).
+
+### Changed
+
+- CI and docs now also verify the figures (see above); README
+  reorganised with a *Visual proofs* section.
+
 ## [0.5.0] — 2026-12-14
 
 ### Added
@@ -67,59 +129,6 @@ project adheres to semantic versioning.
   `unzip`, which the runner's Git Bash lacks; it now falls back to Python's
   `zipfile` and then PowerShell's `Expand-Archive`.  CI installs the
   toolchain with the same script contributors use.
-
-- `Sigma.Examples.QueryMachine`: the first example whose **query state is
-  reachable**.  `Computability.OracleEmbedding` proved that its embedding
-  never asks, so until now the oracle branch of `Oracle.step` was dead code
-  in every example.  Here the machine starts in the query state, reads the
-  mark count as its question, and writes the answer:
-
-  * `query-step` (one step, tape untouched), `query-verdict` (two steps, the
-    answer is on the tape, for *every* oracle), `query-halts` (three steps);
-  * `query-matters` — oracles disagreeing at the queried number give
-    different runs, so the answer is not decorative;
-  * `locality-run` — oracles agreeing at the queried number give the same
-    run, lifting `Oracle.step-locality` from steps to runs;
-  * `question-is-two` — the question really is "is 2 in the set?".
-
-- Three ground tests (40 total) and a thirteenth harness evaluation for the
-  query machine.
-
-- `Complexity.RunSpace.ForRun`: the two resource measures meet.
-  `haltsAt-space` and `space-≤-time` combine `Complexity.Time.HaltsAt` (the
-  unique instant at which a machine stops) with `run-space`, giving
-  `space d ≤ space c + n` for a run *known to halt* at `n` — the familiar
-  `space ≤ time + initial footprint`, with the halting time supplied as a
-  witness instead of assumed.  One ground test (41 total).
-
-- `Examples.QueryMachine.observable`: the correspondence is exact in both
-  directions.  `run-determines-answer` (with `verdict-inj`) shows that two
-  oracles producing the same run must have agreed at the queried number, so
-  the cell the machine writes *is* the oracle bit.  With `query-matters`
-  and `locality-run` this gives "same answer ⇔ same run".
-
-- **Figures generated from Agda runs** (`assets/figures/`, six SVGs).  The new
-  test-side module `Sigma.Tests.Traces` exposes machine runs as plain natural
-  numbers (a tape is `lenL, codesL…, focus, lenR, codesR…`), and
-  `scripts/gen-figures.py` normalises those closed terms through the
-  interaction protocol and draws them.  Nothing is hand-drawn and nothing is
-  re-implemented in Python: the cells come from `R.run`.
-
-  The six figures show: the increment machine halting in four steps; the
-  right walker gaining one cell per step; the walker's footprint against the
-  bound of `Complexity.RunSpace` (they coincide — tightness); the query
-  machine under an always-yes and an always-no oracle; the spinner unchanged
-  at steps 0, 1 and 1000; and ordinals drawn as `ω` blocks plus successors
-  (`1 + ω = ω`, `ω + 1 ≠ ω`, `ω · 3`, the absorption `(2,5) · 3 = (6,5)`).
-
-- `scripts/gen-figures.py --check`, wired into `scripts/check.sh`, fails when
-  a committed figure differs from a fresh rendering, so a figure cannot drift
-  from the proof it illustrates.  `scripts/check.sh` also type checks
-  `Sigma.Tests.Traces`, whose `selfcheck-window`/`selfcheck-codes` pin the
-  encoding with `refl`.
-
-- Three new harness evaluations (16 total) pin the numbers read by the
-  generator (`walker-spaces`, `ordinals`, `multiples`).
 
 ## [0.4.0] — 2026-12-11
 
