@@ -68,6 +68,23 @@ project adheres to semantic versioning.
   `zipfile` and then PowerShell's `Expand-Archive`.  CI installs the
   toolchain with the same script contributors use.
 
+- `Sigma.Examples.QueryMachine`: the first example whose **query state is
+  reachable**.  `Computability.OracleEmbedding` proved that its embedding
+  never asks, so until now the oracle branch of `Oracle.step` was dead code
+  in every example.  Here the machine starts in the query state, reads the
+  mark count as its question, and writes the answer:
+
+  * `query-step` (one step, tape untouched), `query-verdict` (two steps, the
+    answer is on the tape, for *every* oracle), `query-halts` (three steps);
+  * `query-matters` — oracles disagreeing at the queried number give
+    different runs, so the answer is not decorative;
+  * `locality-run` — oracles agreeing at the queried number give the same
+    run, lifting `Oracle.step-locality` from steps to runs;
+  * `question-is-two` — the question really is "is 2 in the set?".
+
+- Three ground tests (40 total) and a thirteenth harness evaluation for the
+  query machine.
+
 ## [0.4.0] — 2026-12-11
 
 ### Added

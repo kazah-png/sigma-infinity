@@ -59,6 +59,8 @@ EVALUATIONS = [
     ("Sigma/Examples/RightWalker.agda", "R.run 3 start",
      ["walk", "bnk ∷ bnk ∷ bnk ∷ []"]),
     ("Sigma/Ordinals/Multiples.agda", "(0 , 3) *ⁿ 4", ["0 , 12"]),
+    ("Sigma/Examples/QueryMachine.agda", "R.run always-yes 2 (ask , input)",
+     ["stop", "mrk ∷ mrk ∷ []", "mrk"]),
 ]
 
 

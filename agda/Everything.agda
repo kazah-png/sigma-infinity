@@ -58,6 +58,7 @@ open import Sigma.Examples.ParityTest
 open import Sigma.Examples.IncInvariant
 open import Sigma.Examples.EmptyTest
 open import Sigma.Examples.RightWalker
+open import Sigma.Examples.QueryMachine
 
 -- Verification and complexity
 open import Sigma.Verification.Invariants

@@ -295,3 +295,25 @@ test-mult-absorb = Mul.*ⁿ-lead 1 5 2
 test-mult-omega
   : ωᵒ Mul.*ⁿ 4 ≡ (4 , 0)
 test-mult-omega = Mul.ωᵒ-*ⁿ 4
+
+------------------------------------------------------------------------
+-- 30-32. The query machine: the oracle answer reaches the tape.
+--
+-- `always-yes` writes a mark in the cell under the head, `always-no` writes
+-- a blank, and after a third step the machine has halted.
+
+import Sigma.Examples.QueryMachine as Qy
+
+test-query-yes
+  : Qy.R.run Qy.always-yes 2 (Qy.ask , Qy.input)
+  ≡ just (Qy.stop , mkTape (mrk ∷ mrk ∷ []) mrk [])
+test-query-yes = refl
+
+test-query-no
+  : Qy.R.run Qy.always-no 2 (Qy.ask , Qy.input)
+  ≡ just (Qy.stop , mkTape (mrk ∷ mrk ∷ []) bnk [])
+test-query-no = refl
+
+test-query-halt
+  : Qy.R.run Qy.always-yes 3 (Qy.ask , Qy.input) ≡ nothing
+test-query-halt = refl

@@ -69,6 +69,13 @@ unreachable (`never-queries`), and a machine that never asks gets the same
 answer from any oracle (`oracle-independence`).  This is a *simulation*
 result: it shows the embedding is faithful, not that oracles are weak.
 
+The query branch is exercised for real in `Sigma.Examples.QueryMachine`,
+which starts *in* the query state, asks whether the number of marks on its
+left is in the set, and writes the answer into the cell under the head:
+`query-verdict` (two steps), `query-halts` (three), `query-matters`
+(disagreeing oracles give different runs) and `locality-run` (agreeing
+oracles give the same run).  One query, not a relative-power result.
+
 ## Accelerating machines
 
 A `Schedule` assigns to each finite step an instant in a linearly ordered

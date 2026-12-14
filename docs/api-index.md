@@ -31,6 +31,7 @@ the full types.
 | [`Sigma.Examples.IncInvariant`](../agda/Sigma/Examples/IncInvariant.agda) | A safety property of the increment machine, proved with the generic |
 | [`Sigma.Examples.MarkEnds`](../agda/Sigma/Examples/MarkEnds.agda) | A machine with an auxiliary symbol, writing in a cell it is not reading. |
 | [`Sigma.Examples.ParityTest`](../agda/Sigma/Examples/ParityTest.agda) | A decider that keeps a bit in its control state. |
+| [`Sigma.Examples.QueryMachine`](../agda/Sigma/Examples/QueryMachine.agda) | The first example that actually *consults* an oracle. |
 | [`Sigma.Examples.Rewind`](../agda/Sigma/Examples/Rewind.agda) | The first machine that moves left. |
 | [`Sigma.Examples.RightWalker`](../agda/Sigma/Examples/RightWalker.agda) | A machine that walks right forever, one fresh cell per step. |
 | [`Sigma.Examples.RoundTrip`](../agda/Sigma/Examples/RoundTrip.agda) | The first machine that goes out and comes back. |
@@ -201,6 +202,12 @@ Top-level declarations: `data MarkSym`, `blank mark dot endMark`, `_≟m_`, `Mar
 `agda/Sigma/Examples/ParityTest.agda` -- A decider that keeps a bit in its control state.
 
 Top-level declarations: `data St`, `qE qO acc rej`, `_≟s_`, `halt-test`, `step-δ`, `parity`, `other`, `turn`, `verdict`, `shift-eq`, `parity-verdict`, `other-invol`, `turn-step`, `turn-even`, `turn-odd`, `decider`, `false≢true`, `inp`, `clean`, `accepts-even`, `rejects-odd`, `no-both`
+
+## `Sigma.Examples.QueryMachine`
+
+`agda/Sigma/Examples/QueryMachine.agda` -- The first example that actually *consults* an oracle.
+
+Top-level declarations: `data QState`, `ask yesQ noQ stop`, `_≟qs_`, `halt-test`, `marks`, `step-δ`, `querier`, `input`, `verdict`, `verdict-tape`, `always-yes always-no`, `query-step`, `query-verdict`, `query-halts`, `mrk≢bnk`, `just-inj`, `verdict-eq`, `locality-run`, `question-is-two`
 
 ## `Sigma.Examples.Rewind`
 
