@@ -69,6 +69,23 @@ p *ⁿ suc n = (p *ⁿ n) +ᵒ p
                       (trans (+ᵒ-assoc (p *ⁿ m) (p *ⁿ n) p)
                              (cong ((p *ⁿ m) +ᵒ_) (sym (*ⁿ-suc p n))))))
 
+-- Nesting two finite right multipliers is the same as multiplying the
+-- two indices in ℕ.  The law does not require the base ordinal to be finite.
+*ⁿ-assoc : ∀ (p : Ord<ω²) (m n : ℕ)
+        → (p *ⁿ m) *ⁿ n ≡ p *ⁿ (m * n)
+*ⁿ-assoc p m zero = cong (p *ⁿ_) (sym (Nat.*-zeroʳ m))
+*ⁿ-assoc p m (suc n) =
+  trans (cong (_+ᵒ (p *ⁿ m)) (*ⁿ-assoc p m n))
+        (trans (sym (*ⁿ-add p (m * n) m))
+               (cong (p *ⁿ_) (trans (Nat.+-comm (m * n) m)
+                                    (sym (Nat.*-suc m n)))))
+
+-- Do not read *ⁿ-add as distributivity over the ordinal being multiplied:
+-- (ω + 1) * 2 = ω * 2 + 1, but ω * 2 + (1 * 2) = ω * 2 + 2.
+*ⁿ-¬distribʳ : ¬ (((ωᵒ +ᵒ 1ᵒ) *ⁿ 2)
+                 ≡ (ωᵒ *ⁿ 2) +ᵒ (1ᵒ *ⁿ 2))
+*ⁿ-¬distribʳ ()
+
 ------------------------------------------------------------------------
 -- Closed forms
 

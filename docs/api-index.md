@@ -287,7 +287,7 @@ Top-level declarations: `≮0`, `NatOrd`, `FiniteOrdinal`, `finite-wf`, `finite-
 
 `agda/Sigma/Ordinals/Multiples.agda` -- Right multiplication by a *finite* ordinal, below omega^2.
 
-Top-level declarations: `0ᵒ`, `_*ⁿ_`, `*ⁿ-zero`, `*ⁿ-one`, `*ⁿ-suc`, `*ⁿ-add`, `*ⁿ-fin`, `*ⁿ-lead`, `ωᵒ-*ⁿ`, `1ᵒ-*ⁿ`, `AboveAll`, `AboveAll p = ∀ (n`, `no-ω·ω`
+Top-level declarations: `0ᵒ`, `_*ⁿ_`, `*ⁿ-zero`, `*ⁿ-one`, `*ⁿ-suc`, `*ⁿ-add`, `*ⁿ-assoc`, `*ⁿ-¬distribʳ`, `*ⁿ-fin`, `*ⁿ-lead`, `ωᵒ-*ⁿ`, `1ᵒ-*ⁿ`, `AboveAll`, `AboveAll p = ∀ (n`, `no-ω·ω`
 
 ## `Sigma.Ordinals.OmegaSquared`
 

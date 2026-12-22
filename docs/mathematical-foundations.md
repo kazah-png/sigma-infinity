@@ -107,7 +107,11 @@ different ordinals and the proof of difference goes through `proj₂`.
   ordinal (`Sigma.Ordinals.Multiples`, `_*ⁿ_`), which stays inside the
   fragment: `(0 , b) *ⁿ n = (0 , b * n)` for finite ordinals, and
   `(a+1 , b) *ⁿ (n+1) = (a+1 * (n+1) , b)` because the finite addends are
-  absorbed.  `no-ω·ω` proves the fragment cannot be extended this way:
+  absorbed.  `*ⁿ-assoc` proves that successive finite right factors
+  compose: `(p *ⁿ m) *ⁿ n = p *ⁿ (m * n)`.  This does not imply
+  distribution over the ordinal base: `*ⁿ-¬distribʳ` witnesses the
+  failure at `(ω + 1) *ⁿ 2` (finite tail 1 rather than 2).
+  `no-ω·ω` proves the fragment cannot be extended this way:
   no element of it lies above every `(n , 0)`, so `ω · ω` has no
   representative below ω².
 * No general suprema: only the one cofinality result above.

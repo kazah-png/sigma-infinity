@@ -67,7 +67,7 @@ as a `StrictTotalOrder`; stage syntax.
 *Prerequisites for completion:* a quotient-free representation of finitely
 supported functions (for the CNF exponent measure).
 *Delivered since:* multiplication by a **finite** ordinal
-(`Sigma.Ordinals.Multiples`: `_*ⁿ_`, `*ⁿ-add`, `*ⁿ-fin`, `*ⁿ-lead`,
+(`Sigma.Ordinals.Multiples`: `_*ⁿ_`, `*ⁿ-add`, `*ⁿ-assoc`, `*ⁿ-¬distribʳ`, `*ⁿ-fin`, `*ⁿ-lead`,
 `ωᵒ-*ⁿ`, `1ᵒ-*ⁿ`) and the impossibility result `no-ω·ω` that explains why
 multiplication by ω is not merely unwritten but unrepresentable below ω².
 *Obligations:* (i) Cantor normal form up to any fixed exponent tower,

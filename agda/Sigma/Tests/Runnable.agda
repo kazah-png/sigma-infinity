@@ -296,6 +296,21 @@ test-mult-omega
   : ωᵒ Mul.*ⁿ 4 ≡ (4 , 0)
 test-mult-omega = Mul.ωᵒ-*ⁿ 4
 
+-- Two successive finite multipliers retain only the last finite tail.
+test-mult-nested : ((2 , 5) Mul.*ⁿ 3) Mul.*ⁿ 4 ≡ (24 , 5)
+test-mult-nested = refl
+
+test-mult-nested-law : ((2 , 5) Mul.*ⁿ 3) Mul.*ⁿ 4 ≡ (2 , 5) Mul.*ⁿ 12
+test-mult-nested-law = Mul.*ⁿ-assoc (2 , 5) 3 4
+
+test-mult-nested-zero : ((2 , 5) Mul.*ⁿ 3) Mul.*ⁿ 0 ≡ (0 , 0)
+test-mult-nested-zero = refl
+
+test-mult-sum-counterexample
+  : ¬ (((ωᵒ +ᵒ 1ᵒ) Mul.*ⁿ 2) ≡ (ωᵒ Mul.*ⁿ 2) +ᵒ (1ᵒ Mul.*ⁿ 2))
+test-mult-sum-counterexample = Mul.*ⁿ-¬distribʳ
+
+
 ------------------------------------------------------------------------
 -- 30-32. The query machine: the oracle answer reaches the tape.
 --

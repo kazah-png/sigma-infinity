@@ -109,6 +109,7 @@ docs/                        architecture · mathematical-foundations
 | ordinal addition below ω² is associative with both units | `Ordinals.OmegaSquared` |
 | `1 + ω = ω` and `ω + 1 ≠ ω`, hence `+ᵒ-¬comm` | `Ordinals.OmegaSquared` |
 | multiplication by a **finite** ordinal is closed in the fragment, with the absorption closed form `(a+1 , b) *ⁿ (n+1) = (a+1 * (n+1) , b)` (`*ⁿ-fin`, `*ⁿ-lead`, `ωᵒ-*ⁿ`) | `Ordinals.Multiples` |
+| finite right factors compose associatively (`*ⁿ-assoc`), but multiplication over an ordinal sum is not right-distributive (`*ⁿ-¬distribʳ`) | `Ordinals.Multiples` |
 | `ω · ω` is **unrepresentable** below ω²: no fragment element lies above every `(n , 0)` (`no-ω·ω`) | `Ordinals.Multiples` |
 | `k ↦ (a , k)` is cofinal below `(suc a , 0)` | `Ordinals.OmegaSquared` |
 | tape movement preserves content (`moveR-moveL-*`) | `Computability.Tape` |
