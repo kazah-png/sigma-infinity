@@ -276,6 +276,63 @@ test-walker-attains
 test-walker-attains = RT.bound-attained 3
 
 ------------------------------------------------------------------------
+-- Ordinal addition: strict order embeddings and the absorption boundary.
+
+test-add-order-right-finite : ((2 , 4) +ᵒ (0 , 1)) <ω² ((2 , 4) +ᵒ (0 , 2))
+test-add-order-right-finite =
+  +ᵒ-monoʳ-< (2 , 4) {q = (0 , 1)} {r = (0 , 2)}
+    (inj₂ (refl , s≤s (s≤s z≤n)))
+
+test-add-order-right-cross-limit : ((2 , 4) +ᵒ (0 , 100)) <ω² ((2 , 4) +ᵒ (1 , 0))
+test-add-order-right-cross-limit =
+  +ᵒ-monoʳ-< (2 , 4) {q = (0 , 100)} {r = (1 , 0)} (inj₁ (s≤s z≤n))
+
+test-add-order-right-leading : ((2 , 4) +ᵒ (1 , 9)) <ω² ((2 , 4) +ᵒ (2 , 0))
+test-add-order-right-leading =
+  +ᵒ-monoʳ-< (2 , 4) {q = (1 , 9)} {r = (2 , 0)} (inj₁ (s≤s (s≤s z≤n)))
+
+test-add-order-right-tail : ((2 , 4) +ᵒ (3 , 1)) <ω² ((2 , 4) +ᵒ (3 , 2))
+test-add-order-right-tail =
+  +ᵒ-monoʳ-< (2 , 4) {q = (3 , 1)} {r = (3 , 2)}
+    (inj₂ (refl , s≤s (s≤s z≤n)))
+
+test-add-order-right-reflect : (0 , 100) <ω² (1 , 0)
+test-add-order-right-reflect =
+  +ᵒ-reflectʳ-< (2 , 4) {q = (0 , 100)} {r = (1 , 0)} test-add-order-right-cross-limit
+
+test-add-left-cancel : (3 , 2) ≡ (3 , 2)
+test-add-left-cancel = +ᵒ-cancelˡ (2 , 4) {q = (3 , 2)} {r = (3 , 2)} refl
+
+test-add-order-left-leading : ((1 , 9) +ᵒ (0 , 5)) <ω² ((2 , 0) +ᵒ (0 , 5))
+test-add-order-left-leading =
+  +ᵒ-monoˡ-fin-< 5 {p = (1 , 9)} {q = (2 , 0)} (inj₁ (s≤s (s≤s z≤n)))
+
+test-add-order-left-tail : ((2 , 1) +ᵒ (0 , 5)) <ω² ((2 , 2) +ᵒ (0 , 5))
+test-add-order-left-tail =
+  +ᵒ-monoˡ-fin-< 5 {p = (2 , 1)} {q = (2 , 2)} (inj₂ (refl , s≤s (s≤s z≤n)))
+
+test-add-order-left-reflect : (2 , 1) <ω² (2 , 2)
+test-add-order-left-reflect =
+  +ᵒ-reflectˡ-fin-< 5 {p = (2 , 1)} {q = (2 , 2)} test-add-order-left-tail
+
+test-add-right-finite-cancel : (2 , 3) ≡ (2 , 3)
+test-add-right-finite-cancel = +ᵒ-cancelʳ-fin 0 {p = (2 , 3)} {q = (2 , 3)} refl
+
+test-add-right-infinite-absorption : ((2 , 1) +ᵒ (3 , 7)) ≡ ((2 , 99) +ᵒ (3 , 7))
+test-add-right-infinite-absorption =
+  +ᵒ-absorb-tail 2 7 {p = (2 , 1)} {q = (2 , 99)} refl
+
+test-add-right-infinite-leading : 2 ≡ 2
+test-add-right-infinite-leading =
+  +ᵒ-cancelʳ-inf-lead 2 7 {p = (2 , 1)} {q = (2 , 99)}
+    test-add-right-infinite-absorption
+
+-- No strict order or full cancellation in the left argument when the
+-- right summand is infinite: different tails have become equal.
+test-add-absorbed-bases-distinct : _≢_ {A = Ord<ω²} (2 , 1) (2 , 99)
+test-add-absorbed-bases-distinct ()
+
+------------------------------------------------------------------------
 -- 27-29. Multiplication by a finite ordinal, below omega^2.
 --
 -- `_*ⁿ_` is `n` copies added on the right.  Finite ordinals multiply as

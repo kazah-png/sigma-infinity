@@ -63,7 +63,9 @@ none of which is claimed today.
 
 *Delivered:* ω² fragment with total order, well-foundedness, associative
 addition, non-commutativity, cofinal fundamental sequence; the order packaged
-as a `StrictTotalOrder`; stage syntax.
+as a `StrictTotalOrder`; stage syntax. Addition's strict order embeddings
+and exact cancellation/absorption boundary for finite versus infinite
+right summands are proved.
 *Prerequisites for completion:* a quotient-free representation of finitely
 supported functions (for the CNF exponent measure).
 *Delivered since:* multiplication by a **finite** ordinal

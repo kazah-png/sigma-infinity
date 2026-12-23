@@ -82,6 +82,9 @@ Proved:
 | `<ω²-no-descent` | no infinite descending sequence |
 | `+ᵒ-assoc` | ordinal addition is associative |
 | `+ᵒ-identityˡ`, `+ᵒ-identityʳ` | both units |
+| `+ᵒ-monoʳ-<`, `+ᵒ-reflectʳ-<`, `+ᵒ-cancelˡ` | a fixed left summand gives a strict order embedding and is cancellable |
+| `+ᵒ-monoˡ-fin-<`, `+ᵒ-reflectˡ-fin-<`, `+ᵒ-cancelʳ-fin` | a fixed **finite** right summand gives a strict order embedding and is cancellable |
+| `+ᵒ-cancelʳ-inf-lead`, `+ᵒ-absorb-tail` | after adding the same infinite right summand, equality is equivalent to equality of the original leading coefficients |
 | `1+ω`, `ω+1`, `ω+1≢ω`, `+ᵒ-¬comm` | **addition is not commutative**: `1 + ω = ω ≠ ω + 1` |
 | `fs-below`, `fs-cofinal` | `k ↦ (a , k)` is a fundamental sequence at the limit `(suc a , 0)`, strictly below it and cofinal in it |
 | `<ω²-asym` | asymmetry |
@@ -97,6 +100,19 @@ The addition is defined by absorption:
 which is exactly `n + ω·b = ω·b` for `b > 0`.  The non-commutativity
 witness is therefore not a syntactic accident: `1 + ω` and `ω + 1` are
 different ordinals and the proof of difference goes through `proj₂`.
+
+The order and cancellation proofs give the precise boundary of
+absorption: adding a fixed ordinal on the left always preserves and
+reflects strict order in the right argument. Adding a fixed finite
+ordinal on the right also preserves and reflects order in the left
+argument. For an infinite right summand `(suc c , k)`, the equality
+of the two sums is equivalent to equality of the leading coefficients
+of the original left summands; their finite tails need not agree.
+For example, `(2 , 1) + (3 , 7) = (2 , 99) + (3 , 7) = (5 , 7)`.
+Hence arbitrary right cancellation and strict monotonicity in the
+left argument are false. These laws follow constructively from
+natural-number addition and lexicographic trichotomy; they make
+no claim about ordinals outside the fragment.
 
 ### What is *not* here
 

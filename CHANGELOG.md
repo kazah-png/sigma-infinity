@@ -8,6 +8,15 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Ordinals.OmegaSquared`: eight constructive addition theorems.
+  A fixed left summand embeds the strict order of the right argument
+  and cancels; a fixed finite right summand embeds and cancels on the
+  left. With a fixed infinite right summand, equality of sums is
+  equivalent to equality of leading coefficients (finite tails are
+  absorbed). Thirteen ground checks exercise finite tails, crossing a
+  limit, leading coefficients, reflection, cancellation and distinct
+  absorbed bases. No extension of the ordinal fragment.
+
 - Strict monotonicity and order reflection for the finite multiplication
   fragment: positive right factors embed ordinal base order, and positive
   bases embed natural index order. Ten ground checks include mixed finite

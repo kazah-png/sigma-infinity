@@ -13,6 +13,7 @@
 --   * `_<ω²_` is well founded                                 (proved)
 --     hence it admits no infinite descending sequence          (proved)
 --   * ordinal addition is associative with both identities      (proved)
+--   * strict order embeddings and the cancellation boundary     (proved)
 --   * ordinal addition does NOT commute:  1 + ω = ω ≠ ω + 1    (proved)
 --   * `(a , k)` is cofinal below the limit ordinal `(suc a , 0)`(proved)
 --
@@ -181,6 +182,77 @@ _+ᵒ_ : Ord<ω² → Ord<ω² → Ord<ω²
 +ᵒ-assoc (a , m) (suc b , n) (zero , k) = refl
 +ᵒ-assoc (a , m) (suc b , n) (suc c , k) =
   cong (λ t → t , k) (Nat.+-assoc a (suc b) (suc c))
+
+------------------------------------------------------------------------
+-- Order and cancellation for ordinal addition
+--
+-- Addition of a fixed ordinal on the left embeds the strict order of
+-- the right argument. A fixed finite right summand embeds the order of
+-- the left argument too, but an infinite right summand absorbs its
+-- finite tail.
+
++ᵒ-monoʳ-< : ∀ (p : Ord<ω²) {q r : Ord<ω²}
+           → q <ω² r → (p +ᵒ q) <ω² (p +ᵒ r)
++ᵒ-monoʳ-< (a , m) {zero , n} {zero , k} (inj₁ ())
++ᵒ-monoʳ-< (a , m) {zero , n} {zero , k} (inj₂ (refl , n<k)) =
+  inj₂ (refl , Nat.+-monoʳ-< m n<k)
++ᵒ-monoʳ-< (a , m) {zero , n} {suc c , k} (inj₁ _) =
+  inj₁ (Nat.m<m+n a (s≤s z≤n))
++ᵒ-monoʳ-< (a , m) {zero , n} {suc c , k} (inj₂ (() , _))
++ᵒ-monoʳ-< (a , m) {suc b , n} {zero , k} (inj₁ ())
++ᵒ-monoʳ-< (a , m) {suc b , n} {zero , k} (inj₂ (() , _))
++ᵒ-monoʳ-< (a , m) {suc b , n} {suc c , k} (inj₁ b<c) =
+  inj₁ (Nat.+-monoʳ-< a b<c)
++ᵒ-monoʳ-< (a , m) {suc b , n} {suc .b , k} (inj₂ (refl , n<k)) =
+  inj₂ (refl , n<k)
+
++ᵒ-reflectʳ-< : ∀ (p : Ord<ω²) {q r : Ord<ω²}
+              → (p +ᵒ q) <ω² (p +ᵒ r) → q <ω² r
++ᵒ-reflectʳ-< p {q} {r} ordered with <ω²-trichotomous q r
+... | inj₁ q<r        = q<r
+... | inj₂ (inj₁ refl) = ⊥-elim (<ω²-irrefl _ ordered)
+... | inj₂ (inj₂ r<q) = ⊥-elim (<ω²-asym ordered (+ᵒ-monoʳ-< p r<q))
+
++ᵒ-cancelˡ : ∀ (p : Ord<ω²) {q r : Ord<ω²}
+           → p +ᵒ q ≡ p +ᵒ r → q ≡ r
++ᵒ-cancelˡ p {q} {r} equal with <ω²-trichotomous q r
+... | inj₁ q<r        = ⊥-elim (<ω²-irrefl _
+                           (<ω²-respʳ (sym equal) (+ᵒ-monoʳ-< p q<r)))
+... | inj₂ (inj₁ eq)  = eq
+... | inj₂ (inj₂ r<q) = ⊥-elim (<ω²-irrefl _
+                           (<ω²-respʳ equal (+ᵒ-monoʳ-< p r<q)))
+
+-- A finite right summand cannot erase the left finite tail.
++ᵒ-monoˡ-fin-< : ∀ (n : ℕ) {p q : Ord<ω²}
+               → p <ω² q → (p +ᵒ (0 , n)) <ω² (q +ᵒ (0 , n))
++ᵒ-monoˡ-fin-< n (inj₁ a<b) = inj₁ a<b
++ᵒ-monoˡ-fin-< n (inj₂ (refl , m<k)) =
+  inj₂ (refl , Nat.+-monoˡ-< n m<k)
+
++ᵒ-reflectˡ-fin-< : ∀ (n : ℕ) {p q : Ord<ω²}
+                  → (p +ᵒ (0 , n)) <ω² (q +ᵒ (0 , n)) → p <ω² q
++ᵒ-reflectˡ-fin-< n {p} {q} ordered with <ω²-trichotomous p q
+... | inj₁ p<q        = p<q
+... | inj₂ (inj₁ refl) = ⊥-elim (<ω²-irrefl _ ordered)
+... | inj₂ (inj₂ q<p) = ⊥-elim (<ω²-asym ordered (+ᵒ-monoˡ-fin-< n q<p))
+
++ᵒ-cancelʳ-fin : ∀ (n : ℕ) {p q : Ord<ω²}
+               → p +ᵒ (0 , n) ≡ q +ᵒ (0 , n) → p ≡ q
++ᵒ-cancelʳ-fin n {a , m} {b , k} equal =
+  cong₂ _,_ (cong proj₁ equal) (Nat.+-cancelʳ-≡ n m k (cong proj₂ equal))
+
+-- With an infinite right summand equality is exactly equality of the
+-- left leading coefficients. Neither direction demands equal tails.
++ᵒ-cancelʳ-inf-lead : ∀ (c k : ℕ) {p q : Ord<ω²}
+                    → p +ᵒ (suc c , k) ≡ q +ᵒ (suc c , k)
+                    → proj₁ p ≡ proj₁ q
++ᵒ-cancelʳ-inf-lead c k {a , m} {b , n} equal =
+  Nat.+-cancelʳ-≡ (suc c) a b (cong proj₁ equal)
+
++ᵒ-absorb-tail : ∀ (c k : ℕ) {p q : Ord<ω²}
+               → proj₁ p ≡ proj₁ q
+               → p +ᵒ (suc c , k) ≡ q +ᵒ (suc c , k)
++ᵒ-absorb-tail c k {a , m} {.a , n} refl = refl
 
 ------------------------------------------------------------------------
 -- The canonical counterexample to commutativity
