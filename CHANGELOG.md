@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the
 project adheres to semantic versioning.
 
+## [Unreleased]
+
+### Added
+
+- Strict monotonicity and order reflection for the finite multiplication
+  fragment: positive right factors embed ordinal base order, and positive
+  bases embed natural index order. Ten ground checks include mixed finite
+  and infinite bases, equal and unequal leading coefficients, zero
+  indices and the zero-factor/base degeneracies. No new axioms or
+  extension beyond ω².
+
 ## [0.7.0] — 2026-12-14
 
 ### Added

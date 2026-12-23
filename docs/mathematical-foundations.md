@@ -111,6 +111,15 @@ different ordinals and the proof of difference goes through `proj₂`.
   compose: `(p *ⁿ m) *ⁿ n = p *ⁿ (m * n)`.  This does not imply
   distribution over the ordinal base: `*ⁿ-¬distribʳ` witnesses the
   failure at `(ω + 1) *ⁿ 2` (finite tail 1 rather than 2).
+  A positive finite multiplier is a strict order embedding of the bases
+  in this fragment: `*ⁿ-monoˡ-<` and `*ⁿ-reflectˡ-<` prove preservation
+  and reflection. Conversely, for a positive base `p`, the map from finite
+  indices `n ↦ p *ⁿ n` preserves and reflects strict order
+  (`*ⁿ-monoʳ-<`, `*ⁿ-reflectʳ-<`). The closed forms prove preservation
+  by cases on the leading coefficients; reflection follows from
+  trichotomy and asymmetry. The positivity hypotheses are necessary:
+  a zero multiplier sends every base to zero, and the zero base sends
+  every index to zero.
   `no-ω·ω` proves the fragment cannot be extended this way:
   no element of it lies above every `(n , 0)`, so `ω · ω` has no
   representative below ω².

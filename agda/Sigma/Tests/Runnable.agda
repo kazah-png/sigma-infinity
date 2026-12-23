@@ -311,6 +311,50 @@ test-mult-sum-counterexample
 test-mult-sum-counterexample = Mul.*ⁿ-¬distribʳ
 
 
+-- Strict order is preserved and reflected in both arguments under the
+-- respective positivity hypotheses; exercise finite, infinite and mixed
+-- bases, including equality of the leading omega coefficient.
+test-mult-order-finite : ((0 , 2) Mul.*ⁿ 3) <ω² ((0 , 3) Mul.*ⁿ 3)
+test-mult-order-finite =
+  Mul.*ⁿ-monoˡ-< {p = (0 , 2)} {q = (0 , 3)} 2 (inj₂ (refl , s≤s (s≤s (s≤s z≤n))))
+
+test-mult-order-mixed : ((0 , 9) Mul.*ⁿ 2) <ω² ((1 , 0) Mul.*ⁿ 2)
+test-mult-order-mixed =
+  Mul.*ⁿ-monoˡ-< {p = (0 , 9)} {q = (1 , 0)} 1 (inj₁ (s≤s z≤n))
+
+test-mult-order-leading : ((1 , 9) Mul.*ⁿ 2) <ω² ((2 , 0) Mul.*ⁿ 2)
+test-mult-order-leading =
+  Mul.*ⁿ-monoˡ-< {p = (1 , 9)} {q = (2 , 0)} 1 (inj₁ (s≤s (s≤s z≤n)))
+
+test-mult-order-tail : ((2 , 1) Mul.*ⁿ 3) <ω² ((2 , 2) Mul.*ⁿ 3)
+test-mult-order-tail =
+  Mul.*ⁿ-monoˡ-< {p = (2 , 1)} {q = (2 , 2)} 2 (inj₂ (refl , s≤s (s≤s z≤n)))
+
+test-mult-order-reflection : (2 , 1) <ω² (2 , 2)
+test-mult-order-reflection =
+  Mul.*ⁿ-reflectˡ-< {p = (2 , 1)} {q = (2 , 2)} 2 test-mult-order-tail
+
+test-mult-order-index-zero : ((1 , 5) Mul.*ⁿ 0) <ω² ((1 , 5) Mul.*ⁿ 2)
+test-mult-order-index-zero =
+  Mul.*ⁿ-monoʳ-< {p = (1 , 5)} {m = 0} {n = 2} (inj₁ (s≤s z≤n)) (s≤s z≤n)
+
+test-mult-order-index-positive : ((2 , 5) Mul.*ⁿ 1) <ω² ((2 , 5) Mul.*ⁿ 3)
+test-mult-order-index-positive =
+  Mul.*ⁿ-monoʳ-< {p = (2 , 5)} {m = 1} {n = 3} (inj₁ (s≤s z≤n)) (s≤s (s≤s z≤n))
+
+test-mult-order-index-reflection : 1 < 3
+test-mult-order-index-reflection =
+  Mul.*ⁿ-reflectʳ-< {p = (0 , 2)} {m = 1} {n = 3}
+    (inj₂ (refl , s≤s z≤n)) (inj₂ (refl , s≤s (s≤s (s≤s z≤n))))
+
+-- The positivity conditions are necessary, not merely convenient.
+test-mult-order-zero-factor : ((1 , 1) Mul.*ⁿ 0) ≡ ((2 , 0) Mul.*ⁿ 0)
+test-mult-order-zero-factor = refl
+
+test-mult-order-zero-base : (Mul.0ᵒ Mul.*ⁿ 1) ≡ (Mul.0ᵒ Mul.*ⁿ 3)
+test-mult-order-zero-base = refl
+
+
 ------------------------------------------------------------------------
 -- 30-32. The query machine: the oracle answer reaches the tape.
 --

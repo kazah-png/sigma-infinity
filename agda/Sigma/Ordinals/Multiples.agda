@@ -32,6 +32,8 @@ module Sigma.Ordinals.Multiples where
 open import Sigma.Prelude
 open import Sigma.Ordinals.OmegaSquared
 open import Data.Nat.Properties as Nat
+open import Data.Nat.Base using (nonZero)
+open import Relation.Binary using (tri<; tri≈; tri>)
 
 0ᵒ : Ord<ω²
 0ᵒ = (0 , 0)
@@ -116,6 +118,70 @@ p *ⁿ suc n = (p *ⁿ n) +ᵒ p
 -- One times a finite ordinal.
 1ᵒ-*ⁿ : ∀ (n : ℕ) → 1ᵒ *ⁿ n ≡ (0 , n)
 1ᵒ-*ⁿ n = trans (*ⁿ-fin 1 n) (cong (λ k → 0 , k) (Nat.*-identityˡ n))
+
+------------------------------------------------------------------------
+-- Strict order and finite multipliers
+
+private
+  transport-< : ∀ {p q p′ q′ : Ord<ω²}
+              → p ≡ p′ → q ≡ q′ → p′ <ω² q′ → p <ω² q
+  transport-< refl refl ordered = ordered
+
+-- A positive finite right multiplier preserves the order of the ordinal
+-- bases. The leading coefficient scales, and for infinite bases of equal
+-- leading coefficient the finite tail survives unchanged.
+*ⁿ-monoˡ-< : ∀ {p q : Ord<ω²} (n : ℕ)
+          → p <ω² q → (p *ⁿ suc n) <ω² (q *ⁿ suc n)
+*ⁿ-monoˡ-< {zero , b} {zero , d} n (inj₁ ())
+*ⁿ-monoˡ-< {zero , b} {zero , d} n (inj₂ (refl , b<d))
+  = transport-< (*ⁿ-fin b (suc n)) (*ⁿ-fin d (suc n))
+                (inj₂ (refl , Nat.*-monoˡ-< (suc n) b<d))
+*ⁿ-monoˡ-< {zero , b} {suc c , d} n (inj₁ a<c)
+  = transport-< (*ⁿ-fin b (suc n)) (*ⁿ-lead c d n)
+                (inj₁ (Nat.*-monoˡ-< (suc n) a<c))
+*ⁿ-monoˡ-< {zero , b} {suc c , d} n (inj₂ (() , _))
+*ⁿ-monoˡ-< {suc a , b} {zero , d} n (inj₁ ())
+*ⁿ-monoˡ-< {suc a , b} {zero , d} n (inj₂ (() , _))
+*ⁿ-monoˡ-< {suc a , b} {suc c , d} n (inj₁ a<c)
+  = transport-< (*ⁿ-lead a b n) (*ⁿ-lead c d n)
+                (inj₁ (Nat.*-monoˡ-< (suc n) a<c))
+*ⁿ-monoˡ-< {suc a , b} {suc .a , d} n (inj₂ (refl , b<d))
+  = transport-< (*ⁿ-lead a b n) (*ⁿ-lead a d n) (inj₂ (refl , b<d))
+
+-- Strictness in the other direction requires a positive base, but the
+-- first index can be zero. The zero base makes every product zero.
+*ⁿ-monoʳ-< : ∀ {p : Ord<ω²} {m n : ℕ}
+          → 0ᵒ <ω² p → m < n → (p *ⁿ m) <ω² (p *ⁿ n)
+*ⁿ-monoʳ-< {zero , b} (inj₁ ())
+*ⁿ-monoʳ-< {zero , zero} (inj₂ (refl , ()))
+*ⁿ-monoʳ-< {zero , suc b} {m} {n} (inj₂ (refl , _)) m<n
+  = transport-< (*ⁿ-fin (suc b) m) (*ⁿ-fin (suc b) n)
+                (inj₂ (refl , Nat.*-monoʳ-< (suc b) m<n))
+*ⁿ-monoʳ-< {suc a , b} {m} {zero} _ ()
+*ⁿ-monoʳ-< {suc a , b} {zero} {suc n} _ m<n
+  = transport-< refl (*ⁿ-lead a b n)
+                (inj₁ (subst (_< (suc a * suc n)) (Nat.*-zeroʳ (suc a))
+                             (Nat.*-monoʳ-< (suc a) m<n)))
+*ⁿ-monoʳ-< {suc a , b} {suc m} {suc n} _ m<n
+  = transport-< (*ⁿ-lead a b m) (*ⁿ-lead a b n)
+                (inj₁ (Nat.*-monoʳ-< (suc a) m<n))
+
+-- Trichotomy and strict monotonicity give reflection: right multiplication
+-- by a positive finite ordinal is an order embedding of this fragment.
+*ⁿ-reflectˡ-< : ∀ {p q : Ord<ω²} (n : ℕ)
+             → (p *ⁿ suc n) <ω² (q *ⁿ suc n) → p <ω² q
+*ⁿ-reflectˡ-< {p} {q} n ordered with <ω²-trichotomous p q
+... | inj₁ p<q        = p<q
+... | inj₂ (inj₁ refl) = ⊥-elim (<ω²-irrefl _ ordered)
+... | inj₂ (inj₂ q<p) = ⊥-elim (<ω²-asym ordered (*ⁿ-monoˡ-< n q<p))
+
+-- Likewise a positive base reflects the strict order of the finite indices.
+*ⁿ-reflectʳ-< : ∀ {p : Ord<ω²} {m n : ℕ}
+             → 0ᵒ <ω² p → (p *ⁿ m) <ω² (p *ⁿ n) → m < n
+*ⁿ-reflectʳ-< {p} {m} {n} positive ordered with Nat.<-cmp m n
+... | tri< m<n _ _ = m<n
+... | tri≈ _ refl _ = ⊥-elim (<ω²-irrefl _ ordered)
+... | tri> _ _ n<m  = ⊥-elim (<ω²-asym ordered (*ⁿ-monoʳ-< {p = p} positive n<m))
 
 ------------------------------------------------------------------------
 -- The fragment is not closed under infinite multiplication
