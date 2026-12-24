@@ -85,8 +85,10 @@ Proved:
 | `+ᵒ-monoʳ-<`, `+ᵒ-reflectʳ-<`, `+ᵒ-cancelˡ` | a fixed left summand gives a strict order embedding and is cancellable |
 | `+ᵒ-monoˡ-fin-<`, `+ᵒ-reflectˡ-fin-<`, `+ᵒ-cancelʳ-fin` | a fixed **finite** right summand gives a strict order embedding and is cancellable |
 | `+ᵒ-cancelʳ-inf-lead`, `+ᵒ-absorb-tail` | after adding the same infinite right summand, equality is equivalent to equality of the original leading coefficients |
+| `+ᵒ-right-difference`, `+ᵒ-right-difference-unique` | for p ≤ q, construct the unique right summand r with p + r = q |
+| `+ᵒ-left≤sum`, `+ᵒ-right-difference-order` | a sum cannot be smaller than its left summand; a right difference exists only for an ordered pair |
 | `1+ω`, `ω+1`, `ω+1≢ω`, `+ᵒ-¬comm` | **addition is not commutative**: `1 + ω = ω ≠ ω + 1` |
-| `fs-below`, `fs-cofinal` | `k ↦ (a , k)` is a fundamental sequence at the limit `(suc a , 0)`, strictly below it and cofinal in it |
+| `fs-below`, `fs-increasing`, `fs-cofinal` | `k ↦ (a , k)` is a fundamental sequence at the limit `(suc a , 0)`, strictly below it and cofinal in it |
 | `<ω²-asym` | asymmetry |
 | `<ω²-toTri`, `<ω²-isStrictTotalOrder`, `<ω²-strictTotalOrder` | the order is exposed as the standard library's `StrictTotalOrder`, so library code (`_<?_`, sorting, AVL) can consume it |
 
@@ -113,6 +115,21 @@ Hence arbitrary right cancellation and strict monotonicity in the
 left argument are false. These laws follow constructively from
 natural-number addition and lexicographic trichotomy; they make
 no claim about ordinals outside the fragment.
+
+For p ≤ q there is also a constructive right difference, returned
+as a dependent pair containing r and the proof p + r = q. For finite
+tail growth in the same leading block, r is finite. For a strict
+increase in the leading coefficient, r has the positive coefficient
+difference and q's finite tail: for example (2, 99) + (3, 7) = (5, 7).
+Equal endpoints give zero. Left cancellation proves uniqueness, and
+the sum-order theorem excludes solutions with q < p. This is ordinal
+right subtraction for ordered endpoints, not commutative or truncated
+natural subtraction.
+
+At each nonzero limit (suc a, 0), the sequence k ↦ (a, k) is strictly
+increasing and below the limit. The cofinality proof supplies an explicit
+index strictly exceeding any given lower ordinal: 0 from an earlier
+block, or the successor of its tail in the same block.
 
 ### What is *not* here
 

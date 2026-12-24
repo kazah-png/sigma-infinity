@@ -8,6 +8,13 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Ordinals.OmegaSquared`: construct the unique right difference
+  for ordered endpoints, prove the converse bound and expose explicit
+  noncommutativity and fundamental-sequence witnesses previously listed
+  in the documentation. Thirteen ground checks cover equality, finite
+  tails, crossing limits, the no-solution direction and both cofinal
+  branches. The carrier and ordinal operations are unchanged.
+
 - `Sigma.Ordinals.OmegaSquared`: eight constructive addition theorems.
   A fixed left summand embeds the strict order of the right argument
   and cancels; a fixed finite right summand embeds and cancels on the

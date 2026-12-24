@@ -73,6 +73,10 @@ supported functions (for the CNF exponent measure).
 `ωᵒ-*ⁿ`, `1ᵒ-*ⁿ`), strict preservation and reflection of order for positive
 finite right factors and positive bases, and the impossibility result `no-ω·ω` that explains why
 multiplication by ω is not merely unwritten but unrepresentable below ω².
+The ordered-pair right difference now carries its equality proof, with
+uniqueness by left cancellation and a converse excluding reversed order.
+The fundamental sequence has explicit below-limit, increasing and
+cofinality witnesses in Agda.
 *Obligations:* (i) Cantor normal form up to any fixed exponent tower,
 (ii) ordinal multiplication in CNF, (iii) general cofinality, (iv) ε₀.
 

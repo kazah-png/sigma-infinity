@@ -108,6 +108,7 @@ docs/                        architecture · mathematical-foundations
 | `<ω²` is packaged as the library's `StrictTotalOrder` (`<ω²-strictTotalOrder`, `_<?_`) | `Ordinals.OmegaSquared` |
 | ordinal addition below ω² is associative with both units | `Ordinals.OmegaSquared` |
 | addition embeds order in the right argument and cancels a fixed left summand; a finite right summand embeds and cancels on the left, while an infinite one retains only the leading coefficient | `Ordinals.OmegaSquared` |
+| ordered pairs have a unique constructive right difference, with no solution for reversed order | `Ordinals.OmegaSquared` |
 | `1 + ω = ω` and `ω + 1 ≠ ω`, hence `+ᵒ-¬comm` | `Ordinals.OmegaSquared` |
 | multiplication by a **finite** ordinal is closed in the fragment, with the absorption closed form `(a+1 , b) *ⁿ (n+1) = (a+1 * (n+1) , b)` (`*ⁿ-fin`, `*ⁿ-lead`, `ωᵒ-*ⁿ`) | `Ordinals.Multiples` |
 | finite right factors compose associatively (`*ⁿ-assoc`), but multiplication over an ordinal sum is not right-distributive (`*ⁿ-¬distribʳ`) | `Ordinals.Multiples` |
@@ -273,7 +274,7 @@ observation through `_≈ₜ_`.
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
 | **Type checked** | 48 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` and `Sigma/Tests/Traces.agda` |
-| **Tested** | 70 ground tests (type-checked proofs) + 16 evaluated expressions (harness) |
+| **Tested** | 83 ground tests (type-checked proofs) + 16 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals ≤ ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |
 | **Planned** | Cantor normal form, ε₀, relative computability, Windows CI — `docs/roadmap.md` |

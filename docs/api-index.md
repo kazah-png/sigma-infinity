@@ -293,7 +293,7 @@ Top-level declarations: `0ᵒ`, `_*ⁿ_`, `*ⁿ-zero`, `*ⁿ-one`, `*ⁿ-suc`, `
 
 `agda/Sigma/Ordinals/OmegaSquared.agda` -- Ordinals below omega^2, as the pair representation
 
-Top-level declarations: `Ord<ω²`, `_<ω²_`, `<ω²-irrefl`, `<ω²-trans`, `<ω²-trichotomous`, `<ω²-asym`, `<ω²-toTri`, `<ω²-respʳ`, `<ω²-respˡ`, `<ω²-isStrictTotalOrder`, `<ω²-strictTotalOrder`, `<ω²-wf`, `<ω²-no-descent`, `_+ᵒ_`, `+ᵒ-identityˡ`, `+ᵒ-identityʳ`, `+ᵒ-assoc`, `+ᵒ-monoʳ-<`, `+ᵒ-reflectʳ-<`, `+ᵒ-cancelˡ`, `+ᵒ-monoˡ-fin-<`, `+ᵒ-reflectˡ-fin-<`, `+ᵒ-cancelʳ-fin`, `+ᵒ-cancelʳ-inf-lead`, `+ᵒ-absorb-tail`, `1ᵒ ωᵒ ωᵒ+1`, `1+ω`, `ω+1`, `ω+1≢ω`, `¬zero≡suc`
+Top-level declarations: `Ord<ω²`, `_<ω²_`, `<ω²-irrefl`, `<ω²-trans`, `<ω²-trichotomous`, `<ω²-asym`, `<ω²-toTri`, `<ω²-respʳ`, `<ω²-respˡ`, `<ω²-isStrictTotalOrder`, `<ω²-strictTotalOrder`, `<ω²-wf`, `<ω²-no-descent`, `_+ᵒ_`, `+ᵒ-identityˡ`, `+ᵒ-identityʳ`, `+ᵒ-assoc`, `+ᵒ-monoʳ-<`, `+ᵒ-reflectʳ-<`, `+ᵒ-cancelˡ`, `+ᵒ-monoˡ-fin-<`, `+ᵒ-reflectˡ-fin-<`, `+ᵒ-cancelʳ-fin`, `+ᵒ-cancelʳ-inf-lead`, `+ᵒ-absorb-tail`, `positive-offset`, `+ᵒ-right-difference`, `+ᵒ-right-difference-unique`, `+ᵒ-left≤sum`, `+ᵒ-right-difference-order`, `1ᵒ ωᵒ ωᵒ+1`, `1+ω`, `ω+1`, `ω+1≢ω`, `¬zero≡suc`, `+ᵒ-¬comm`, `fs-below`, `fs-increasing`, `fs-cofinal`
 
 ## `Sigma.Ordinals.Presentation`
 

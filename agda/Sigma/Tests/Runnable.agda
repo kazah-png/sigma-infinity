@@ -464,3 +464,66 @@ test-mark-run = refl
 test-mark-cell
   : leftAt bnk (MW.tape 3) 3 ≡ mrk
 test-mark-cell = MW.cell-mark 3 2 (s≤s (s≤s (s≤s z≤n)))
+
+------------------------------------------------------------------------
+-- Constructive right differences and the limit fundamental sequence.
+
+test-difference-equal :
+  proj₁ (+ᵒ-right-difference {p = (2 , 7)} {q = (2 , 7)} (inj₂ refl)) ≡ (0 , 0)
+test-difference-equal = refl
+
+test-difference-finite :
+  proj₁ (+ᵒ-right-difference {p = (2 , 3)} {q = (2 , 7)}
+    (inj₁ (inj₂ (refl , s≤s (s≤s (s≤s (s≤s z≤n))))))) ≡ (0 , 4)
+test-difference-finite = refl
+
+test-difference-cross-limit :
+  proj₁ (+ᵒ-right-difference {p = (2 , 99)} {q = (5 , 7)}
+    (inj₁ (inj₁ (s≤s (s≤s (s≤s z≤n)))))) ≡ (3 , 7)
+test-difference-cross-limit = refl
+
+test-difference-finite-base :
+  proj₁ (+ᵒ-right-difference {p = (0 , 99)} {q = (1 , 0)}
+    (inj₁ (inj₁ (s≤s z≤n)))) ≡ (1 , 0)
+test-difference-finite-base = refl
+
+test-difference-witness : (2 , 99) +ᵒ (3 , 7) ≡ (5 , 7)
+test-difference-witness =
+  proj₂ (+ᵒ-right-difference {p = (2 , 99)} {q = (5 , 7)}
+    (inj₁ (inj₁ (s≤s (s≤s (s≤s z≤n))))))
+
+test-difference-unique : (3 , 7) ≡ (3 , 7)
+test-difference-unique =
+  +ᵒ-right-difference-unique {p = (2 , 99)} {q = (5 , 7)}
+    {r = (3 , 7)} {s = (3 , 7)} refl test-difference-witness
+
+test-difference-order : (2 , 99) <ω² (5 , 7) ⊎ (2 , 99) ≡ (5 , 7)
+test-difference-order =
+  +ᵒ-right-difference-order {p = (2 , 99)} {q = (5 , 7)} {r = (3 , 7)}
+    test-difference-witness
+
+test-difference-reverse-impossible : ∀ r → ¬ ((2 , 0) +ᵒ r ≡ (1 , 99))
+test-difference-reverse-impossible r eq
+  with +ᵒ-right-difference-order {p = (2 , 0)} {q = (1 , 99)} {r = r} eq
+... | inj₁ (inj₁ (s≤s ()))
+... | inj₁ (inj₂ (() , _))
+... | inj₂ ()
+
+test-fs-below : (2 , 99) <ω² (3 , 0)
+test-fs-below = fs-below 2 99
+
+test-fs-increasing : (2 , 99) <ω² (2 , 100)
+test-fs-increasing = fs-increasing 2 99
+
+test-fs-cofinal-lower-block :
+  proj₁ (fs-cofinal {a = 2} {p = (1 , 99)}
+    (inj₁ (s≤s (s≤s z≤n)))) ≡ 0
+test-fs-cofinal-lower-block = refl
+
+test-fs-cofinal-same-block :
+  proj₁ (fs-cofinal {a = 2} {p = (2 , 7)}
+    (inj₁ (s≤s (s≤s (s≤s z≤n))))) ≡ 8
+test-fs-cofinal-same-block = refl
+
+test-add-noncomm : ¬ (∀ (p q : Ord<ω²) → p +ᵒ q ≡ q +ᵒ p)
+test-add-noncomm = +ᵒ-¬comm

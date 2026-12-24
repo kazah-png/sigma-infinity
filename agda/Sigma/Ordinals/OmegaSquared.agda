@@ -14,6 +14,7 @@
 --     hence it admits no infinite descending sequence          (proved)
 --   * ordinal addition is associative with both identities      (proved)
 --   * strict order embeddings and the cancellation boundary     (proved)
+--   * unique constructive right differences for ordered pairs    (proved)
 --   * ordinal addition does NOT commute:  1 + ω = ω ≠ ω + 1    (proved)
 --   * `(a , k)` is cofinal below the limit ordinal `(suc a , 0)`(proved)
 --
@@ -255,6 +256,48 @@ _+ᵒ_ : Ord<ω² → Ord<ω² → Ord<ω²
 +ᵒ-absorb-tail c k {a , m} {.a , n} refl = refl
 
 ------------------------------------------------------------------------
+-- Constructive right difference
+--
+-- If p ≤ q, solve p +ᵒ r = q for the unique right summand r. A leading
+-- coefficient increase requires a positive leading difference and keeps
+-- q's tail; an equal leading coefficient requires only a finite difference.
+-- The result carries an equality witness rather than truncating a negative
+-- difference to zero. The converse rules out a solution for q < p.
+
+private
+  positive-offset : ∀ {a b : ℕ} → a < b → Σ ℕ (λ d → a + suc d ≡ b)
+  positive-offset {zero} {suc b} (s≤s z≤n) = b , refl
+  positive-offset {suc a} {suc b} (s≤s a<b) with positive-offset a<b
+  ... | d , eq = d , cong suc eq
+
++ᵒ-right-difference : ∀ {p q : Ord<ω²}
+                    → p <ω² q ⊎ p ≡ q
+                    → Σ Ord<ω² (λ r → p +ᵒ r ≡ q)
++ᵒ-right-difference {a , m} {b , n} (inj₁ (inj₁ a<b))
+  with positive-offset a<b
+... | d , eq = (suc d , n) , cong (λ k → k , n) eq
++ᵒ-right-difference {a , m} {.a , n} (inj₁ (inj₂ (refl , m<n)))
+  with positive-offset m<n
+... | d , eq = (0 , suc d) , cong (λ k → a , k) eq
++ᵒ-right-difference {p} (inj₂ refl) = (0 , 0) , +ᵒ-identityʳ p
+
++ᵒ-right-difference-unique : ∀ {p q r s : Ord<ω²}
+                           → p +ᵒ r ≡ q → p +ᵒ s ≡ q → r ≡ s
++ᵒ-right-difference-unique {p} first second =
+  +ᵒ-cancelˡ p (trans first (sym second))
+
++ᵒ-left≤sum : ∀ (p r : Ord<ω²) → p <ω² (p +ᵒ r) ⊎ p ≡ (p +ᵒ r)
++ᵒ-left≤sum (a , m) (zero , zero) = inj₂ (sym (+ᵒ-identityʳ (a , m)))
++ᵒ-left≤sum (a , m) (zero , suc n) =
+  inj₁ (inj₂ (refl , Nat.m<m+n m (s≤s z≤n)))
++ᵒ-left≤sum (a , m) (suc b , n) = inj₁ (inj₁ (Nat.m<m+n a (s≤s z≤n)))
+
++ᵒ-right-difference-order : ∀ {p q r : Ord<ω²}
+                          → p +ᵒ r ≡ q → p <ω² q ⊎ p ≡ q
++ᵒ-right-difference-order {p} {q} {r} eq =
+  subst (λ t → p <ω² t ⊎ p ≡ t) eq (+ᵒ-left≤sum p r)
+
+------------------------------------------------------------------------
 -- The canonical counterexample to commutativity
 
 1ᵒ ωᵒ ωᵒ+1 : Ord<ω²
@@ -277,4 +320,25 @@ _+ᵒ_ : Ord<ω² → Ord<ω² → Ord<ω²
   ¬zero≡suc : ¬ (zero ≡ suc zero)
   ¬zero≡suc ()
 
--- Therefore ordinal addition is not commut
+-- Therefore ordinal addition is not commutative.
++ᵒ-¬comm : ¬ (∀ (p q : Ord<ω²) → p +ᵒ q ≡ q +ᵒ p)
++ᵒ-¬comm comm = ω+1≢ω (comm ωᵒ 1ᵒ)
+
+------------------------------------------------------------------------
+-- A fundamental sequence below each nonzero limit in this fragment:
+-- the increasing finite tails (a , k) are strictly below (suc a , 0),
+-- and every smaller ordinal is strictly exceeded by one of them.
+
+fs-below : ∀ (a k : ℕ) → (a , k) <ω² (suc a , 0)
+fs-below a k = inj₁ (Nat.n<1+n a)
+
+fs-increasing : ∀ (a k : ℕ) → (a , k) <ω² (a , suc k)
+fs-increasing a k = inj₂ (refl , Nat.n<1+n k)
+
+fs-cofinal : ∀ {a : ℕ} {p : Ord<ω²}
+           → p <ω² (suc a , 0) → Σ ℕ (λ k → p <ω² (a , k))
+fs-cofinal {a} {b , n} (inj₁ (s≤s b≤a)) with Nat.<-cmp b a
+... | tri< b<a _ _ = 0 , inj₁ b<a
+... | tri≈ _ b≡a _ = suc n , inj₂ (b≡a , Nat.n<1+n n)
+... | tri> _ _ a<b = ⊥-elim (Nat.≤⇒≯ b≤a a<b)
+fs-cofinal (inj₂ (_ , ()))
