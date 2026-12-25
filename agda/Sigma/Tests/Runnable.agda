@@ -527,3 +527,78 @@ test-fs-cofinal-same-block = refl
 
 test-add-noncomm : ¬ (∀ (p q : Ord<ω²) → p +ᵒ q ≡ q +ᵒ p)
 test-add-noncomm = +ᵒ-¬comm
+
+------------------------------------------------------------------------
+-- Finite quotient / ordinal remainder for positive leading divisors.
+
+test-div-zero :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 1 5 (0 , 0)) ≡ (0 , (0 , 0))
+test-div-zero = refl
+
+test-div-finite-tail :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 1 5 (0 , 99)) ≡ (0 , (0 , 99))
+test-div-finite-tail = refl
+
+test-div-below-same-lead :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 1 5 (2 , 4)) ≡ (0 , (2 , 4))
+test-div-below-same-lead = refl
+
+test-div-one :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 1 5 (2 , 5)) ≡ (1 , (0 , 0))
+test-div-one = refl
+
+test-div-exact :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 1 5 (4 , 5)) ≡ (2 , (0 , 0))
+test-div-exact = refl
+
+-- A dividend with the leading coefficient of the next multiple but a
+-- smaller tail must stay in the previous block.
+test-div-prev-block :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 1 5 (4 , 1)) ≡ (1 , (2 , 1))
+test-div-prev-block = refl
+
+test-div-finite-remainder :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 1 5 (4 , 9)) ≡ (2 , (0 , 4))
+test-div-finite-remainder = refl
+
+test-div-infinite-remainder :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 1 5 (5 , 3)) ≡ (2 , (1 , 3))
+test-div-infinite-remainder = refl
+
+test-div-omega :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 0 0 (3 , 7)) ≡ (3 , (0 , 7))
+test-div-omega = refl
+
+test-div-more-copies :
+  Mul.division-components (Mul.*ⁿ-divide-infinite 2 9 (12 , 0)) ≡ (3 , (3 , 0))
+test-div-more-copies = refl
+
+test-div-witness :
+  ((2 , 5) Mul.*ⁿ 2) +ᵒ (1 , 3) ≡ (5 , 3)
+test-div-witness = Mul.equation (Mul.*ⁿ-divide-infinite 1 5 (5 , 3))
+
+test-div-bound : (2 , 1) <ω² (2 , 5)
+test-div-bound = Mul.bounded (Mul.*ⁿ-divide-infinite 1 5 (4 , 1))
+
+test-div-unique :
+  Mul.quotient (Mul.*ⁿ-divide-infinite 1 5 (4 , 1)) ≡ 1
+  × Mul.remainder (Mul.*ⁿ-divide-infinite 1 5 (4 , 1)) ≡ (2 , 1)
+test-div-unique =
+  Mul.*ⁿ-division-unique (inj₁ (s≤s z≤n))
+    (Mul.*ⁿ-divide-infinite 1 5 (4 , 1))
+    (Mul.division 1 (2 , 1) (inj₂ (refl , s≤s (s≤s z≤n))) refl)
+
+-- Uniqueness is also available for a finite divisor when a solution exists.
+test-div-finite-unique : 2 ≡ 2 × (0 , 1) ≡ (0 , 1)
+test-div-finite-unique =
+  Mul.*ⁿ-division-unique {p = (0 , 3)} {q = (0 , 7)}
+    (inj₂ (refl , s≤s z≤n))
+    (Mul.division 2 (0 , 1) (inj₂ (refl , s≤s (s≤s z≤n))) refl)
+    (Mul.division 2 (0 , 1) (inj₂ (refl , s≤s (s≤s z≤n))) refl)
+
+test-div-fin-no-infinite : ¬ Mul.FiniteDivision (0 , 3) (1 , 0)
+test-div-fin-no-infinite = Mul.*ⁿ-no-fin-div-inf 3 0 0
+
+test-mult-left-successor :
+  (2 , 5) +ᵒ ((2 , 5) Mul.*ⁿ 3) ≡ (2 , 5) Mul.*ⁿ 4
+test-mult-left-successor = Mul.*ⁿ-sucˡ (2 , 5) 3

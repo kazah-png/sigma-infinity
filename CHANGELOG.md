@@ -8,6 +8,16 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Ordinals.Multiples`: construct a finite quotient and strictly
+  bounded ordinal remainder for any dividend with an infinite divisor
+  below ω². The algorithm decreases the dividend by its right difference
+  and uses the existing well-founded order. Prove uniqueness for any
+  positive divisor when a finite-quotient decomposition exists, the
+  left-successor law and the finite-divisor/infinite-dividend obstruction.
+  Sixteen ground checks and two interaction evaluations include the
+  previous-block case at the next multiple's smaller finite tail.
+  No infinite multiplication, new axioms or extension of the fragment.
+
 - `Sigma.Ordinals.OmegaSquared`: construct the unique right difference
   for ordered endpoints, prove the converse bound and expose explicit
   noncommutativity and fundamental-sequence witnesses previously listed

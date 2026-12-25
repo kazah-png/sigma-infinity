@@ -19,6 +19,11 @@
 --
 --        omega *ᵒ n = (n , 0)     and     1 *ᵒ n = (0 , n)
 --
+-- With a positive leading divisor, finite quotient and bounded ordinal
+-- remainder are constructed by accessibility recursion on the dividend.
+-- The two components are unique for every positive divisor whenever such
+-- a decomposition exists.
+--
 -- What is NOT available
 -- =====================
 -- Multiplication by an infinite ordinal leaves the fragment: `omega *
@@ -34,6 +39,7 @@ open import Sigma.Ordinals.OmegaSquared
 open import Data.Nat.Properties as Nat
 open import Data.Nat.Base using (nonZero)
 open import Relation.Binary using (tri<; tri≈; tri>)
+open import Induction.WellFounded using (Acc; acc)
 
 0ᵒ : Ord<ω²
 0ᵒ = (0 , 0)
@@ -182,6 +188,105 @@ private
 ... | tri< m<n _ _ = m<n
 ... | tri≈ _ refl _ = ⊥-elim (<ω²-irrefl _ ordered)
 ... | tri> _ _ n<m  = ⊥-elim (<ω²-asym ordered (*ⁿ-monoʳ-< {p = p} positive n<m))
+
+------------------------------------------------------------------------
+-- Finite quotient and ordinal remainder
+--
+-- An infinite divisor p = (suc a , b) has a positive leading coefficient,
+-- so removing a right difference p + r = q strictly decreases q. This
+-- gives a terminating division algorithm by well-founded recursion.
+-- Its quotient is a natural number, its remainder is below p, and it
+-- carries the equation (p *ⁿ n) +ᵒ r = q. No infinite product is needed.
+
+*ⁿ-sucˡ : ∀ (p : Ord<ω²) (n : ℕ) → p +ᵒ (p *ⁿ n) ≡ p *ⁿ suc n
+*ⁿ-sucˡ p n =
+  trans (cong (_+ᵒ (p *ⁿ n)) (sym (*ⁿ-one p))) (sym (*ⁿ-add p 1 n))
+
+record FiniteDivision (p q : Ord<ω²) : Set where
+  constructor division
+  field
+    quotient  : ℕ
+    remainder : Ord<ω²
+    bounded   : remainder <ω² p
+    equation  : (p *ⁿ quotient) +ᵒ remainder ≡ q
+
+open FiniteDivision public
+
+-- Computational view, omitting only the proof fields.
+division-components : ∀ {p q : Ord<ω²} → FiniteDivision p q → ℕ × Ord<ω²
+division-components d = quotient d , remainder d
+
+private
+  -- Adding an infinite ordinal on the left strictly increases even an
+  -- infinite right summand: its leading coefficient increases.
+  right<sum-inf : ∀ (a b : ℕ) (r : Ord<ω²) → r <ω² ((suc a , b) +ᵒ r)
+  right<sum-inf a b (zero , n) = inj₁ (s≤s z≤n)
+  right<sum-inf a b (suc c , n) =
+    inj₁ (subst (suc c <_) (Nat.+-comm (suc c) (suc a))
+                (Nat.m<m+n (suc c) (s≤s z≤n)))
+
+  divide-inf-go : ∀ (a b : ℕ) (q : Ord<ω²)
+                → Acc _<ω²_ q → FiniteDivision (suc a , b) q
+  divide-inf-go a b q (acc smaller) with <ω²-trichotomous q (suc a , b)
+  ... | inj₁ q<p = division 0 q q<p (+ᵒ-identityˡ q)
+  ... | inj₂ (inj₁ q≡p) =
+    division 1 0ᵒ (inj₁ (s≤s z≤n))
+      (trans (+ᵒ-identityʳ ((suc a , b) *ⁿ 1))
+        (trans (*ⁿ-one (suc a , b)) (sym q≡p)))
+  ... | inj₂ (inj₂ p<q) with +ᵒ-right-difference (inj₁ p<q)
+  ...   | r , eq with divide-inf-go a b r
+                      (smaller (<ω²-respʳ eq (right<sum-inf a b r)))
+  ...     | division n rem rem<p rem-eq =
+    division (suc n) rem rem<p
+      (trans (cong (_+ᵒ rem) (sym (*ⁿ-sucˡ (suc a , b) n)))
+        (trans (+ᵒ-assoc (suc a , b) ((suc a , b) *ⁿ n) rem)
+          (trans (cong ((suc a , b) +ᵒ_) rem-eq) eq)))
+
+*ⁿ-divide-infinite : ∀ (a b : ℕ) (q : Ord<ω²) → FiniteDivision (suc a , b) q
+*ⁿ-divide-infinite a b q = divide-inf-go a b q (<ω²-wf q)
+
+private
+  ord-<-≤-trans : ∀ {x y z : Ord<ω²}
+             → x <ω² y → y <ω² z ⊎ y ≡ z → x <ω² z
+  ord-<-≤-trans x<y (inj₁ y<z) = <ω²-trans x<y y<z
+  ord-<-≤-trans x<y (inj₂ refl) = x<y
+
+  -- A bounded remainder never reaches the next multiple. Distinct indices
+  -- therefore occupy disjoint ordered blocks, for every positive divisor.
+  block-order : ∀ {p r s : Ord<ω²} {n m : ℕ}
+              → 0ᵒ <ω² p → r <ω² p → n < m
+              → ((p *ⁿ n) +ᵒ r) <ω² ((p *ⁿ m) +ᵒ s)
+  block-order {p} {r} {s} {n} {m} positive r<p n<m with Nat.<-cmp (suc n) m
+  ... | tri< sn<m _ _ =
+    ord-<-≤-trans (<ω²-trans (+ᵒ-monoʳ-< (p *ⁿ n) r<p)
+                       (*ⁿ-monoʳ-< {p = p} positive sn<m))
+              (+ᵒ-left≤sum (p *ⁿ m) s)
+  ... | tri≈ _ refl _ =
+    ord-<-≤-trans (+ᵒ-monoʳ-< (p *ⁿ n) r<p) (+ᵒ-left≤sum (p *ⁿ suc n) s)
+  ... | tri> _ _ m<sn = ⊥-elim (Nat.≤⇒≯ n<m m<sn)
+
+-- Uniqueness does not require the divisor to be infinite: for a positive
+-- finite divisor it also holds whenever a finite-quotient solution exists.
+*ⁿ-division-unique : ∀ {p q : Ord<ω²}
+                   → 0ᵒ <ω² p → (left right : FiniteDivision p q)
+                   → quotient left ≡ quotient right × remainder left ≡ remainder right
+*ⁿ-division-unique {p} positive (division n r r<p first) (division m s s<p second)
+  with Nat.<-cmp n m
+... | tri< n<m _ _ = ⊥-elim (<ω²-irrefl _
+  (<ω²-respʳ (sym (trans first (sym second)))
+    (block-order {p = p} {r = r} {s = s} {n = n} {m = m} positive r<p n<m)))
+... | tri≈ _ refl _ = refl , +ᵒ-cancelˡ (p *ⁿ n) (trans first (sym second))
+... | tri> _ _ m<n = ⊥-elim (<ω²-irrefl _
+  (<ω²-respʳ (trans first (sym second))
+    (block-order {p = p} {r = s} {s = r} {n = m} {m = n} positive s<p m<n)))
+
+-- The finite quotient restriction is real: finite multiples of a finite
+-- divisor plus a strictly smaller remainder cannot have a positive lead.
+*ⁿ-no-fin-div-inf : ∀ (b a n : ℕ) → ¬ FiniteDivision (0 , b) (suc a , n)
+*ⁿ-no-fin-div-inf b a n (division k (c , r) (inj₁ ()) eq)
+*ⁿ-no-fin-div-inf b a n (division k (zero , r) (inj₂ (refl , r<b)) eq)
+  with cong proj₁ (trans (sym (cong (_+ᵒ (0 , r)) (*ⁿ-fin b k))) eq)
+... | ()
 
 ------------------------------------------------------------------------
 -- The fragment is not closed under infinite multiplication

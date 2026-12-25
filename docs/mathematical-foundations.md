@@ -153,6 +153,25 @@ block, or the successor of its tail in the same block.
   trichotomy and asymmetry. The positivity hypotheses are necessary:
   a zero multiplier sends every base to zero, and the zero base sends
   every index to zero.
+  For an infinite divisor `p = (suc a , b)`, `*ⁿ-divide-infinite`
+  constructs a record `FiniteDivision p q` for every dividend in the
+  fragment. Its natural quotient `k` and ordinal remainder `r`
+  carry proofs that `r <ω² p` and `(p *ⁿ k) +ᵒ r ≡ q`.
+  Subtracting a right difference `p +ᵒ r = q` decreases the dividend
+  strictly, since the divisor has positive leading coefficient; the
+  algorithm uses `<ω²-wf`, not a termination axiom or a search bound.
+  The left-successor law `*ⁿ-sucˡ` and associativity assemble the
+  equation after each recursive step. For example, with `p = (2 , 5)`,
+  dividend `(4 , 1)` gives quotient 1 and remainder `(2 , 1)`,
+  while dividend `(4 , 9)` gives quotient 2 and remainder `(0 , 4)`.
+  In the first case the tail is too small to reach the next multiple.
+  The theorem `*ⁿ-division-unique` applies to every positive divisor
+  whenever a finite-quotient decomposition exists: bounded remainders
+  keep distinct multiples in strictly separated blocks, and left
+  cancellation handles equal indices. This is not a general ordinal
+  division operation; `*ⁿ-no-fin-div-inf` proves that a finite divisor
+  and finite quotient cannot decompose an infinite dividend with a
+  remainder strictly below the divisor.
   `no-ω·ω` proves the fragment cannot be extended this way:
   no element of it lies above every `(n , 0)`, so `ω · ω` has no
   representative below ω².
