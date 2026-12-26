@@ -21,8 +21,10 @@
 --
 -- With a positive leading divisor, finite quotient and bounded ordinal
 -- remainder are constructed by accessibility recursion on the dividend.
--- The two components are unique for every positive divisor whenever such
--- a decomposition exists.
+-- A positive finite divisor divides finite dividends using natural
+-- division, but cannot decompose an infinite dividend with a finite
+-- quotient. The complete finite-quotient existence test is decidable;
+-- both components are unique whenever a decomposition exists.
 --
 -- What is NOT available
 -- =====================
@@ -38,6 +40,7 @@ open import Sigma.Prelude
 open import Sigma.Ordinals.OmegaSquared
 open import Data.Nat.Properties as Nat
 open import Data.Nat.Base using (nonZero)
+open import Data.Nat.DivMod as Div using (_/_; _%_)
 open import Relation.Binary using (tri<; tri≈; tri>)
 open import Induction.WellFounded using (Acc; acc)
 
@@ -245,6 +248,21 @@ private
 *ⁿ-divide-infinite : ∀ (a b : ℕ) (q : Ord<ω²) → FiniteDivision (suc a , b) q
 *ⁿ-divide-infinite a b q = divide-inf-go a b q (<ω²-wf q)
 
+-- For two finite ordinals the decomposition is ordinary natural division.
+-- Transfer the standard library's Euclidean witnesses through the
+-- finite closed form; no second search or termination assumption.
+*ⁿ-divide-finite : ∀ (b n : ℕ) → FiniteDivision (0 , suc b) (0 , n)
+*ⁿ-divide-finite b n =
+  division k (0 , r) (inj₂ (refl , Div.m%n<n n d))
+    (trans (cong (_+ᵒ (0 , r)) (*ⁿ-fin d k))
+      (cong (λ x → 0 , x)
+        (trans (cong (_+ r) (Nat.*-comm d k))
+          (trans (Nat.+-comm (k * d) r) (sym (Div.m≡m%n+[m/n]*n n d))))))
+  where
+  d = suc b
+  k = n / d
+  r = n % d
+
 private
   ord-<-≤-trans : ∀ {x y z : Ord<ω²}
              → x <ω² y → y <ω² z ⊎ y ≡ z → x <ω² z
@@ -287,6 +305,25 @@ private
 *ⁿ-no-fin-div-inf b a n (division k (zero , r) (inj₂ (refl , r<b)) eq)
   with cong proj₁ (trans (sym (cong (_+ᵒ (0 , r)) (*ⁿ-fin b k))) eq)
 ... | ()
+
+-- A strict remainder bound is impossible for a zero divisor.
+*ⁿ-no-div-zero : ∀ (q : Ord<ω²) → ¬ FiniteDivision 0ᵒ q
+*ⁿ-no-div-zero q (division k (a , b) (inj₁ ()) eq)
+*ⁿ-no-div-zero q (division k (zero , b) (inj₂ (refl , ())) eq)
+
+-- Exhaustive constructive decision for the finite-quotient fragment.
+-- The failure branches carry refutations, not just a Boolean marker.
+*ⁿ-division? : ∀ (p q : Ord<ω²) → Dec (FiniteDivision p q)
+*ⁿ-division? (zero , zero) q = no (*ⁿ-no-div-zero q)
+*ⁿ-division? (zero , suc b) (zero , n) = yes (*ⁿ-divide-finite b n)
+*ⁿ-division? (zero , suc b) (suc a , n) = no (*ⁿ-no-fin-div-inf (suc b) a n)
+*ⁿ-division? (suc a , b) q = yes (*ⁿ-divide-infinite a b q)
+
+-- A computational view of the decision (proofs remain available above).
+finite-division-components : ∀ (p q : Ord<ω²) → Maybe (ℕ × Ord<ω²)
+finite-division-components p q with *ⁿ-division? p q
+... | yes d = just (division-components d)
+... | no _  = nothing
 
 ------------------------------------------------------------------------
 -- The fragment is not closed under infinite multiplication

@@ -602,3 +602,83 @@ test-div-fin-no-infinite = Mul.*ⁿ-no-fin-div-inf 3 0 0
 test-mult-left-successor :
   (2 , 5) +ᵒ ((2 , 5) Mul.*ⁿ 3) ≡ (2 , 5) Mul.*ⁿ 4
 test-mult-left-successor = Mul.*ⁿ-sucˡ (2 , 5) 3
+
+------------------------------------------------------------------------
+-- Complete finite-quotient decision across the finite/infinite split.
+
+test-div-fin-zero :
+  Mul.division-components (Mul.*ⁿ-divide-finite 2 0) ≡ (0 , (0 , 0))
+test-div-fin-zero = refl
+
+test-div-fin-below :
+  Mul.division-components (Mul.*ⁿ-divide-finite 8 7) ≡ (0 , (0 , 7))
+test-div-fin-below = refl
+
+test-div-fin-unit :
+  Mul.division-components (Mul.*ⁿ-divide-finite 0 29) ≡ (29 , (0 , 0))
+test-div-fin-unit = refl
+
+test-div-fin-equal :
+  Mul.division-components (Mul.*ⁿ-divide-finite 6 7) ≡ (1 , (0 , 0))
+test-div-fin-equal = refl
+
+test-div-fin-exact :
+  Mul.division-components (Mul.*ⁿ-divide-finite 4 35) ≡ (7 , (0 , 0))
+test-div-fin-exact = refl
+
+test-div-fin-remainder :
+  Mul.division-components (Mul.*ⁿ-divide-finite 6 48) ≡ (6 , (0 , 6))
+test-div-fin-remainder = refl
+
+test-div-fin-large :
+  Mul.division-components (Mul.*ⁿ-divide-finite 96 12345) ≡ (127 , (0 , 26))
+test-div-fin-large = refl
+
+test-div-fin-equation :
+  ((0 , 7) Mul.*ⁿ 6) +ᵒ (0 , 6) ≡ (0 , 48)
+test-div-fin-equation = Mul.equation (Mul.*ⁿ-divide-finite 6 48)
+
+test-div-fin-bound : (0 , 6) <ω² (0 , 7)
+test-div-fin-bound = Mul.bounded (Mul.*ⁿ-divide-finite 6 48)
+
+test-div-fin-computed-unique :
+  Mul.quotient (Mul.*ⁿ-divide-finite 2 7) ≡ 2
+  × Mul.remainder (Mul.*ⁿ-divide-finite 2 7) ≡ (0 , 1)
+test-div-fin-computed-unique =
+  Mul.*ⁿ-division-unique (inj₂ (refl , s≤s z≤n))
+    (Mul.*ⁿ-divide-finite 2 7)
+    (Mul.division 2 (0 , 1) (inj₂ (refl , s≤s (s≤s z≤n))) refl)
+
+test-div-zero-no-zero : ¬ Mul.FiniteDivision (0 , 0) (0 , 0)
+test-div-zero-no-zero = Mul.*ⁿ-no-div-zero (0 , 0)
+
+test-div-zero-no-inf : ¬ Mul.FiniteDivision (0 , 0) (3 , 5)
+test-div-zero-no-inf = Mul.*ⁿ-no-div-zero (3 , 5)
+
+test-div-decision-zero-zero :
+  Mul.finite-division-components (0 , 0) (0 , 0) ≡ nothing
+test-div-decision-zero-zero = refl
+
+test-div-decision-zero-positive :
+  Mul.finite-division-components (0 , 0) (0 , 3) ≡ nothing
+test-div-decision-zero-positive = refl
+
+test-div-decision-zero-infinite :
+  Mul.finite-division-components (0 , 0) (1 , 3) ≡ nothing
+test-div-decision-zero-infinite = refl
+
+test-div-decision-finite-infinite :
+  Mul.finite-division-components (0 , 2) (1 , 0) ≡ nothing
+test-div-decision-finite-infinite = refl
+
+test-div-decision-finite-finite :
+  Mul.finite-division-components (0 , 7) (0 , 48) ≡ just (6 , (0 , 6))
+test-div-decision-finite-finite = refl
+
+test-div-decision-infinite-finite :
+  Mul.finite-division-components (1 , 8) (0 , 99) ≡ just (0 , (0 , 99))
+test-div-decision-infinite-finite = refl
+
+test-div-decision-infinite-infinite :
+  Mul.finite-division-components (2 , 5) (4 , 1) ≡ just (1 , (2 , 1))
+test-div-decision-infinite-infinite = refl

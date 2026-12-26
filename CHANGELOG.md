@@ -8,6 +8,16 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Ordinals.Multiples`: lift natural quotient and remainder
+  witnesses for positive finite divisors and finite dividends through
+  the ordinal multiplication closed form. Prove the zero-divisor
+  obstruction and expose the constructive decision for every pair
+  below ω², with evidence of a decomposition or its impossibility.
+  Nineteen ground checks and three interaction evaluations exercise
+  all branches, including zero, exact and nonexact division, and
+  uniqueness against a separately constructed witness. The quotient
+  remains finite; no new axioms or infinite products.
+
 - `Sigma.Ordinals.Multiples`: construct a finite quotient and strictly
   bounded ordinal remainder for any dividend with an infinite divisor
   below ω². The algorithm decreases the dividend by its right difference

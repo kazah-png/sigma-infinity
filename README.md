@@ -114,7 +114,8 @@ docs/                        architecture · mathematical-foundations
 | finite right factors compose associatively (`*ⁿ-assoc`), but multiplication over an ordinal sum is not right-distributive (`*ⁿ-¬distribʳ`) | `Ordinals.Multiples` |
 | positive finite right factors preserve and reflect strict base order (`*ⁿ-monoˡ-<`, `*ⁿ-reflectˡ-<`); a positive base similarly orders the finite indices (`*ⁿ-monoʳ-<`, `*ⁿ-reflectʳ-<`) | `Ordinals.Multiples` |
 | a divisor with positive leading coefficient gives a finite quotient and a strictly bounded ordinal remainder; every positive divisor has unique components when such a decomposition exists (`*ⁿ-divide-infinite`, `*ⁿ-division-unique`) | `Ordinals.Multiples` |
-| no finite multiple plus bounded remainder of a finite divisor can reach an infinite dividend (`*ⁿ-no-fin-div-inf`) | `Ordinals.Multiples` |
+| finite dividends with positive finite divisors have natural quotient and remainder (`*ⁿ-divide-finite`); the exact finite-quotient existence decision for all pairs returns a witness or refutation (`*ⁿ-division?`) | `Ordinals.Multiples` |
+| no finite multiple plus bounded remainder of a finite divisor can reach an infinite dividend, and no remainder can be strictly below a zero divisor (`*ⁿ-no-fin-div-inf`, `*ⁿ-no-div-zero`) | `Ordinals.Multiples` |
 | `ω · ω` is **unrepresentable** below ω²: no fragment element lies above every `(n , 0)` (`no-ω·ω`) | `Ordinals.Multiples` |
 | `k ↦ (a , k)` is cofinal below `(suc a , 0)` | `Ordinals.OmegaSquared` |
 | tape movement preserves content (`moveR-moveL-*`) | `Computability.Tape` |
@@ -261,7 +262,7 @@ after five steps it has stopped (`nothing`).  The spinner, by contrast,
 returns the *same* configuration after 1000 steps — a bounded observation.
 The unbounded statement is the theorem `spin-¬halts`.
 
-`agda/Sigma/Tests/Runnable.agda` contains 99 ground checks, including closed
+`agda/Sigma/Tests/Runnable.agda` contains 118 ground checks, including closed
 equalities proved by `refl` and instances of general theorems, so type
 checking that module *is* running them: halting at step
 5, halting state after step 4, head on the end marker, three visited cells,
@@ -277,7 +278,7 @@ quotients, remainders and equation witnesses.
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
 | **Type checked** | 48 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` and `Sigma/Tests/Traces.agda` |
-| **Tested** | 99 ground tests (type-checked proofs) + 18 evaluated expressions (harness) |
+| **Tested** | 118 ground tests (type-checked proofs) + 21 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals < ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |
 | **Planned** | Cantor normal form, ε₀, relative computability, Windows CI — `docs/roadmap.md` |

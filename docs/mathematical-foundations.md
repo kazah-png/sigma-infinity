@@ -172,6 +172,22 @@ block, or the successor of its tail in the same block.
   division operation; `*ⁿ-no-fin-div-inf` proves that a finite divisor
   and finite quotient cannot decompose an infinite dividend with a
   remainder strictly below the divisor.
+  For finite `p = (0 , suc b)` and `q = (0 , n)`,
+  `*ⁿ-divide-finite` instead lifts the standard library's natural
+  quotient `n / suc b` and remainder `n % suc b` through the
+  finite multiplication closed form. The natural Euclidean identity
+  and strict remainder bound supply the two proof fields. No
+  additional postulate or recursion principle is needed.
+  `*ⁿ-no-div-zero` rules out a strict remainder below zero for any
+  dividend. The four cases therefore give a complete constructive
+  decision `*ⁿ-division? p q : Dec (FiniteDivision p q)`:
+  yes for infinite divisors, yes for positive finite divisors with
+  finite dividends, no for zero divisors, and no for positive
+  finite divisors with infinite dividends. A negative decision
+  carries a proof of impossibility. The computational projection
+  `finite-division-components` returns the quotient/remainder pair
+  inside `just` or `nothing` in the impossible cases; this is only
+  a decision for finite quotients within the existing fragment.
   `no-ω·ω` proves the fragment cannot be extended this way:
   no element of it lies above every `(n , 0)`, so `ω · ω` has no
   representative below ω².
