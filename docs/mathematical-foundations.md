@@ -188,6 +188,25 @@ block, or the successor of its tail in the same block.
   `finite-division-components` returns the quotient/remainder pair
   inside `just` or `nothing` in the impossible cases; this is only
   a decision for finite quotients within the existing fragment.
+  For each witness with quotient `k`, the interval
+  `p *ⁿ k ≤ q < p *ⁿ (suc k)` is proved by
+  `*ⁿ-division-lower` and `*ⁿ-division-upper`. The non-strict
+  ordinal comparison here is the sum of strict order and equality.
+  Conversely, `*ⁿ-division-from-bounds` constructs the right
+  difference from the lower bound and reflects the upper bound
+  through addition by the fixed multiple. It returns a dependent
+  pair: a division witness and proof that its quotient is exactly
+  the supplied index. No independent positivity assumption is needed
+  for the interval construction; `*ⁿ-division-positive` derives
+  positivity from any valid witness. For two witnesses with the
+  same divisor, `*ⁿ-division-index-<` proves that a strictly
+  increasing quotient gives a strictly increasing dividend, and
+  `*ⁿ-division-mono` proves the complementary nondecreasing
+  quotient property for ordered dividends. A dividend can increase
+  inside its block without changing the quotient. In particular,
+  the interval for `p = (2 , 5)`, `q = (4 , 1)` is
+  `(2 , 5) ≤ q < (4 , 5)` and the reconstructed remainder
+  is `(2 , 1)`, not a natural tail.
   `no-ω·ω` proves the fragment cannot be extended this way:
   no element of it lies above every `(n , 0)`, so `ω · ω` has no
   representative below ω².

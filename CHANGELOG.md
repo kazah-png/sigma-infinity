@@ -8,6 +8,15 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Ordinals.Multiples`: characterize finite-quotient witnesses by
+  consecutive ordinal multiples and construct a witness with a requested
+  quotient from the two interval bounds. Derive divisor positivity from
+  a witness, strict dividend order from strict quotient order, and
+  nondecreasing quotients for ordered dividends. Seventeen ground
+  checks and two interaction evaluations include independent floor
+  reconstruction, exact lower endpoints, infinite remainders and
+  same-block monotonicity. No extension of the ordinal fragment.
+
 - `Sigma.Ordinals.Multiples`: lift natural quotient and remainder
   witnesses for positive finite divisors and finite dividends through
   the ordinal multiplication closed form. Prove the zero-divisor

@@ -682,3 +682,96 @@ test-div-decision-infinite-finite = refl
 test-div-decision-infinite-infinite :
   Mul.finite-division-components (2 , 5) (4 , 1) ≡ just (1 , (2 , 1))
 test-div-decision-infinite-infinite = refl
+
+------------------------------------------------------------------------
+-- Quotient floor bounds and the converse construction.
+
+import Data.Nat.Properties as Nat
+
+test-div-lower-exact : (0 , 35) <ω² (0 , 35) ⊎ (0 , 35) ≡ (0 , 35)
+test-div-lower-exact = Mul.*ⁿ-division-lower (Mul.*ⁿ-divide-finite 4 35)
+
+test-div-lower-previous-block : (2 , 5) <ω² (4 , 1) ⊎ (2 , 5) ≡ (4 , 1)
+test-div-lower-previous-block =
+  Mul.*ⁿ-division-lower (Mul.*ⁿ-divide-infinite 1 5 (4 , 1))
+
+test-div-upper-finite : (0 , 48) <ω² (0 , 49)
+test-div-upper-finite = Mul.*ⁿ-division-upper (Mul.*ⁿ-divide-finite 6 48)
+
+test-div-upper-previous-block : (4 , 1) <ω² (4 , 5)
+test-div-upper-previous-block =
+  Mul.*ⁿ-division-upper (Mul.*ⁿ-divide-infinite 1 5 (4 , 1))
+
+test-div-upper-zero-index : (0 , 99) <ω² (1 , 8)
+test-div-upper-zero-index =
+  Mul.*ⁿ-division-upper (Mul.*ⁿ-divide-infinite 0 8 (0 , 99))
+
+-- Construct independent witnesses from floor intervals, not from either
+-- algorithm. In particular the infinite remainder is not a natural tail.
+from-bounds-finite : Σ (Mul.FiniteDivision (0 , 7) (0 , 48))
+                       (λ d → Mul.quotient d ≡ 6)
+from-bounds-finite = Mul.*ⁿ-division-from-bounds (0 , 7) (0 , 48) 6
+  (inj₁ (inj₂ (refl , Nat.m≤m+n 43 5)))
+  (inj₂ (refl , Nat.≤-refl))
+
+from-bounds-previous : Σ (Mul.FiniteDivision (2 , 5) (4 , 1))
+                         (λ d → Mul.quotient d ≡ 1)
+from-bounds-previous = Mul.*ⁿ-division-from-bounds (2 , 5) (4 , 1) 1
+  (inj₁ (inj₁ (s≤s (s≤s (s≤s z≤n)))))
+  (inj₂ (refl , Nat.m≤m+n 2 3))
+
+from-bounds-exact : Σ (Mul.FiniteDivision (2 , 5) (6 , 5))
+                      (λ d → Mul.quotient d ≡ 3)
+from-bounds-exact = Mul.*ⁿ-division-from-bounds (2 , 5) (6 , 5) 3
+  (inj₂ refl)
+  (inj₁ (Nat.m≤m+n 7 1))
+
+from-bounds-zero : Σ (Mul.FiniteDivision (1 , 8) (0 , 99))
+                     (λ d → Mul.quotient d ≡ 0)
+from-bounds-zero = Mul.*ⁿ-division-from-bounds (1 , 8) (0 , 99) 0
+  (inj₁ (inj₂ (refl , s≤s z≤n))) (inj₁ (s≤s z≤n))
+
+test-div-floor-finite : Mul.division-components (proj₁ from-bounds-finite) ≡ (6 , (0 , 6))
+test-div-floor-finite = refl
+
+test-div-floor-previous : Mul.division-components (proj₁ from-bounds-previous) ≡ (1 , (2 , 1))
+test-div-floor-previous = refl
+
+test-div-floor-exact : Mul.division-components (proj₁ from-bounds-exact) ≡ (3 , (0 , 0))
+test-div-floor-exact = refl
+
+test-div-floor-zero : Mul.division-components (proj₁ from-bounds-zero) ≡ (0 , (0 , 99))
+test-div-floor-zero = refl
+
+test-div-floor-index : Mul.quotient (proj₁ from-bounds-previous) ≡ 1
+test-div-floor-index = proj₂ from-bounds-previous
+
+test-div-floor-unique :
+  Mul.quotient (proj₁ from-bounds-previous) ≡ Mul.quotient (Mul.*ⁿ-divide-infinite 1 5 (4 , 1))
+  × Mul.remainder (proj₁ from-bounds-previous) ≡ Mul.remainder (Mul.*ⁿ-divide-infinite 1 5 (4 , 1))
+test-div-floor-unique =
+  Mul.*ⁿ-division-unique (Mul.*ⁿ-division-positive (proj₁ from-bounds-previous))
+    (proj₁ from-bounds-previous) (Mul.*ⁿ-divide-infinite 1 5 (4 , 1))
+
+test-div-positive-finite : Mul.0ᵒ <ω² (0 , 7)
+test-div-positive-finite = Mul.*ⁿ-division-positive (proj₁ from-bounds-finite)
+
+test-div-positive-infinite : Mul.0ᵒ <ω² (2 , 5)
+test-div-positive-infinite = Mul.*ⁿ-division-positive (proj₁ from-bounds-previous)
+
+test-div-index-order : (4 , 1) <ω² (6 , 5)
+test-div-index-order = Mul.*ⁿ-division-index-< (proj₁ from-bounds-previous)
+  (proj₁ from-bounds-exact) (s≤s (s≤s z≤n))
+
+test-div-mono-cross-boundary : 1 ≤ 2
+test-div-mono-cross-boundary = Mul.*ⁿ-division-mono (proj₁ from-bounds-previous)
+  (Mul.*ⁿ-divide-infinite 1 5 (4 , 5)) (inj₁ (inj₂ (refl , s≤s (s≤s z≤n))))
+
+test-div-mono-same-block : 6 ≤ 6
+test-div-mono-same-block = Mul.*ⁿ-division-mono (Mul.*ⁿ-divide-finite 6 42)
+  (proj₁ from-bounds-finite)
+  (inj₁ (inj₂ (refl , Nat.m≤m+n 43 5)))
+
+test-div-mono-equal : 1 ≤ 1
+test-div-mono-equal = Mul.*ⁿ-division-mono (proj₁ from-bounds-previous)
+  (Mul.*ⁿ-divide-infinite 1 5 (4 , 1)) (inj₂ refl)

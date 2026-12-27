@@ -74,6 +74,12 @@ EVALUATIONS = [
     ("Sigma/Ordinals/Multiples.agda",
      "finite-division-components (0 , 7) (1 , 0)",
      ["nothing"]),
+    ("Sigma/Tests/Runnable.agda",
+     "Mul.division-components (proj₁ from-bounds-finite)",
+     ["6 , 0 , 6"]),
+    ("Sigma/Tests/Runnable.agda",
+     "Mul.division-components (proj₁ from-bounds-previous)",
+     ["1 , 2 , 1"]),
     ("Sigma/Examples/QueryMachine.agda", "R.run always-yes 2 (ask , input)",
      ["stop", "mrk ∷ mrk ∷ []", "mrk"]),
     # The data behind the README figures (`scripts/gen-figures.py` reads the

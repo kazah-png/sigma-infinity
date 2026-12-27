@@ -311,6 +311,61 @@ private
 *ⁿ-no-div-zero q (division k (a , b) (inj₁ ()) eq)
 *ⁿ-no-div-zero q (division k (zero , b) (inj₂ (refl , ())) eq)
 
+------------------------------------------------------------------------
+-- Quotients as ordered blocks of consecutive finite multiples
+
+-- The two inequalities follow directly from the proof fields, even
+-- without a separately supplied positivity hypothesis.
+*ⁿ-division-lower : ∀ {p q : Ord<ω²} (d : FiniteDivision p q)
+                  → (p *ⁿ quotient d) <ω² q ⊎ (p *ⁿ quotient d) ≡ q
+*ⁿ-division-lower {p} {q} (division n r _ eq) =
+  +ᵒ-right-difference-order {p = p *ⁿ n} {q = q} {r = r} eq
+
+*ⁿ-division-upper : ∀ {p q : Ord<ω²} (d : FiniteDivision p q)
+                  → q <ω² (p *ⁿ suc (quotient d))
+*ⁿ-division-upper {p} (division n r r<p eq) =
+  <ω²-respˡ eq (+ᵒ-monoʳ-< (p *ⁿ n) {q = r} {r = p} r<p)
+
+-- Conversely, the lower bound constructs the right difference, and
+-- the upper bound reflects through the fixed left summand. The result
+-- retains the requested index, not just some existential quotient.
+*ⁿ-division-from-bounds : ∀ (p q : Ord<ω²) (n : ℕ)
+                       → (p *ⁿ n) <ω² q ⊎ (p *ⁿ n) ≡ q
+                       → q <ω² (p *ⁿ suc n)
+                       → Σ (FiniteDivision p q) (λ d → quotient d ≡ n)
+*ⁿ-division-from-bounds p q n lower upper
+  with +ᵒ-right-difference {p = p *ⁿ n} {q = q} lower
+... | r , eq = division n r
+    (+ᵒ-reflectʳ-< (p *ⁿ n) {q = r} {r = p} (<ω²-respˡ (sym eq) upper))
+    eq , refl
+
+-- A witness alone rules out zero as divisor.
+*ⁿ-division-positive : ∀ {p q : Ord<ω²} → FiniteDivision p q → 0ᵒ <ω² p
+*ⁿ-division-positive {zero , zero} {q} d = ⊥-elim (*ⁿ-no-div-zero q d)
+*ⁿ-division-positive {zero , suc b} _ = inj₂ (refl , s≤s z≤n)
+*ⁿ-division-positive {suc a , b} _ = inj₁ (s≤s z≤n)
+
+-- Increasing a finite quotient strictly increases the dividend.
+*ⁿ-division-index-< : ∀ {p q t : Ord<ω²}
+                    → (d : FiniteDivision p q) (e : FiniteDivision p t)
+                    → quotient d < quotient e → q <ω² t
+*ⁿ-division-index-< {p} d@(division n r r<p eq) (division m s _ eq′) n<m =
+  <ω²-respʳ eq′ (<ω²-respˡ eq
+    (block-order {p = p} {r = r} {s = s} {n = n} {m = m}
+      (*ⁿ-division-positive d) r<p n<m))
+
+-- Ordered dividends cannot have decreasing indices, although a strict
+-- increase inside a block need not change the quotient.
+*ⁿ-division-mono : ∀ {p q t : Ord<ω²}
+                 → (d : FiniteDivision p q) (e : FiniteDivision p t)
+                 → q <ω² t ⊎ q ≡ t → quotient d ≤ quotient e
+*ⁿ-division-mono d e ordered with Nat.<-cmp (quotient d) (quotient e)
+... | tri< n<m _ _ = Nat.<⇒≤ n<m
+... | tri≈ _ refl _ = Nat.≤-refl
+... | tri> _ _ m<n with ordered
+...   | inj₁ q<t = ⊥-elim (<ω²-asym q<t (*ⁿ-division-index-< e d m<n))
+...   | inj₂ refl = ⊥-elim (<ω²-irrefl _ (*ⁿ-division-index-< e d m<n))
+
 -- Exhaustive constructive decision for the finite-quotient fragment.
 -- The failure branches carry refutations, not just a Boolean marker.
 *ⁿ-division? : ∀ (p q : Ord<ω²) → Dec (FiniteDivision p q)
