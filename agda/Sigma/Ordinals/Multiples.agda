@@ -366,6 +366,61 @@ private
 ...   | inj₁ q<t = ⊥-elim (<ω²-asym q<t (*ⁿ-division-index-< e d m<n))
 ...   | inj₂ refl = ⊥-elim (<ω²-irrefl _ (*ⁿ-division-index-< e d m<n))
 
+-- Inside one block, addition by the common multiple embeds remainder
+-- order. Both directions also hold when the remainder is infinite.
+*ⁿ-division-remainder-< : ∀ {p q t : Ord<ω²}
+                        → (d : FiniteDivision p q) (e : FiniteDivision p t)
+                        → quotient d ≡ quotient e
+                        → remainder d <ω² remainder e → q <ω² t
+*ⁿ-division-remainder-< {p} (division n r _ eq) (division .n s _ eq′) refl r<s =
+  <ω²-respʳ eq′ (<ω²-respˡ eq (+ᵒ-monoʳ-< (p *ⁿ n) {q = r} {r = s} r<s))
+
+*ⁿ-division-remainder-reflect : ∀ {p q t : Ord<ω²}
+                              → (d : FiniteDivision p q) (e : FiniteDivision p t)
+                              → quotient d ≡ quotient e
+                              → q <ω² t → remainder d <ω² remainder e
+*ⁿ-division-remainder-reflect {p} (division n r _ eq) (division .n s _ eq′) refl q<t =
+  +ᵒ-reflectʳ-< (p *ⁿ n) {q = r} {r = s}
+    (<ω²-respʳ (sym eq′) (<ω²-respˡ (sym eq) q<t))
+
+-- The two components, ordered lexicographically, now characterize
+-- strict order of the original dividends. Remainders alone need not
+-- be monotone across a boundary (they can reset to zero).
+*ⁿ-division-lex-< : ∀ {p q t : Ord<ω²}
+                 → (d : FiniteDivision p q) (e : FiniteDivision p t)
+                 → (quotient d < quotient e
+                    ⊎ (quotient d ≡ quotient e × remainder d <ω² remainder e))
+                 → q <ω² t
+*ⁿ-division-lex-< d e (inj₁ n<m) = *ⁿ-division-index-< d e n<m
+*ⁿ-division-lex-< d e (inj₂ (same , r<s)) = *ⁿ-division-remainder-< d e same r<s
+
+*ⁿ-division-lex-reflect : ∀ {p q t : Ord<ω²}
+                       → (d : FiniteDivision p q) (e : FiniteDivision p t)
+                       → q <ω² t
+                       → quotient d < quotient e
+                         ⊎ (quotient d ≡ quotient e × remainder d <ω² remainder e)
+*ⁿ-division-lex-reflect d e q<t with Nat.<-cmp (quotient d) (quotient e)
+... | tri< n<m _ _ = inj₁ n<m
+... | tri≈ _ same _ = inj₂ (same , *ⁿ-division-remainder-reflect d e same q<t)
+... | tri> _ _ m<n = ⊥-elim (<ω²-asym q<t (*ⁿ-division-index-< e d m<n))
+
+-- Reconstruction is injective on the components, not on the proof
+-- fields of a witness. Equality in either direction uses no extra
+-- positivity assumption: a valid witness already entails positivity.
+*ⁿ-division-components-equal : ∀ {p q t : Ord<ω²}
+                              → (d : FiniteDivision p q) (e : FiniteDivision p t)
+                              → quotient d ≡ quotient e × remainder d ≡ remainder e
+                              → q ≡ t
+*ⁿ-division-components-equal (division n r _ eq) (division .n .r _ eq′)
+  (refl , refl) = trans (sym eq) eq′
+
+*ⁿ-division-equal-components : ∀ {p q t : Ord<ω²}
+                              → (d : FiniteDivision p q) (e : FiniteDivision p t)
+                              → q ≡ t
+                              → quotient d ≡ quotient e × remainder d ≡ remainder e
+*ⁿ-division-equal-components d e refl =
+  *ⁿ-division-unique (*ⁿ-division-positive d) d e
+
 -- Exhaustive constructive decision for the finite-quotient fragment.
 -- The failure branches carry refutations, not just a Boolean marker.
 *ⁿ-division? : ∀ (p q : Ord<ω²) → Dec (FiniteDivision p q)

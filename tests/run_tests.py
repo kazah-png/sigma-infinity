@@ -80,6 +80,12 @@ EVALUATIONS = [
     ("Sigma/Tests/Runnable.agda",
      "Mul.division-components (proj₁ from-bounds-previous)",
      ["1 , 2 , 1"]),
+    ("Sigma/Tests/Runnable.agda",
+     "division-order-branch (Mul.*ⁿ-division-lex-reflect division-previous-start (proj₁ from-bounds-previous) test-div-lex-same-block)",
+     ["false"]),
+    ("Sigma/Tests/Runnable.agda",
+     "division-order-branch (Mul.*ⁿ-division-lex-reflect (proj₁ from-bounds-previous) division-boundary test-div-lex-next-block)",
+     ["true"]),
     ("Sigma/Examples/QueryMachine.agda", "R.run always-yes 2 (ask , input)",
      ["stop", "mrk ∷ mrk ∷ []", "mrk"]),
     # The data behind the README figures (`scripts/gen-figures.py` reads the

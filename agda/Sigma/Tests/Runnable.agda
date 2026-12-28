@@ -775,3 +775,87 @@ test-div-mono-same-block = Mul.*ⁿ-division-mono (Mul.*ⁿ-divide-finite 6 42)
 test-div-mono-equal : 1 ≤ 1
 test-div-mono-equal = Mul.*ⁿ-division-mono (proj₁ from-bounds-previous)
   (Mul.*ⁿ-divide-infinite 1 5 (4 , 1)) (inj₂ refl)
+
+------------------------------------------------------------------------
+-- Fixed-divisor division is a lexicographic representation of the
+-- dividend, including comparisons inside a block with infinite remainders.
+
+division-previous-start : Mul.FiniteDivision (2 , 5) (4 , 0)
+division-previous-start = Mul.division 1 (2 , 0)
+  (inj₂ (refl , s≤s z≤n)) refl
+
+division-boundary : Mul.FiniteDivision (2 , 5) (4 , 5)
+division-boundary = Mul.division 2 (0 , 0)
+  (inj₁ (s≤s z≤n)) refl
+
+test-div-remainder-finite-order : (0 , 42) <ω² (0 , 48)
+test-div-remainder-finite-order =
+  Mul.*ⁿ-division-remainder-< (Mul.*ⁿ-divide-finite 6 42)
+    (proj₁ from-bounds-finite) refl (inj₂ (refl , s≤s z≤n))
+
+test-div-remainder-finite-reflect : (0 , 0) <ω² (0 , 6)
+test-div-remainder-finite-reflect =
+  Mul.*ⁿ-division-remainder-reflect (Mul.*ⁿ-divide-finite 6 42)
+    (proj₁ from-bounds-finite) refl test-div-remainder-finite-order
+
+test-div-remainder-infinite-order : (4 , 0) <ω² (4 , 1)
+test-div-remainder-infinite-order =
+  Mul.*ⁿ-division-remainder-< division-previous-start
+    (proj₁ from-bounds-previous) refl (inj₂ (refl , s≤s z≤n))
+
+test-div-remainder-infinite-reflect : (2 , 0) <ω² (2 , 1)
+test-div-remainder-infinite-reflect =
+  Mul.*ⁿ-division-remainder-reflect division-previous-start
+    (proj₁ from-bounds-previous) refl test-div-remainder-infinite-order
+
+test-div-lex-same-block : (4 , 0) <ω² (4 , 1)
+test-div-lex-same-block =
+  Mul.*ⁿ-division-lex-< division-previous-start (proj₁ from-bounds-previous)
+    (inj₂ (refl , test-div-remainder-infinite-reflect))
+
+test-div-lex-next-block : (4 , 1) <ω² (4 , 5)
+test-div-lex-next-block =
+  Mul.*ⁿ-division-lex-< (proj₁ from-bounds-previous) division-boundary
+    (inj₁ (s≤s (s≤s z≤n)))
+
+test-div-remainder-reset :
+  Mul.remainder division-boundary <ω² Mul.remainder (proj₁ from-bounds-previous)
+test-div-remainder-reset = inj₁ (s≤s z≤n)
+
+-- Inspect the actual branch produced by the constructive reflection.
+-- true means the quotient increased; false means only the remainder did.
+division-order-branch : ∀ {A B : Set} → A ⊎ B → Bool
+division-order-branch (inj₁ _) = true
+division-order-branch (inj₂ _) = false
+
+test-div-lex-reflect-same :
+  division-order-branch (Mul.*ⁿ-division-lex-reflect division-previous-start
+    (proj₁ from-bounds-previous) test-div-lex-same-block) ≡ false
+test-div-lex-reflect-same = refl
+
+test-div-lex-reflect-cross :
+  division-order-branch (Mul.*ⁿ-division-lex-reflect (proj₁ from-bounds-previous)
+    division-boundary test-div-lex-next-block) ≡ true
+test-div-lex-reflect-cross = refl
+
+test-div-lex-equal-components :
+  Mul.quotient division-boundary ≡ Mul.quotient (Mul.*ⁿ-divide-infinite 1 5 (4 , 5))
+  × Mul.remainder division-boundary ≡ Mul.remainder (Mul.*ⁿ-divide-infinite 1 5 (4 , 5))
+test-div-lex-equal-components =
+  Mul.*ⁿ-division-equal-components division-boundary
+    (Mul.*ⁿ-divide-infinite 1 5 (4 , 5)) refl
+
+test-div-lex-components-equal : (4 , 5) ≡ (4 , 5)
+test-div-lex-components-equal =
+  Mul.*ⁿ-division-components-equal division-boundary
+    (Mul.*ⁿ-divide-infinite 1 5 (4 , 5)) test-div-lex-equal-components
+
+test-div-remainder-zero-index : (0 , 99) <ω² (1 , 0)
+test-div-remainder-zero-index =
+  Mul.*ⁿ-division-remainder-< (Mul.*ⁿ-divide-infinite 1 5 (0 , 99))
+    (Mul.*ⁿ-divide-infinite 1 5 (1 , 0)) refl (inj₁ (s≤s z≤n))
+
+test-div-remainder-zero-index-reflect : (0 , 99) <ω² (1 , 0)
+test-div-remainder-zero-index-reflect =
+  Mul.*ⁿ-division-remainder-reflect (Mul.*ⁿ-divide-infinite 1 5 (0 , 99))
+    (Mul.*ⁿ-divide-infinite 1 5 (1 , 0)) refl test-div-remainder-zero-index

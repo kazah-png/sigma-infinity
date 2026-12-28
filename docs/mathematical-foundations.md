@@ -206,7 +206,21 @@ block, or the successor of its tail in the same block.
   inside its block without changing the quotient. In particular,
   the interval for `p = (2 , 5)`, `q = (4 , 1)` is
   `(2 , 5) ≤ q < (4 , 5)` and the reconstructed remainder
-  is `(2 , 1)`, not a natural tail.
+  is `(2 , 1)`, not a natural tail. Within a common quotient block,
+  `*ⁿ-division-remainder-<` and `*ⁿ-division-remainder-reflect`
+  transfer strict order between dividends and their remainders in both
+  directions, by adding or cancelling the fixed left multiple.
+  Consequently `*ⁿ-division-lex-<` and `*ⁿ-division-lex-reflect`
+  characterize strict dividend order by the lexicographic sum
+  `k < l ⊎ (k ≡ l × r <ω² s)`, where `(k , r)` and `(l , s)`
+  are valid components for the same divisor. The remainder alone
+  is not monotone across blocks: for `p = (2 , 5)` the dividend
+  increases from `(4 , 1)` to `(4 , 5)` as the remainder falls from
+  `(2 , 1)` to zero. The two equality theorems
+  `*ⁿ-division-components-equal` and `*ⁿ-division-equal-components`
+  characterize equality of dividends by equality of the components,
+  without asserting equality of the witness proof fields or requiring
+  a separate positivity premise.
   `no-ω·ω` proves the fragment cannot be extended this way:
   no element of it lies above every `(n , 0)`, so `ω · ω` has no
   representative below ω².

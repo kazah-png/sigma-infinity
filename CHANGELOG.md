@@ -8,6 +8,15 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Ordinals.Multiples`: characterize strict dividend order for a
+  fixed divisor by lexicographic order of quotient and remainder, with
+  both directions proved. Inside a block, remainder order is preserved
+  and reflected; across blocks the remainder can reset. Characterize
+  equality by equality of both components, independent of proof fields.
+  Thirteen ground checks and two interaction evaluations include finite,
+  infinite and zero-index remainders, the boundary reset and both
+  constructive comparison branches. No new axioms or ordinal operations.
+
 - `Sigma.Ordinals.Multiples`: characterize finite-quotient witnesses by
   consecutive ordinal multiples and construct a witness with a requested
   quotient from the two interval bounds. Derive divisor positivity from
