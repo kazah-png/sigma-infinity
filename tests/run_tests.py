@@ -86,6 +86,12 @@ EVALUATIONS = [
     ("Sigma/Tests/Runnable.agda",
      "division-order-branch (Mul.*ⁿ-division-lex-reflect (proj₁ from-bounds-previous) division-boundary test-div-lex-next-block)",
      ["true"]),
+    ("Sigma/Tests/Runnable.agda", "Mul.division-components shifted-finite",
+     ["9 , 0 , 6"]),
+    ("Sigma/Tests/Runnable.agda", "Mul.division-components shifted-infinite",
+     ["4 , 2 , 1"]),
+    ("Sigma/Tests/Runnable.agda", "Mul.division-components unshifted-infinite",
+     ["1 , 2 , 1"]),
     ("Sigma/Examples/QueryMachine.agda", "R.run always-yes 2 (ask , input)",
      ["stop", "mrk ∷ mrk ∷ []", "mrk"]),
     # The data behind the README figures (`scripts/gen-figures.py` reads the

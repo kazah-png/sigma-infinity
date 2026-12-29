@@ -859,3 +859,63 @@ test-div-remainder-zero-index-reflect : (0 , 99) <ω² (1 , 0)
 test-div-remainder-zero-index-reflect =
   Mul.*ⁿ-division-remainder-reflect (Mul.*ⁿ-divide-infinite 1 5 (0 , 99))
     (Mul.*ⁿ-divide-infinite 1 5 (1 , 0)) refl test-div-remainder-zero-index
+
+------------------------------------------------------------------------
+-- Left translation by a fixed multiple, including a zero index
+-- and an infinite remainder which absorbs the multiple's finite tail.
+
+shifted-finite : Mul.FiniteDivision (0 , 7) (0 , 69)
+shifted-finite = Mul.*ⁿ-division-shift 3 (proj₁ from-bounds-finite)
+
+shifted-infinite : Mul.FiniteDivision (2 , 5) (10 , 1)
+shifted-infinite = Mul.*ⁿ-division-shift 3 (proj₁ from-bounds-previous)
+
+test-shift-finite : Mul.division-components shifted-finite ≡ (9 , (0 , 6))
+test-shift-finite = refl
+
+test-shift-infinite : Mul.division-components shifted-infinite ≡ (4 , (2 , 1))
+test-shift-infinite = refl
+
+test-shift-zero : Mul.division-components
+  (Mul.*ⁿ-division-shift 0 division-boundary) ≡ (2 , (0 , 0))
+test-shift-zero = refl
+
+test-shift-zero-index : Mul.division-components
+  (Mul.*ⁿ-division-shift 2 (Mul.*ⁿ-divide-infinite 1 5 (0 , 99))) ≡ (2 , (0 , 99))
+test-shift-zero-index = refl
+
+test-shift-exact-boundary : Mul.division-components
+  (Mul.*ⁿ-division-shift 1 division-boundary) ≡ (3 , (0 , 0))
+test-shift-exact-boundary = refl
+
+test-shift-finite-independent :
+  9 ≡ Mul.quotient (Mul.*ⁿ-divide-finite 6 69)
+  × (0 , 6) ≡ Mul.remainder (Mul.*ⁿ-divide-finite 6 69)
+test-shift-finite-independent =
+  Mul.*ⁿ-division-shift-components 3 (proj₁ from-bounds-finite)
+    (Mul.*ⁿ-divide-finite 6 69)
+
+test-shift-infinite-independent :
+  4 ≡ Mul.quotient (Mul.*ⁿ-divide-infinite 1 5 (10 , 1))
+  × (2 , 1) ≡ Mul.remainder (Mul.*ⁿ-divide-infinite 1 5 (10 , 1))
+test-shift-infinite-independent =
+  Mul.*ⁿ-division-shift-components 3 (proj₁ from-bounds-previous)
+    (Mul.*ⁿ-divide-infinite 1 5 (10 , 1))
+
+unshifted-infinite : Mul.FiniteDivision (2 , 5) (4 , 1)
+unshifted-infinite = proj₁
+  (Mul.*ⁿ-division-unshift {p = (2 , 5)} {q = (4 , 1)} 3 1
+    (Mul.*ⁿ-divide-infinite 1 5 (10 , 1)) refl)
+
+test-unshift-infinite : Mul.division-components unshifted-infinite ≡ (1 , (2 , 1))
+test-unshift-infinite = refl
+
+test-unshift-finite : Mul.division-components
+  (proj₁ (Mul.*ⁿ-division-unshift {p = (0 , 7)} {q = (0 , 48)} 3 6
+    (Mul.*ⁿ-divide-finite 6 69) refl)) ≡ (6 , (0 , 6))
+test-unshift-finite = refl
+
+test-unshift-zero-index : Mul.division-components
+  (proj₁ (Mul.*ⁿ-division-unshift {p = (2 , 5)} {q = (0 , 0)} 3 0
+    (Mul.*ⁿ-divide-infinite 1 5 (6 , 5)) refl)) ≡ (0 , (0 , 0))
+test-unshift-zero-index = refl

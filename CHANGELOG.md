@@ -8,6 +8,14 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Ordinals.Multiples`: translate finite-quotient division by
+  adding a multiple on the left. The quotient increases by the added
+  index and the remainder is preserved, including an infinite remainder.
+  Prove the same component law for independent witnesses and cancel the
+  translation when a quotient split is supplied. Ten ground checks and
+  three interaction evaluations cover finite, infinite, exact and
+  zero-index cases in both directions. No new axioms or operations.
+
 - `Sigma.Ordinals.Multiples`: characterize strict dividend order for a
   fixed divisor by lexicographic order of quotient and remainder, with
   both directions proved. Inside a block, remainder order is preserved

@@ -221,6 +221,19 @@ block, or the successor of its tail in the same block.
   characterize equality of dividends by equality of the components,
   without asserting equality of the witness proof fields or requiring
   a separate positivity premise.
+  If `q = p *ⁿ k +ᵒ r`, translating the dividend by the left
+  multiple `p *ⁿ n` gives exactly the components `(n + k , r)`.
+  `*ⁿ-division-shift` constructs that witness by associativity and
+  the finite-index addition law; `*ⁿ-division-shift-components`
+  proves its components agree with any independent witness for
+  the translated dividend. For example, with `p = (2 , 5)`,
+  translating `q = (4 , 1)` by three copies of `p` gives
+  `(10 , 1)`, with components `(4 , (2 , 1))`: the
+  infinite remainder absorbs the preceding finite tail.
+  Conversely, `*ⁿ-division-unshift` constructs a witness for
+  the original dividend with quotient `k` and unchanged remainder
+  if the translated witness has quotient `n + k`. This is left
+  cancellation, not commutativity of ordinal addition.
   `no-ω·ω` proves the fragment cannot be extended this way:
   no element of it lies above every `(n , 0)`, so `ω · ω` has no
   representative below ω².

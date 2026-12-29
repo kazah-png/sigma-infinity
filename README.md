@@ -117,6 +117,7 @@ docs/                        architecture · mathematical-foundations
 | finite dividends with positive finite divisors have natural quotient and remainder (`*ⁿ-divide-finite`); the exact finite-quotient existence decision for all pairs returns a witness or refutation (`*ⁿ-division?`) | `Ordinals.Multiples` |
 | the finite quotient is characterized by two consecutive multiples; the floor interval constructs a witness with that exact index and ordered dividends have nondecreasing quotients (`*ⁿ-division-lower`, `*ⁿ-division-upper`, `*ⁿ-division-from-bounds`, `*ⁿ-division-mono`) | `Ordinals.Multiples` |
 | for a fixed divisor, the strict order of dividends is exactly the lexicographic order of quotient and remainder; equality is exactly equality of components (`*ⁿ-division-lex-<`, `*ⁿ-division-lex-reflect`, `*ⁿ-division-components-equal`, `*ⁿ-division-equal-components`) | `Ordinals.Multiples` |
+| translating a dividend on the left by a finite multiple adds that index to its quotient and preserves its ordinal remainder; a known quotient split also permits cancellation of that translation (`*ⁿ-division-shift`, `*ⁿ-division-shift-components`, `*ⁿ-division-unshift`) | `Ordinals.Multiples` |
 | no finite multiple plus bounded remainder of a finite divisor can reach an infinite dividend, and no remainder can be strictly below a zero divisor (`*ⁿ-no-fin-div-inf`, `*ⁿ-no-div-zero`) | `Ordinals.Multiples` |
 | `ω · ω` is **unrepresentable** below ω²: no fragment element lies above every `(n , 0)` (`no-ω·ω`) | `Ordinals.Multiples` |
 | `k ↦ (a , k)` is cofinal below `(suc a , 0)` | `Ordinals.OmegaSquared` |
@@ -264,7 +265,7 @@ after five steps it has stopped (`nothing`).  The spinner, by contrast,
 returns the *same* configuration after 1000 steps — a bounded observation.
 The unbounded statement is the theorem `spin-¬halts`.
 
-`agda/Sigma/Tests/Runnable.agda` contains 148 ground checks, including closed
+`agda/Sigma/Tests/Runnable.agda` contains 158 ground checks, including closed
 equalities proved by `refl` and instances of general theorems, so type
 checking that module *is* running them: halting at step
 5, halting state after step 4, head on the end marker, three visited cells,
@@ -272,7 +273,7 @@ the spinner unchanged after 64 steps, `1 + ω = ω`, `ω + 1 = ω + 1`,
 `duration discrete 3 = fin 3`, the embedded machine halting with an
 always-true oracle, the erasing machine halting with three blank cells,
 three decisions through the packaged `StrictTotalOrder`, one tape observation through `_≈ₜ_`, and concrete ordinal division
-quotients, remainders, equation witnesses, floor intervals, lexicographic component order and remainder resets.
+quotients, remainders, equation witnesses, floor intervals, lexicographic component order, remainder resets and left translations.
 
 ## Status of every claim
 
@@ -280,7 +281,7 @@ quotients, remainders, equation witnesses, floor intervals, lexicographic compon
 | --- | --- |
 | **Proven** | every theorem in the table above; all are proof terms checked by Agda |
 | **Type checked** | 48 library modules via `agda/Everything.agda`, plus `Sigma/Tests/Runnable.agda` and `Sigma/Tests/Traces.agda` |
-| **Tested** | 148 ground tests (type-checked proofs) + 25 evaluated expressions (harness) |
+| **Tested** | 158 ground tests (type-checked proofs) + 28 evaluated expressions (harness) |
 | **Implemented** | five machine models, tape layer, semantics, ordinals < ω² |
 | **Partially implemented** | oracle power, ITTM limit rule, BSS algebra, complexity, simulations — see the module headers |
 | **Planned** | Cantor normal form, ε₀, relative computability, Windows CI — `docs/roadmap.md` |

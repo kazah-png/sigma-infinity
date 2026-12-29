@@ -421,6 +421,42 @@ private
 *ⁿ-division-equal-components d e refl =
   *ⁿ-division-unique (*ⁿ-division-positive d) d e
 
+------------------------------------------------------------------------
+-- Translation by a multiple on the left preserves the remainder.
+
+*ⁿ-division-shift : ∀ {p q : Ord<ω²} (n : ℕ)
+                 → FiniteDivision p q → FiniteDivision p ((p *ⁿ n) +ᵒ q)
+*ⁿ-division-shift {p} n (division k r r<p eq) =
+  division (n + k) r r<p
+    (trans (cong (_+ᵒ r) (*ⁿ-add p n k))
+      (trans (+ᵒ-assoc (p *ⁿ n) (p *ⁿ k) r)
+             (cong ((p *ⁿ n) +ᵒ_) eq)))
+
+-- The same component law holds for any independently constructed witness
+-- of the translated dividend, not only the witness produced above.
+*ⁿ-division-shift-components : ∀ {p q : Ord<ω²} (n : ℕ)
+                            → (d : FiniteDivision p q)
+                            → (e : FiniteDivision p ((p *ⁿ n) +ᵒ q))
+                            → (n + quotient d ≡ quotient e)
+                              × (remainder d ≡ remainder e)
+*ⁿ-division-shift-components n d@(division k r r<p eq) e =
+  *ⁿ-division-equal-components (*ⁿ-division-shift n d) e refl
+
+-- Conversely, if the translated quotient is known to split as n + k,
+-- cancel its fixed left multiple. The result has exactly index k.
+*ⁿ-division-unshift : ∀ {p q : Ord<ω²} (n k : ℕ)
+                   → (e : FiniteDivision p ((p *ⁿ n) +ᵒ q))
+                   → quotient e ≡ n + k
+                   → Σ (FiniteDivision p q)
+                       (λ d → quotient d ≡ k × remainder d ≡ remainder e)
+*ⁿ-division-unshift {p} {q} n k (division m r r<p eq) same =
+  division k r r<p
+    (+ᵒ-cancelˡ (p *ⁿ n)
+      (trans (sym (+ᵒ-assoc (p *ⁿ n) (p *ⁿ k) r))
+        (trans (cong (_+ᵒ r) (sym (*ⁿ-add p n k)))
+               (trans (cong (λ i → (p *ⁿ i) +ᵒ r) (sym same)) eq))))
+  , (refl , refl)
+
 -- Exhaustive constructive decision for the finite-quotient fragment.
 -- The failure branches carry refutations, not just a Boolean marker.
 *ⁿ-division? : ∀ (p q : Ord<ω²) → Dec (FiniteDivision p q)
