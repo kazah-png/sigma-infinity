@@ -8,6 +8,15 @@ project adheres to semantic versioning.
 
 ### Added
 
+- `Sigma.Ordinals.Multiples`: divide a right-extended dividend
+  by dividing its old remainder plus the appended term, then carry
+  the resulting finite index. Prove agreement with an independent
+  whole-sum witness, recover the remainder-sum witness through
+  quotient monotonicity and left cancellation, and propagate
+  impossibility. Eleven ground checks and three interaction
+  evaluations cover finite carries, absorption, exact boundaries,
+  zero and refutation. No new axioms or ordinal operations.
+
 - `Sigma.Ordinals.Multiples`: translate finite-quotient division by
   adding a multiple on the left. The quotient increases by the added
   index and the remainder is preserved, including an infinite remainder.

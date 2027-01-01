@@ -92,6 +92,12 @@ EVALUATIONS = [
      ["4 , 2 , 1"]),
     ("Sigma/Tests/Runnable.agda", "Mul.division-components unshifted-infinite",
      ["1 , 2 , 1"]),
+    ("Sigma/Tests/Runnable.agda", "Mul.division-components appended-finite",
+     ["8 , 0 , 0"]),
+    ("Sigma/Tests/Runnable.agda", "Mul.division-components appended-infinite",
+     ["2 , 1 , 3"]),
+    ("Sigma/Tests/Runnable.agda", "Mul.division-components unappended-infinite",
+     ["1 , 1 , 3"]),
     ("Sigma/Examples/QueryMachine.agda", "R.run always-yes 2 (ask , input)",
      ["stop", "mrk ∷ mrk ∷ []", "mrk"]),
     # The data behind the README figures (`scripts/gen-figures.py` reads the

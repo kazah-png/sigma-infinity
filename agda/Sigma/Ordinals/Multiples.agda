@@ -457,6 +457,57 @@ private
                (trans (cong (λ i → (p *ⁿ i) +ᵒ r) (sym same)) eq))))
   , (refl , refl)
 
+------------------------------------------------------------------------
+-- Appending an arbitrary ordinal: divide the old remainder plus the
+-- appended term, then carry its finite quotient into the first index.
+
+*ⁿ-division-append : ∀ {p q : Ord<ω²} (t : Ord<ω²)
+                  → (d : FiniteDivision p q)
+                  → FiniteDivision p (remainder d +ᵒ t)
+                  → FiniteDivision p (q +ᵒ t)
+*ⁿ-division-append {p} t (division n r _ eq) (division k s s<p eq′) =
+  division (n + k) s s<p
+    (trans (cong (_+ᵒ s) (*ⁿ-add p n k))
+      (trans (+ᵒ-assoc (p *ⁿ n) (p *ⁿ k) s)
+        (trans (cong ((p *ⁿ n) +ᵒ_) eq′)
+          (trans (sym (+ᵒ-assoc (p *ⁿ n) r t))
+                 (cong (_+ᵒ t) eq)))))
+
+-- Independently obtained witnesses obey the same carry law.
+*ⁿ-division-append-components : ∀ {p q : Ord<ω²} (t : Ord<ω²)
+                             → (d : FiniteDivision p q)
+                             → (e : FiniteDivision p (remainder d +ᵒ t))
+                             → (f : FiniteDivision p (q +ᵒ t))
+                             → (quotient d + quotient e ≡ quotient f)
+                               × (remainder e ≡ remainder f)
+*ⁿ-division-append-components t d@(division n r _ eq) e@(division k s _ eq′) f =
+  *ⁿ-division-equal-components (*ⁿ-division-append t d e) f refl
+
+-- Conversely, a witness for the whole sum entails a witness for
+-- the remainder sum. The quotient cannot decrease under right addition,
+-- so truncated subtraction here is an actual finite quotient difference.
+*ⁿ-division-unappend : ∀ {p q : Ord<ω²} (t : Ord<ω²)
+                    → (d : FiniteDivision p q)
+                    → (f : FiniteDivision p (q +ᵒ t))
+                    → Σ (FiniteDivision p (remainder d +ᵒ t))
+                        (λ e → quotient e ≡ quotient f ∸ quotient d
+                             × remainder e ≡ remainder f)
+*ⁿ-division-unappend {p} {q} t d@(division n r _ eq) f@(division m s s<p eq′) =
+  *ⁿ-division-unshift {p = p} {q = r +ᵒ t} n (m ∸ n)
+    (division m s s<p
+      (trans eq′ (trans (cong (_+ᵒ t) (sym eq)) (+ᵒ-assoc (p *ⁿ n) r t))))
+    (sym (Nat.m+[n∸m]≡n (*ⁿ-division-mono d f (+ᵒ-left≤sum q t))))
+
+-- A refutation for the remainder sum is also a refutation for the whole
+-- sum. In particular a finite divisor cannot gain an infinite quotient
+-- merely because the dividend was translated from a finite starting point.
+*ⁿ-division-append-refute : ∀ {p q : Ord<ω²} (t : Ord<ω²)
+                        → (d : FiniteDivision p q)
+                        → ¬ FiniteDivision p (remainder d +ᵒ t)
+                        → ¬ FiniteDivision p (q +ᵒ t)
+*ⁿ-division-append-refute t d impossible f =
+  impossible (proj₁ (*ⁿ-division-unappend t d f))
+
 -- Exhaustive constructive decision for the finite-quotient fragment.
 -- The failure branches carry refutations, not just a Boolean marker.
 *ⁿ-division? : ∀ (p q : Ord<ω²) → Dec (FiniteDivision p q)

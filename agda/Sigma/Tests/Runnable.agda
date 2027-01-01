@@ -919,3 +919,68 @@ test-unshift-zero-index : Mul.division-components
   (proj₁ (Mul.*ⁿ-division-unshift {p = (2 , 5)} {q = (0 , 0)} 3 0
     (Mul.*ⁿ-divide-infinite 1 5 (6 , 5)) refl)) ≡ (0 , (0 , 0))
 test-unshift-zero-index = refl
+
+------------------------------------------------------------------------
+-- Carrying a divided remainder through arbitrary right addition.
+
+appended-finite : Mul.FiniteDivision (0 , 7) (0 , 56)
+appended-finite = Mul.*ⁿ-division-append (0 , 8)
+  (proj₁ from-bounds-finite) (Mul.*ⁿ-divide-finite 6 14)
+
+appended-infinite : Mul.FiniteDivision (2 , 5) (5 , 3)
+appended-infinite = Mul.*ⁿ-division-append (1 , 3)
+  (proj₁ from-bounds-previous) (Mul.*ⁿ-divide-infinite 1 5 (3 , 3))
+
+test-append-finite-exact : Mul.division-components appended-finite ≡ (8 , (0 , 0))
+test-append-finite-exact = refl
+
+test-append-finite-carry : Mul.division-components
+  (Mul.*ⁿ-division-append (0 , 2)
+    (proj₁ from-bounds-finite) (Mul.*ⁿ-divide-finite 6 8)) ≡ (7 , (0 , 1))
+test-append-finite-carry = refl
+
+test-append-infinite-absorption : Mul.division-components appended-infinite ≡ (2 , (1 , 3))
+test-append-infinite-absorption = refl
+
+test-append-infinite-boundary : Mul.division-components
+  (Mul.*ⁿ-division-append (0 , 4)
+    (proj₁ from-bounds-previous) (Mul.*ⁿ-divide-infinite 1 5 (2 , 5))) ≡ (2 , (0 , 0))
+test-append-infinite-boundary = refl
+
+test-append-zero-term : Mul.division-components
+  (Mul.*ⁿ-division-append (0 , 0)
+    (proj₁ from-bounds-previous) (Mul.*ⁿ-divide-infinite 1 5 (2 , 1))) ≡ (1 , (2 , 1))
+test-append-zero-term = refl
+
+test-append-zero-quotient : Mul.division-components
+  (Mul.*ⁿ-division-append (4 , 9)
+    (Mul.*ⁿ-divide-infinite 1 5 (0 , 0)) (Mul.*ⁿ-divide-infinite 1 5 (4 , 9))) ≡ (2 , (0 , 4))
+test-append-zero-quotient = refl
+
+test-append-components-independent :
+  2 ≡ Mul.quotient (Mul.*ⁿ-divide-infinite 1 5 (5 , 3))
+  × (1 , 3) ≡ Mul.remainder (Mul.*ⁿ-divide-infinite 1 5 (5 , 3))
+test-append-components-independent = Mul.*ⁿ-division-append-components (1 , 3)
+  (proj₁ from-bounds-previous) (Mul.*ⁿ-divide-infinite 1 5 (3 , 3))
+  (Mul.*ⁿ-divide-infinite 1 5 (5 , 3))
+
+unappended-infinite : Mul.FiniteDivision (2 , 5) (3 , 3)
+unappended-infinite = proj₁ (Mul.*ⁿ-division-unappend (1 , 3)
+  (proj₁ from-bounds-previous) (Mul.*ⁿ-divide-infinite 1 5 (5 , 3)))
+
+test-unappend-infinite : Mul.division-components unappended-infinite ≡ (1 , (1 , 3))
+test-unappend-infinite = refl
+
+test-unappend-finite : Mul.division-components
+  (proj₁ (Mul.*ⁿ-division-unappend (0 , 8)
+    (proj₁ from-bounds-finite) (Mul.*ⁿ-divide-finite 6 56))) ≡ (2 , (0 , 0))
+test-unappend-finite = refl
+
+test-unappend-zero-carry : Mul.division-components
+  (proj₁ (Mul.*ⁿ-division-unappend (0 , 0)
+    (proj₁ from-bounds-previous) (Mul.*ⁿ-divide-infinite 1 5 (4 , 1)))) ≡ (0 , (2 , 1))
+test-unappend-zero-carry = refl
+
+test-append-refutation : ¬ Mul.FiniteDivision (0 , 7) (1 , 0)
+test-append-refutation = Mul.*ⁿ-division-append-refute (1 , 0)
+  (proj₁ from-bounds-finite) (Mul.*ⁿ-no-fin-div-inf 7 0 0)

@@ -234,6 +234,24 @@ block, or the successor of its tail in the same block.
   the original dividend with quotient `k` and unchanged remainder
   if the translated witness has quotient `n + k`. This is left
   cancellation, not commutativity of ordinal addition.
+  For right addition by an arbitrary term `t` in the fragment, if
+  `q = p *ⁿ k +ᵒ r` and `r +ᵒ t = p *ⁿ l +ᵒ s` with both
+  remainders strictly below `p`, then `q +ᵒ t` has the components
+  `(k + l , s)`. `*ⁿ-division-append` constructs this carry witness
+  and `*ⁿ-division-append-components` relates any independent
+  witness for the sum by uniqueness. For instance, starting from
+  `p = (2 , 5)` and `q = (4 , 1)`, append `t = (1 , 3)`;
+  the previous remainder `(2 , 1)` becomes `(3 , 3)` and divides
+  as one further multiple plus `(1 , 3)`. The new dividend
+  `(5 , 3)` therefore has components `(2 , (1 , 3))`.
+  `*ⁿ-division-unappend` proves the converse: the whole-sum witness
+  implies a remainder-sum witness with quotient equal to the difference
+  of the two quotients and with the same final remainder. Quotient
+  monotonicity guarantees the difference is exact, not an arbitrary
+  truncated subtraction. `*ⁿ-division-append-refute` propagates
+  impossibility from the remainder sum to the whole sum. This is a
+  directed carry law for ordinal addition, not a componentwise
+  addition rule for two independently divided dividends.
   `no-ω·ω` proves the fragment cannot be extended this way:
   no element of it lies above every `(n , 0)`, so `ω · ω` has no
   representative below ω².
